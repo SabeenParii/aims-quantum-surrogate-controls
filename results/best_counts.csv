@@ -1,0 +1,7 @@
+dataset,kind,D,Q,Q0,TR
+det,EXT,10,0,0,0
+det,INT,6,0,3,1
+s0.1,EXT,18,1,4,2
+s0.1,INT,8,4,11,2
+s0.3,EXT,15,1,3,6
+s0.3,INT,7,5,6,7
