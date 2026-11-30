@@ -8,6 +8,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 import fastq
+import fastqf
 import hqnn
 
 PAR = dict(L1=14000, L2=80, L3=90, b1=0.01, b2=0.034, f1=0.03, f2=0.4, f3=0.01, p1=0.03, p2=0.3,
@@ -79,6 +80,10 @@ def feats(model, tau, p, g=None):
         return fastq.feats_grad(tau, p, g, True)
     if model == 'Q0':
         return fastq.feats_grad(tau, p, g, False)
+    if model == 'QF':
+        return fastqf.feats_grad(tau, p, g, True)
+    if model == 'QF0':
+        return fastqf.feats_grad(tau, p, g, False)
     return hqnn.features(model, tau, p, g)
 
 
@@ -90,7 +95,7 @@ def train(model, Yraw, kind, seed, max_ep=5000, lr0=3e-3):
     rg = np.maximum(Yraw[tr].max(0) - mn, 1e-12)
     norm = lambda y: 0.05 + 0.90 * (y - mn) / rg
     Yn = norm(Yraw)
-    p = hqnn.init_feature_params(model, rng)
+    p = hqnn.init_feature_params('Q' if model in ('QF', 'QF0') else model, rng)
     H = hqnn.init_head(rng)
     params = [p] + H
     m = [np.zeros_like(x) for x in params]
@@ -150,12 +155,12 @@ def train(model, Yraw, kind, seed, max_ep=5000, lr0=3e-3):
     return out
 
 
-def plan():
+def plan(models=('Q', 'Q0', 'TR', 'D')):
     jobs = []
     for ds, dseed, _ in [(d[0], d[1], None) for d in DS]:
         seeds = range(10) if ds == 'det' else range(5)
         for kind in ('INT', 'EXT'):
-            for model in ('Q', 'Q0', 'TR', 'D'):
+            for model in models:
                 for s in seeds:
                     jobs.append((ds, dseed, kind, model, s))
     return jobs
@@ -166,10 +171,11 @@ DS = datasets()
 
 if __name__ == '__main__':
     part, nparts = int(sys.argv[1]), int(sys.argv[2])
+    models = ('QF', 'QF0') if len(sys.argv) > 3 and sys.argv[3] == 'amend1' else ('Q', 'Q0', 'TR', 'D')
     os.makedirs('runs', exist_ok=True)
     data = {(d[0], d[1]): d[2] for d in DS}
     np.savez_compressed('runs/data.npz', **{f'{k[0]}_{k[1]}': v for k, v in data.items()}, t=TGRID)
-    jobs = plan()
+    jobs = plan(models)
     for i, (ds, dseed, kind, model, s) in enumerate(jobs):
         if i % nparts != part:
             continue
