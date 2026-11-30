@@ -1,0 +1,20 @@
+where,claim,value,criterion,holds
+"abstract, conclusion",benefit criterion met in none of six settings,0,Q-TR and Q-D 95% CI below 0 after Holm,True
+abstract,det INT Q - TR = 0.021,0.0206,95% CI excludes 0 and Holm p<.05,True
+abstract,det INT Q - D = 0.035,0.0352,95% CI excludes 0 and Holm p<.05,True
+abstract,det INT Q - Q0 = 0.032,0.0317,95% CI excludes 0 and Holm p<.05,True
+abstract,det EXT Q-D = 0.343,0.3434,difference,True
+abstract,noisy data: most contrasts inconclusive,11/12,verdict inconclusive,True
+abstract,no contrast equivalent within 0.01,0,90% CI within +-0.01,True
+"abstract, conclusion",det INT QF - TR higher,0.2418,difference after Holm,True
+"abstract, conclusion",det INT QF - D higher,0.2564,difference after Holm,True
+"abstract, conclusion",det EXT QF - TR higher,0.2576,difference after Holm,True
+"abstract, conclusion",det EXT QF - D higher,0.5401,difference after Holm,True
+"abstract, conclusion",s0.1 INT QF - TR higher,0.1055,difference after Holm,True
+"abstract, conclusion",s0.1 INT QF - D higher,0.1235,difference after Holm,True
+abstract,QF never lower mean error than D,0.026,all QF-D mean differences > 0,True
+conclusion,det INT Q - D: circuit higher than dense,0.0352,difference after Holm,True
+conclusion,det EXT Q - D: circuit higher than dense,0.3434,difference after Holm,True
+conclusion,det INT QF - D: circuit higher than dense,0.2564,difference after Holm,True
+conclusion,det EXT QF - D: circuit higher than dense,0.5401,difference after Holm,True
+abstract,runs: 480 main + 240 amendment,480,count,True
