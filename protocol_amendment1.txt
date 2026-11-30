@@ -1,0 +1,18 @@
+PROTOCOL AMENDMENT 1 - written 1 December 2026, after the 480 main runs and their analysis.
+Author: Sabeen Parii.
+
+Why. On re-reading Section 5 of Alrajhi and Ullah (AIMS Mathematics 11(11), 2026), the circuit there differs from model
+Q of protocol.txt in two ways: (i) encoding RY(w_q tau) then RZ(w_q tau / 2) with fixed qubit frequencies
+w = pi (0.70, 1.35, 2.00, 2.65, 3.30), Eq. (5.14)-(5.15), instead of RX(pi tau) on every qubit; (ii) trainable rotations
+RX, RY, RZ (RX applied first), Eq. (5.16), instead of RZ-RY-RZ. protocol.txt described Q as "as described by" that
+paper; this was not exact. The main analysis is unchanged and will be reported as fixed; Q is described as a
+simplified variant.
+
+Added (secondary, fixed before these runs):
+  QF   the circuit of Eq. (5.14)-(5.19): per layer, encoding as in (i), trainable RX-RY-RZ per qubit, CNOT ring
+       0->1->2->3->4->0; 3 layers; features <X>, <Y>, <Z> of each qubit; 45 trainable angles; same head (1,154 parameters).
+  QF0  QF without CNOT gates.
+  Data, splits, training, seeds and outcomes as in protocol.txt (240 runs: 2 models x 120 run settings).
+  Contrasts QF - TR, QF - D, QF - QF0 per scenario, crossed bootstrap B = 10,000, Holm over the three, same verdict
+  rule. Also QF - Q, descriptive. TR and D are the runs of the main analysis (same seeds and data).
+All outcomes will be reported.
