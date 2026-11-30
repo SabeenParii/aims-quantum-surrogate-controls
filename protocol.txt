@@ -1,0 +1,46 @@
+PROTOCOL - Parameter-matched classical controls for a hybrid quantum surrogate of a breast cancer
+cardiotoxicity model (written before any run)
+
+Aim. Test whether the quantum feature map of a hybrid quantum-classical surrogate (5 qubits, 3 re-uploading
+layers, CNOT ring, 15 Pauli features, 15-24-24-5 head; as described by Alrajhi and Ullah, AIMS Mathematics
+11(11):38850-38894, 2026) approximates the model trajectories better than classical feature maps with the same
+number of trainable parameters, and whether its entangling gates matter.
+
+Models (every model has 1,154 trainable parameters: 45 in the feature map + 1,109 in the shared head):
+  Q   the circuit: per layer RX(pi*tau) on each qubit, RZ-RY-RZ per qubit, CNOT ring; features <X>,<Y>,<Z>.
+  Q0  the same circuit without CNOT gates.
+  TR  trigonometric layer f_j = a_j cos(w_j tau + p_j), j = 1..15.
+  D   dense tanh layer f_j = a_j tanh(w_j tau + b_j), j = 1..15.
+  Head 15-24-24-5, tanh, tanh, sigmoid. Exact state-vector simulation in double precision (own numpy code,
+  adjoint gradients checked against finite differences).
+
+Data. System (2.1) of that paper with its Table 2 parameters, T = 100, N = 1024 steps (1025 points).
+  Initial state (X, B, C, R, E)(0) = (50000, 2000, 1000, 5000, 500) (illustrative; not given in that paper).
+  Deterministic: solve_ivp (LSODA, rtol 1e-10, atol 1e-8) on the grid.
+  Stochastic: multiplicative noise sigma_i * state_i dW_i, Euler-Maruyama on the same grid, negative values set to
+  0; sigma in {0.1, 0.3} for all i; 5 independent paths per sigma (seeds 1000-1004 and 2000-2004).
+
+Splits (on normalized time tau = t/T):
+  INT (interpolation, as in that paper): test [0.40, 0.60), validation [0.20, 0.30), 129 roughly equally spaced
+      training points from [0, 0.20) U [0.30, 0.40) U [0.60, 1].
+  EXT (extrapolation): training [0, 0.70), validation [0.70, 0.80), test [0.80, 1]; 129 training points.
+  Normalization per compartment from the training points only: y~ = 0.05 + 0.90 (y - min)/range.
+
+Training (same for all models). Full batch Adam, learning rate 3e-3, at most 5000 epochs, loss = MSE on training
+  points + 10 x MSE at tau = 0, global gradient norm clipped at 5, learning rate halved when validation MSE has not
+  improved for 250 epochs (minimum 1e-5), early stopping after 750 epochs without improvement; the weights with the
+  lowest validation MSE are kept. Initialization seeds: 0-9 for the deterministic data, 0-4 for each stochastic path.
+  Runs: deterministic 2 splits x 4 models x 10 seeds = 80; stochastic 2 sigma x 5 paths x 2 splits x 4 models x 5
+  seeds = 400; 480 runs. No run is repeated or discarded for its result; failures are reported.
+
+Outcomes. Primary: macro NRMSE on the test points (RMSE per compartment divided by its training range, mean over the
+  five compartments). Secondary: macro R2 on the test points, NRMSE on the training points, per-compartment NRMSE.
+
+Analysis. Contrasts Q - TR, Q - D, Q - Q0 in macro test NRMSE (negative favours Q), for each of the six scenarios
+  (deterministic, sigma 0.1, sigma 0.3) x (INT, EXT). Stochastic scenarios: crossed bootstrap over paths and seeds
+  (B = 10,000), paired by path and seed; deterministic: bootstrap over seeds. Holm correction over the three contrasts
+  within each scenario. Verdicts: difference when the 95% CI excludes zero; equivalent when the 90% CI lies within
+  +-0.01 NRMSE; otherwise inconclusive. Also reported: per-seed values, number of runs in which Q was best, training
+  time. The claim "the quantum feature map helps" requires Q - TR and Q - D both significantly below zero after Holm in
+  a scenario.
+written (UTC): 2026-11-30 16:07:32
