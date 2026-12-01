@@ -1,0 +1,285 @@
+Supplementary file
+Does the quantum feature map help? Parameter-matched classical controls for a hybrid quantum
+surrogate of a breast cancer cardiotoxicity model
+
+
+   All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main
+text: a difference needs a 95% interval that excludes zero and a Holm-adjusted p-value below 0.05; equivalence
+needs a 90% interval within ±0.01. Tables S4 to S9 are post hoc.
+
+                      Table S1: Mean coefficient of determination over runs on the training points
+                      and on the test window. The test window of the interpolation split lies on a
+                      plateau of most compartments, so its R2 has small denominators and is often
+                      negative.
+
+                              Setting         Split      Model      Training R2      Test R2
+                              Deterministic   EXT        D                1.000      −64.86
+                              Deterministic   EXT        L                1.000      −28.53
+                              Deterministic   EXT        Q                0.977    −52388.24
+                              Deterministic   EXT        Q0               1.000    −33840.04
+                              Deterministic   EXT        QF               0.998   −110652.39
+                              Deterministic   EXT        QF0              0.996    −53158.45
+                              Deterministic   EXT        TR               1.000    −54872.72
+                              Deterministic   INT        D                0.999         0.83
+                              Deterministic   INT        L                0.999         0.90
+                              Deterministic   INT        Q                0.990       −6.49
+                              Deterministic   INT        Q0               0.998         0.46
+                              Deterministic   INT        QF               0.987     −264.43
+                              Deterministic   INT        QF0              0.997       −5.92
+                              Deterministic   INT        TR               0.999       −1.14
+                              σ = 0.1         EXT        D                0.501       −2.51
+                              σ = 0.1         EXT        L                0.608       −2.41
+                              σ = 0.1         EXT        Q                0.583       −9.84
+                              σ = 0.1         EXT        Q0               0.643       −6.85
+                              σ = 0.1         EXT        QF               0.405      −10.50
+                              σ = 0.1         EXT        QF0              0.263      −13.28
+                              σ = 0.1         EXT        TR               0.506       −6.36
+                              σ = 0.1         INT        D                0.738       −1.62
+                              σ = 0.1         INT        L                0.770       −1.54
+                              σ = 0.1         INT        Q                0.703       −3.04
+                              σ = 0.1         INT        Q0               0.781       −1.52
+                              σ = 0.1         INT        QF               0.735       −7.24
+                              σ = 0.1         INT        QF0              0.858       −4.57
+                              σ = 0.1         INT        TR               0.751       −2.59
+                              σ = 0.3         EXT        D                0.039      −17.51
+                              σ = 0.3         EXT        L                0.031      −14.12
+                              σ = 0.3         EXT        Q                0.177      −16.65
+                              σ = 0.3         EXT        Q0               0.214      −19.52
+                              σ = 0.3         EXT        QF               0.286      −12.16
+                              σ = 0.3         EXT        QF0              0.102      −19.56
+                              σ = 0.3         EXT        TR               0.159      −14.83
+                              σ = 0.3         INT        D                0.220       −5.46
+                              σ = 0.3         INT        L                0.237       −6.48
+                              σ = 0.3         INT        Q                0.617       −6.64
+                              σ = 0.3         INT        Q0               0.539       −1.90
+                              σ = 0.3         INT        QF               0.648       −8.93
+                              σ = 0.3         INT        QF0              0.722       −9.67
+                              σ = 0.3         INT        TR               0.533       −2.22
+
+
+
+                      Table S2: Proportion of runs, matched by path and seed, in which Q had a
+                      lower test error than each control.
+
+                                 Setting         Split     Q < TR         Q<D     Q < Q0
+                                 Deterministic   EXT               0.30    0.00      0.20
+                                 Deterministic   INT               0.20    0.00      0.10
+                                 σ = 0.1         EXT               0.24    0.04      0.28
+                                 σ = 0.1         INT               0.44    0.28      0.32
+                                 σ = 0.3         EXT               0.56    0.24      0.68
+                                 σ = 0.3         INT               0.32    0.44      0.36
+
+
+
+
+                                                               1
+                        Table S3: Test NRMSE per compartment on deterministic extrapolation.
+                        Floor: the smallest error that any model with the sigmoid output can reach,
+                        because scaled targets above 1 cannot be predicted. Linear output: post hoc
+                        runs without the sigmoid.
+
+                                 Output      Model        X         B       C         R      E
+                                 Sigmoid     Q         0.320    0.345   0.350   0.321     0.564
+                                 Sigmoid     Q0        0.227    0.238   0.143   0.159     0.233
+                                 Sigmoid     TR        0.283    0.303   0.295   0.295     0.418
+                                 Sigmoid     D         0.013    0.015   0.003   0.006     0.146
+                                 Sigmoid     QF        0.486    0.496   0.556   0.505     0.841
+                                 Sigmoid     QF0       0.348    0.347   0.325   0.278     0.468
+                                 Sigmoid     Floor     0.000    0.000   0.000   0.000     0.113
+                                 Linear      Q         0.380    0.454   0.436   0.470     0.597
+                                 Linear      Q0        0.445    0.527   0.279   0.358     0.513
+                                 Linear      TR        0.485    0.501   0.451   0.394     0.624
+                                 Linear      D         0.026    0.016   0.025   0.018     0.029
+
+
+
+                        Table S4: Sensitivity of the prespecified and amendment contrasts (post hoc).
+                        Unadjusted bootstrap p-value; simultaneous Bonferroni percentile interval at
+                        level 1 − 0.05/3; random-effects 95% interval with a t quantile on min(P, S) − 1
+                        degrees of freedom and its Holm-adjusted p-value. Q0−D and QF0−D are
+                        descriptive.
+
+Setting         Split   Contrast      Difference     Unadj. p   Simultaneous interval     Random-effects interval   RE Holm p
+Deterministic   INT     Q−TR               0.021       0.030         0.001 to 0.046          −0.003 to 0.044         0.075
+Deterministic   INT     Q−D                0.035       0.002        0.018 to 0.062            0.012 to 0.058         0.021
+Deterministic   INT     Q−Q0               0.032       0.001         0.014 to 0.056          0.011 to 0.053           0.021
+Deterministic   INT     QF−TR              0.242      <0.001        0.104 to 0.385            0.098 to 0.385         0.009
+Deterministic   INT     QF−D               0.256      <0.001        0.120 to 0.405            0.111 to 0.401         0.009
+Deterministic   INT     QF−QF0             0.204      <0.001        0.059 to 0.353            0.054 to 0.354         0.013
+Deterministic   INT     Q0−D               0.003       0.177        −0.002 to 0.010          −0.003 to 0.010            –
+Deterministic   INT     QF0−D              0.052      <0.001        0.033 to 0.068            0.035 to 0.070            –
+Deterministic   EXT     Q−TR               0.061       0.509        −0.179 to 0.270          −0.163 to 0.285         0.554
+Deterministic   EXT     Q−D                0.343      <0.001        0.229 to 0.456            0.226 to 0.461         <0.001
+Deterministic   EXT     Q−Q0               0.180       0.026        −0.022 to 0.357          −0.013 to 0.373         0.127
+Deterministic   EXT     QF−TR              0.258       0.005        0.015 to 0.453            0.031 to 0.484         0.035
+Deterministic   EXT     QF−D               0.540      <0.001        0.411 to 0.700            0.392 to 0.688         <0.001
+Deterministic   EXT     QF−QF0             0.224       0.002         0.045 to 0.393          0.049 to 0.398          0.035
+Deterministic   EXT     Q0−D               0.163       0.004        0.053 to 0.305            0.033 to 0.294            –
+Deterministic   EXT     QF0−D              0.316      <0.001        0.202 to 0.433            0.200 to 0.433            –
+σ = 0.1         INT     Q−TR               0.018       0.465        −0.043 to 0.092          −0.047 to 0.083         0.481
+σ = 0.1         INT     Q−D                0.036       0.094        −0.008 to 0.098          −0.020 to 0.092         0.442
+σ = 0.1         INT     Q−Q0               0.037       0.113        −0.011 to 0.106          −0.027 to 0.101         0.442
+σ = 0.1         INT     QF−TR              0.106       0.008        0.014 to 0.204           −0.007 to 0.218         0.165
+σ = 0.1         INT     QF−D               0.124       0.004        0.028 to 0.235           −0.004 to 0.251         0.165
+σ = 0.1         INT     QF−QF0             0.087       0.024         0.001 to 0.184          −0.023 to 0.197         0.165
+σ = 0.1         INT     Q0−D              −0.001       0.888        −0.025 to 0.031          −0.026 to 0.024            –
+σ = 0.1         INT     QF0−D              0.036       0.050        −0.010 to 0.079          −0.015 to 0.087            –
+σ = 0.1         EXT     Q−TR               0.066       0.163        −0.045 to 0.189          −0.061 to 0.192         0.446
+σ = 0.1         EXT     Q−D                0.157      <0.001        0.085 to 0.242            0.073 to 0.242         0.020
+σ = 0.1         EXT     Q−Q0               0.075       0.214        −0.088 to 0.197          −0.101 to 0.251         0.446
+σ = 0.1         EXT     QF−TR              0.068       0.077        −0.029 to 0.163          −0.026 to 0.163         0.228
+σ = 0.1         EXT     QF−D               0.160      <0.001        0.111 to 0.231            0.112 to 0.208         0.002
+σ = 0.1         EXT     QF−QF0            −0.038       0.469        −0.173 to 0.084          −0.187 to 0.111         0.515
+σ = 0.1         EXT     Q0−D               0.082       0.038        0.008 to 0.190           −0.039 to 0.204            –
+σ = 0.1         EXT     QF0−D              0.199       0.001        0.074 to 0.348           0.024 to 0.373             –
+σ = 0.3         INT     Q−TR               0.048       0.110        −0.015 to 0.141          −0.026 to 0.122         0.434
+σ = 0.3         INT     Q−D                0.018       0.496        −0.062 to 0.084          −0.037 to 0.073         0.522
+σ = 0.3         INT     Q−Q0               0.043       0.180        −0.029 to 0.138          −0.048 to 0.134         0.522
+σ = 0.3         INT     QF−TR              0.056       0.013        0.002 to 0.108           −0.003 to 0.115         0.172
+σ = 0.3         INT     QF−D               0.026       0.360        −0.075 to 0.096          −0.040 to 0.092         0.675
+σ = 0.3         INT     QF−QF0            −0.000       0.993        −0.112 to 0.087          −0.098 to 0.097         0.995
+σ = 0.3         INT     Q0−D              −0.025       0.455        −0.125 to 0.040          −0.121 to 0.072            –
+σ = 0.3         INT     QF0−D              0.026       0.487        −0.085 to 0.125          −0.076 to 0.129            –
+σ = 0.3         EXT     Q−TR              −0.007       0.818        −0.084 to 0.067          −0.086 to 0.072         1.000
+σ = 0.3         EXT     Q−D                0.034       0.120        −0.019 to 0.091          −0.021 to 0.088         0.482
+σ = 0.3         EXT     Q−Q0              −0.016       0.554        −0.097 to 0.054          −0.091 to 0.059         1.000
+σ = 0.3         EXT     QF−TR              0.016       0.402        −0.035 to 0.083          −0.035 to 0.066         0.442
+σ = 0.3         EXT     QF−D               0.056       0.117        −0.028 to 0.144          −0.034 to 0.147         0.319
+σ = 0.3         EXT     QF−QF0            −0.034       0.060        −0.088 to 0.003          −0.072 to 0.004         0.209
+σ = 0.3         EXT     Q0−D               0.050       0.063        −0.006 to 0.127          −0.021 to 0.121            –
+σ = 0.3         EXT     QF0−D              0.090       0.007        0.008 to 0.159           0.023 to 0.158             –
+
+
+
+                                                                2
+                Table S5: Linear feature layer L in all settings, and the main models with the
+                second initial state (post hoc).
+
+Setting                            Split   Contrast     Difference     95% interval        Holm p      Verdict
+Deterministic                      INT     L−D             −0.002    −0.004 to 0.001        0.274      Equivalent
+Deterministic                      INT     L−TR            −0.016    −0.023 to −0.009      <0.001      Lower error
+Deterministic                      EXT     L−D             −0.002    −0.004 to −0.001       0.003      Lower error
+Deterministic                      EXT     L−TR            −0.285    −0.439 to −0.159       0.001      Lower error
+σ = 0.1                            INT     L−D             −0.001     −0.010 to 0.009       0.765      Equivalent
+σ = 0.1                            INT     L−TR            −0.019     −0.053 to 0.005       0.337      Inconclusive
+σ = 0.1                            EXT     L−D             −0.002     −0.009 to 0.005       0.462      Equivalent
+σ = 0.1                            EXT     L−TR            −0.094    −0.163 to −0.042       0.011      Lower error
+σ = 0.3                            INT     L−D              0.008     −0.010 to 0.038       0.583      Inconclusive
+σ = 0.3                            INT     L−TR             0.038     −0.019 to 0.117       0.583      Inconclusive
+σ = 0.3                            EXT     L−D             −0.002     −0.014 to 0.011       0.720      Inconclusive
+σ = 0.3                            EXT     L−TR            −0.043     −0.111 to 0.030       0.443      Inconclusive
+Deterministic, second state        INT     Q−TR             0.015     −0.004 to 0.036       0.272      Inconclusive
+Deterministic, second state        INT     Q−D              0.032      0.019 to 0.052       0.007      Higher error
+Deterministic, second state        INT     Q−Q0             0.028     0.014 to 0.047        0.012      Higher error
+Deterministic, second state        INT     L−D              0.000     −0.003 to 0.003       0.970      Equivalent
+Deterministic, second state        EXT     Q−TR             0.054     −0.113 to 0.208       0.750      Inconclusive
+Deterministic, second state        EXT     Q−D              0.319      0.231 to 0.410      <0.001      Higher error
+Deterministic, second state        EXT     Q−Q0             0.164     0.027 to 0.298        0.051      Inconclusive
+Deterministic, second state        EXT     L−D             −0.004     −0.014 to 0.001       0.750      Inconclusive
+
+
+
+                Table S6: Fixed-frequency trigonometric layer TRF with the spectrum of Q0
+                (post hoc).
+
+      Setting             Split    Contrast     Difference       95% interval      Holm p     Verdict
+      Deterministic       INT      Q−TRF          −0.008       −0.038 to 0.024      0.636     Inconclusive
+      Deterministic       INT      Q0−TRF         −0.039       −0.065 to −0.016     0.009     Lower error
+      Deterministic       INT      TRF−TR          0.028        0.003 to 0.058      0.084     Inconclusive
+      Deterministic       INT      TRF−D           0.043        0.020 to 0.071      0.009     Higher error
+      Deterministic       EXT      Q−TRF           0.230        0.130 to 0.324     <0.001     Higher error
+      Deterministic       EXT      Q0−TRF          0.050       −0.052 to 0.175      0.400     Inconclusive
+      Deterministic       EXT      TRF−TR         −0.169       −0.341 to −0.040     0.060     Inconclusive
+      Deterministic       EXT      TRF−D           0.113        0.074 to 0.158     <0.001     Higher error
+      σ = 0.1             INT      Q−TRF           0.021       −0.029 to 0.080      1.000     Inconclusive
+      σ = 0.1             INT      Q0−TRF         −0.016       −0.050 to 0.016      1.000     Inconclusive
+      σ = 0.1             INT      TRF−TR         −0.003       −0.045 to 0.036      1.000     Inconclusive
+      σ = 0.1             INT      TRF−D           0.015       −0.008 to 0.046      1.000     Inconclusive
+      σ = 0.1             EXT      Q−TRF           0.112        0.039 to 0.178      0.009     Higher error
+      σ = 0.1             EXT      Q0−TRF          0.037       −0.021 to 0.122      0.415     Inconclusive
+      σ = 0.1             EXT      TRF−TR         −0.046       −0.135 to 0.013      0.415     Inconclusive
+      σ = 0.1             EXT      TRF−D           0.045        0.011 to 0.075      0.030     Higher error
+      σ = 0.3             INT      Q−TRF           0.039       −0.000 to 0.078      0.204     Inconclusive
+      σ = 0.3             INT      Q0−TRF         −0.004       −0.063 to 0.047      1.000     Inconclusive
+      σ = 0.3             INT      TRF−TR          0.009       −0.036 to 0.065      1.000     Inconclusive
+      σ = 0.3             INT      TRF−D          −0.020       −0.076 to 0.020      0.992     Inconclusive
+      σ = 0.3             EXT      Q−TRF          −0.088       −0.194 to 0.016      0.094     Inconclusive
+      σ = 0.3             EXT      Q0−TRF         −0.072       −0.140 to −0.010     0.091     Inconclusive
+      σ = 0.3             EXT      TRF−TR          0.081        0.005 to 0.164      0.092     Inconclusive
+      σ = 0.3             EXT      TRF−D           0.122        0.032 to 0.221      0.037     Higher error
+
+
+
+                Table S7: Linear output head without the sigmoid, deterministic data (post
+                hoc).
+
+          Setting          Split     Contrast   Difference      95% interval      Holm p     Verdict
+          Deterministic    INT       Q−TR              0.021    0.004 to 0.045     0.043     Higher error
+          Deterministic    INT       Q−D               0.035    0.017 to 0.060     0.020     Higher error
+          Deterministic    INT       Q−Q0              0.026   0.008 to 0.050      0.042     Higher error
+          Deterministic    EXT       Q−TR             −0.023   −0.151 to 0.099     1.000     Inconclusive
+          Deterministic    EXT       Q−D               0.445    0.338 to 0.549    <0.001     Higher error
+          Deterministic    EXT       Q−Q0              0.043   −0.100 to 0.188     1.000     Inconclusive
+
+
+
+
+                                                          3
+                        Table S8: Noisy-data models scored against the deterministic trajectory or the
+                        mean of the five paths (post hoc). L−D is descriptive.
+
+             Setting   Split     Contrast                  Difference       95% interval      Holm p    Verdict
+             σ = 0.1   INT       vs deterministic: Q−TR        0.024       −0.046 to 0.123      0.546   Inconclusive
+             σ = 0.1   INT       vs deterministic: Q−D         0.086       −0.001 to 0.167      0.139   Inconclusive
+             σ = 0.1   INT       vs deterministic: Q−Q0        0.044       −0.033 to 0.119      0.463   Inconclusive
+             σ = 0.1   INT       vs deterministic: L−D         0.002       −0.023 to 0.032          –   Descriptive
+             σ = 0.1   INT       vs path mean: Q−TR            0.027       −0.037 to 0.117      0.456   Inconclusive
+             σ = 0.1   INT       vs path mean: Q−D             0.075       −0.001 to 0.150      0.162   Inconclusive
+             σ = 0.1   INT       vs path mean: Q−Q0            0.046       −0.027 to 0.124      0.430   Inconclusive
+             σ = 0.1   INT       vs path mean: L−D             0.001       −0.022 to 0.027          –   Descriptive
+             σ = 0.1   EXT       vs deterministic: Q−TR        0.061       −0.060 to 0.188      0.662   Inconclusive
+             σ = 0.1   EXT       vs deterministic: Q−D         0.184       0.075 to 0.286       0.006   Higher error
+             σ = 0.1   EXT       vs deterministic: Q−Q0        0.052       −0.133 to 0.200      0.662   Inconclusive
+             σ = 0.1   EXT       vs deterministic: L−D        −0.010       −0.033 to 0.008          –   Descriptive
+             σ = 0.1   EXT       vs path mean: Q−TR            0.061       −0.054 to 0.177      0.610   Inconclusive
+             σ = 0.1   EXT       vs path mean: Q−D             0.181       0.077 to 0.280       0.002   Higher error
+             σ = 0.1   EXT       vs path mean: Q−Q0            0.050       −0.126 to 0.192      0.610   Inconclusive
+             σ = 0.1   EXT       vs path mean: L−D            −0.008       −0.026 to 0.008          –   Descriptive
+             σ = 0.3   INT       vs deterministic: Q−TR       −0.000       −0.155 to 0.132      1.000   Inconclusive
+             σ = 0.3   INT       vs deterministic: Q−D         0.167       −0.039 to 0.364      0.304   Inconclusive
+             σ = 0.3   INT       vs deterministic: Q−Q0        0.016       −0.111 to 0.142      1.000   Inconclusive
+             σ = 0.3   INT       vs deterministic: L−D        −0.007       −0.103 to 0.055          –   Descriptive
+             σ = 0.3   INT       vs path mean: Q−TR            0.024       −0.100 to 0.139      1.000   Inconclusive
+             σ = 0.3   INT       vs path mean: Q−D             0.148       −0.022 to 0.346      0.312   Inconclusive
+             σ = 0.3   INT       vs path mean: Q−Q0            0.024       −0.066 to 0.144      1.000   Inconclusive
+             σ = 0.3   INT       vs path mean: L−D            −0.013       −0.081 to 0.022          –   Descriptive
+             σ = 0.3   EXT       vs deterministic: Q−TR       −0.031       −0.134 to 0.106      1.000   Inconclusive
+             σ = 0.3   EXT       vs deterministic: Q−D         0.028       −0.075 to 0.138      1.000   Inconclusive
+             σ = 0.3   EXT       vs deterministic: Q−Q0       −0.041       −0.157 to 0.042      1.000   Inconclusive
+             σ = 0.3   EXT       vs deterministic: L−D        −0.001       −0.064 to 0.068          –   Descriptive
+             σ = 0.3   EXT       vs path mean: Q−TR           −0.015       −0.114 to 0.087      1.000   Inconclusive
+             σ = 0.3   EXT       vs path mean: Q−D             0.032       −0.044 to 0.123      1.000   Inconclusive
+             σ = 0.3   EXT       vs path mean: Q−Q0           −0.018       −0.095 to 0.052      1.000   Inconclusive
+             σ = 0.3   EXT       vs path mean: L−D             0.001       −0.055 to 0.054          –   Descriptive
+
+
+Learning rates chosen by the mean validation error over seeds: EXT D 0.003; EXT Q 0.01; EXT Q0 0.003; EXT TR 0.003; INT
+D 0.01; INT Q 0.01; INT Q0 0.01; INT TR 0.01.
+
+
+                        Table S9: Main contrasts with the learning rate of each model and split chosen
+                        on the validation window (post hoc).
+
+                 Setting           Split    Contrast   Difference       95% interval       Holm p   Verdict
+                 Deterministic     INT      Q−TR           0.026    −0.009 to 0.085         0.418   Inconclusive
+                 Deterministic     INT      Q−D            0.041     0.008 to 0.100         0.214   Inconclusive
+                 Deterministic     INT      Q−Q0           0.041    0.008 to 0.099          0.214   Inconclusive
+                 Deterministic     EXT      Q−TR           0.058    −0.104 to 0.213         0.482   Inconclusive
+                 Deterministic     EXT      Q−D            0.341     0.223 to 0.461        <0.001   Higher error
+                 Deterministic     EXT      Q−Q0           0.177    0.016 to 0.328          0.051   Inconclusive
+
+
+
+
+                                                               4
+

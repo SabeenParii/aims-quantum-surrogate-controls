@@ -10,6 +10,7 @@ for a, b in (('../figures/', '../../figures/'), ('\\input{tab_', '\\input{../tab
     body = body.replace(a, b)
 assert 'todo' not in body.replace('\\todo{', 'TODO{') or True
 REF = {
+ 'caro2021': r"M. C. Caro, E. Gil-Fuster, J. J. Meyer, J. Eisert, R. Sweke, Encoding-dependent generalization bounds for parametrized quantum circuits, {\it Quantum}, \textbf{5} (2021), 582.", 'caro2021doi': '10.22331/q-2021-11-17-582',
  'schuld2022': r"M. Schuld, N. Killoran, Is quantum advantage the right goal for quantum machine learning?, {\it PRX Quantum}, \textbf{3} (2022), 030101.", 'schuld2022doi': '10.1103/PRXQuantum.3.030101',
  'raissi2019': r"M. Raissi, P. Perdikaris, G. E. Karniadakis, Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations, {\it J. Comput. Phys.}, \textbf{378} (2019), 686--707.", 'raissi2019doi': '10.1016/j.jcp.2018.10.045',
  'kyriienko2021': r"O. Kyriienko, A. E. Paine, V. E. Elfving, Solving nonlinear differential equations with differentiable quantum circuits, {\it Phys. Rev. A}, \textbf{103} (2021), 052416.", 'kyriienko2021doi': '10.1103/PhysRevA.103.052416',
@@ -26,6 +27,7 @@ REF = {
  'kingma2015': r"D. P. Kingma, J. Ba, Adam: a method for stochastic optimization, in {\it The Third International Conference on Learning Representations (ICLR)}, 2015. Available from: \url{https://arxiv.org/abs/1412.6980}.", 'kingma2015doi': None,
  'owen2007': r"A. B. Owen, The pigeonhole bootstrap, {\it Ann. Appl. Stat.}, \textbf{1} (2007), 386--411.", 'owen2007doi': '10.1214/07-AOAS122',
  'holm1979': r"S. Holm, A simple sequentially rejective multiple test procedure, {\it Scand. J. Stat.}, \textbf{6} (1979), 65--70. Available from: \url{https://www.jstor.org/stable/4615733}.", 'holm1979doi': None,
+ 'jerbi2021': r"S. Jerbi, C. Gyurik, S. Marshall, H. Briegel, V. Dunjko, Parametrized quantum policies for reinforcement learning, in {\it Advances in Neural Information Processing Systems 34 (NeurIPS 2021)}, 2021. Available from: \url{https://arxiv.org/abs/2103.05577}.", 'jerbi2021doi': None,
  'lakens2017': r"D. Lakens, Equivalence tests: a practical primer for $t$ tests, correlations, and meta-analyses, {\it Soc. Psychol. Pers. Sci.}, \textbf{8} (2017), 355--362.", 'lakens2017doi': '10.1177/1948550617697177',
 }
 order = []
@@ -68,6 +70,7 @@ tex = r"""\documentclass{aims}
 \makeatother
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 
+\makeatletter\def\@biblabel#1{\@ifnotempty{#1}{#1\hspace{0.4em}}}\makeatother
 \begin{document}
 
 \title{Does the quantum feature map help? Parameter-matched classical controls for a hybrid quantum surrogate of a breast cancer cardiotoxicity model}
@@ -112,7 +115,7 @@ This study used simulated data only and involved no human or animal subjects.
 \section*{Data and code availability}
 Protocol, amendment, code, split indices, per-run results, post hoc runs and the supplementary file with the $R^2$ values are available at \todo{repository and DOI}.
 
-\begin{thebibliography}{99}
+\begin{thebibliography}{99}\raggedright
 
 """ + "\n\n".join(bib) + r"""
 

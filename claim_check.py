@@ -26,4 +26,14 @@ for c in ('Q - D', 'QF - D'):
     for sp in ('INT', 'EXT'):
         r = g(T, 'det', sp, c); add('conclusion', f'det {sp} {c}: circuit higher than dense', round(r['diff'], 4), 'difference after Holm', sig(r))
 add('abstract', 'runs: 480 main + 240 amendment', int(L[L.model.isin(['Q','Q0','TR','D'])].runs.sum()), 'count', L[L.model.isin(['Q','Q0','TR','D'])].runs.sum() == 480 and L[L.model.isin(['QF','QF0'])].runs.sum() == 240)
+P2 = pd.read_csv('results_review2_runs_contrasts.csv'); X = pd.read_csv('results_extra_contrasts.csv')
+qd = pd.concat([P2[P2.contrast == 'Q - D'], X[(X.scenario == 'detalt') & (X.contrast == 'Q - D')]])
+better = ((qd.verdict == 'difference') & (qd['diff'] < 0)).sum()
+add('abstract, discussion, conclusion', 'post hoc checks did not change the result: Q never significantly lower error than D', f'{better} of {len(qd)} Q-D contrasts favor Q', 'zero', better == 0)
+r = P2[(P2.family == 'LR selected') & (P2.split == 'EXT') & (P2.contrast == 'Q - D')].iloc[0]
+add('results', 'LR chosen: Q-D det EXT 0.341 higher', round(r['diff'], 4), 'difference, rounds to 0.341', r.verdict == 'difference' and round(r['diff'], 3) == .341)
+r = P2[(P2.family == 'PRED vs deterministic') & (P2.scenario == 's0.1') & (P2.split == 'EXT') & (P2.contrast == 'Q - D')].iloc[0]
+add('results, discussion', 'deterministic target: Q-D s0.1 EXT 0.184 higher', round(r['diff'], 4), 'difference', r.verdict == 'difference' and round(r['diff'], 3) == .184)
+r = P2[(P2.family == 'TRF') & (P2.scenario == 'det') & (P2.split == 'EXT') & (P2.contrast == 'Q - TRF')].iloc[0]
+add('results, discussion', 'Q higher than TRF on det EXT by 0.230', round(r['diff'], 4), 'difference', r.verdict == 'difference' and round(r['diff'], 3) == .230)
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')
