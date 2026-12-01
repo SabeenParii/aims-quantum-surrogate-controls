@@ -1,0 +1,27 @@
+\begin{table}[t]\centering\small
+\caption{Prespecified contrasts of Q in macro test NRMSE. A positive difference means that Q had the larger error. Holm correction over the three contrasts of each setting. Higher or lower error requires a Holm $p$ below 0.05.}\label{tab:contrasts}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrcrl}\toprule
+Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule
+Deterministic & INT & Q$-$TR & 0.021 & 0.004 to 0.041 & 0.029 & Higher error\\
+ & INT & Q$-$D & 0.035 & 0.020 to 0.057 & 0.004 & Higher error\\
+ & INT & Q$-$Q0 & 0.032 & 0.017 to 0.051 & 0.004 & Higher error\\
+ & EXT & Q$-$TR & 0.061 & $-$0.134 to 0.233 & 0.518 & Inconclusive\\
+ & EXT & Q$-$D & 0.343 & 0.246 to 0.442 & $<$0.001 & Higher error\\
+ & EXT & Q$-$Q0 & 0.180 & 0.008 to 0.327 & 0.053 & Inconclusive\\
+\addlinespace
+$\sigma=0.1$ & INT & Q$-$TR & 0.018 & $-$0.029 to 0.076 & 0.469 & Inconclusive\\
+ & INT & Q$-$D & 0.036 & $-$0.001 to 0.083 & 0.271 & Inconclusive\\
+ & INT & Q$-$Q0 & 0.037 & $-$0.002 to 0.093 & 0.271 & Inconclusive\\
+ & EXT & Q$-$TR & 0.066 & $-$0.023 to 0.164 & 0.304 & Inconclusive\\
+ & EXT & Q$-$D & 0.157 & 0.098 to 0.225 & $<$0.001 & Higher error\\
+ & EXT & Q$-$Q0 & 0.075 & $-$0.056 to 0.176 & 0.304 & Inconclusive\\
+\addlinespace
+$\sigma=0.3$ & INT & Q$-$TR & 0.048 & $-$0.004 to 0.119 & 0.319 & Inconclusive\\
+ & INT & Q$-$D & 0.018 & $-$0.042 to 0.074 & 0.483 & Inconclusive\\
+ & INT & Q$-$Q0 & 0.043 & $-$0.015 to 0.118 & 0.370 & Inconclusive\\
+ & EXT & Q$-$TR & $-$0.007 & $-$0.067 to 0.050 & 1.000 & Inconclusive\\
+ & EXT & Q$-$D & 0.034 & $-$0.007 to 0.079 & 0.339 & Inconclusive\\
+ & EXT & Q$-$Q0 & $-$0.016 & $-$0.078 to 0.037 & 1.000 & Inconclusive\\
+\bottomrule\end{tabular}
+\end{table}
