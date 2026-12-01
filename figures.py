@@ -32,7 +32,7 @@ for row, (kind, spans) in enumerate((('INT', [((0.40, 0.60), 'test'), ((0.20, 0.
         if j == 0:
             a.set_ylabel(f'{kind} split\ncount')
         a.ticklabel_format(axis='y', style='sci', scilimits=(0, 3))
-fig.text(0.5, 0.005, 'black: deterministic; blue: SDE sigma = 0.1 (5 paths); orange: sigma = 0.3 (5 paths); '
+fig.text(0.5, 0.005, 'black: deterministic; blue: SDE $\\sigma$ = 0.1 (5 paths); orange: $\\sigma$ = 0.3 (5 paths); '
          'dark band: test window; light band: validation window', ha='center', fontsize=8)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig('figures/fig1_data_splits.pdf')
@@ -40,7 +40,7 @@ fig.savefig('figures/fig1_data_splits.png', dpi=300)
 
 # Figure 2: prespecified contrasts
 C = pd.read_csv('results/contrasts.csv')
-lab = {'det': 'deterministic', 's0.1': 'SDE, sigma 0.1', 's0.3': 'SDE, sigma 0.3'}
+lab = {'det': 'deterministic', 's0.1': 'SDE, $\\sigma$ = 0.1', 's0.3': 'SDE, $\\sigma$ = 0.3'}
 fig, axs = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
 cols = {'Q - TR': '#1b6ca8', 'Q - D': '#c0392b', 'Q - Q0': '#7d7d7d'}
 for a, kind in zip(axs, ('INT', 'EXT')):
@@ -57,7 +57,7 @@ for a, kind in zip(axs, ('INT', 'EXT')):
             y -= 1
         y -= 0.6
     a.axvline(0, color='k', lw=0.7)
-    a.axvspan(-0.01, 0.01, color='#eeeeee', lw=0)
+    a.axvspan(-0.01, 0.01, color='#cccccc', lw=0)
     a.set_title('interpolation (INT)' if kind == 'INT' else 'extrapolation (EXT)')
     a.set_xlabel('difference in macro test NRMSE (positive: Q worse)')
     a.set_yticks(ticks)

@@ -1,0 +1,143 @@
+% Draft in a generic AMS layout; to be moved into the AIMS Mathematics template when it is supplied.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\title{Does the quantum feature map help? Parameter-matched classical controls for a hybrid quantum surrogate of a breast cancer cardiotoxicity model}
+\author{Sabeen Parii\thanks{School of Computer Science and Artificial Intelligence, Wuhan University of Technology, Wuhan, China. \todo{co-authors and affiliations}}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hybrid quantum neural networks have been proposed as surrogates for the trajectories of epidemiological and pharmacological compartmental models, but their accuracy is rarely compared with that of classical networks of the same size. We take a published five-compartment model of breast cancer stages and chemotherapy-induced cardiotoxicity, generate deterministic trajectories and stochastic sample paths at two noise levels, and train a five-qubit hybrid network with three re-uploading layers together with three controls that share its classical head and its number of trainable parameters: the same circuit without entangling gates, a trigonometric feature layer and a dense tanh feature layer. All models were trained under one fixed protocol on held-out interpolation and extrapolation windows, with 480 runs over seeds and sample paths, and compared by a crossed bootstrap with Holm correction, as written down before any run. The hybrid network did not reach a lower error than any control in any of the six settings. On deterministic interpolation its normalized error was 0.021 higher than that of the trigonometric layer, 0.035 higher than that of the dense layer and 0.032 higher than that of the circuit without entanglement, and all three differences were significant. On deterministic extrapolation the dense layer was better by 0.343. With noisy data most contrasts were inconclusive. The circuit took about fifty times longer to train in simulation. A second set of runs with the exact encoding of the published circuit \todo{result}. For this task, the quantum feature map gave no measurable benefit, and such surrogates should be reported with classical controls of the same size.
+\end{abstract}
+
+\noindent\textbf{Keywords:} hybrid quantum neural network; variational quantum circuit; surrogate model; stochastic differential equations; breast cancer; cardiotoxicity; classical controls
+
+\noindent\textbf{Mathematics Subject Classification:} 68T07, 81P68, 92C50, 60H10, 62F40
+
+\section{Introduction}
+
+Compartmental models describe how a population moves between disease and treatment states, and they are increasingly solved or approximated with neural networks \citep{raissi2019}. Variational quantum circuits have been proposed for the same purpose, either to solve differential equations directly \citep{kyriienko2021} or as the feature extractor of a hybrid network trained on numerical solutions \citep{mari2020,alrajhi2026}. A circuit that encodes a scalar input as rotation angles computes a truncated Fourier series in that input \citep{schuld2021,perez2020}, and classical models can reproduce or approximate many such circuits \citep{schreiber2023,landman2023}. Benchmarks outside this field found that classical models of similar size usually match or beat quantum ones, and that removing entanglement often does not hurt \citep{bowles2024,basil2025,fulton2026}. Whether a quantum feature map helps a surrogate of a compartmental model is therefore an empirical question that needs classical controls of the same size.
+
+Alrajhi and Ullah \citep{alrajhi2026} recently studied a five-compartment model of breast cancer stages, recovery and chemotherapy-induced cardiotoxicity, proved existence, uniqueness and positivity results for its deterministic and stochastic versions, and trained a five-qubit hybrid quantum neural network (HQNN) on its numerical trajectories. They reported a coefficient of determination above 0.999 over the full time grid, which includes the training points, and a much lower value on a withheld interior window; they stated that no advantage over conventional networks had been established. Here we test that question directly.
+
+Our contributions are: (i) a protocol, fixed before any run, that compares the HQNN with three controls that share its classical head and its 1,154 trainable parameters: the circuit without its entangling gates, a trigonometric feature layer and a dense tanh feature layer; (ii) held-out interpolation and extrapolation windows on deterministic trajectories and on stochastic sample paths at two noise levels, with 480 training runs and a crossed bootstrap over sample paths and seeds; and (iii) a second, dated set of runs with the exact encoding and rotations of the published circuit.
+
+\section{Model and data}
+
+\subsection{The compartmental model}
+We use system (2.1) of \citep{alrajhi2026} with the parameter values of its Table 2. $X$ denotes patients with stage I or II breast cancer, $B$ and $C$ those with stage III and stage IV disease, $R$ those who recovered after chemotherapy and $E$ those with chemotherapy-induced cardiotoxicity:
+\begin{align}
+\dot X &= \Lambda_1-(\phi_1+\beta_2)X, \nonumber\\
+\dot B &= \Lambda_2+\beta_2X+\psi_1R-(\phi_2+\beta_1+\tau_1+\mu_1)B, \nonumber\\
+\dot C &= \Lambda_3+\beta_1B+\psi_2R-(\phi_3+\tau_2+\mu_2)C, \label{eq:model}\\
+\dot R &= \phi_1X+\phi_2B+\phi_3C-(\psi_1+\psi_2+\tau_3)R, \nonumber\\
+\dot E &= \tau_1B+\tau_2C+\tau_3R-\mu_3E. \nonumber
+\end{align}
+The initial state $(X,B,C,R,E)(0)=(50000,2000,1000,5000,500)$ is illustrative, since none is given in \citep{alrajhi2026}. Deterministic trajectories were computed on $[0,100]$ with 1,024 steps (1,025 points) by LSODA \citep{petzold1983} with relative and absolute tolerances $10^{-10}$ and $10^{-8}$. Stochastic versions add multiplicative noise $\sigma X\,dW_1,\dots,\sigma E\,dW_5$ to the five equations, as in \citep{alrajhi2026}, and were integrated by the Euler--Maruyama scheme \citep{higham2001} on the same grid, with negative values set to zero. We used $\sigma\in\{0.1,0.3\}$ and five independent paths for each (Figure~\ref{fig:data}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{../figures/fig1_data_splits.pdf}
+\caption{Deterministic trajectories (black) and stochastic sample paths ($\sigma=0.1$ blue, $\sigma=0.3$ orange) of the five compartments, with the test (dark) and validation (light) windows of the interpolation (top) and extrapolation (bottom) splits.}\label{fig:data}
+\end{figure}
+
+\subsection{Splits and normalization}
+Time was normalized to $s=t/100$ (we write $s$ to avoid a clash with the rates $\tau_i$). In the interpolation split (INT), as in the ablation of \citep{alrajhi2026}, the test window was $s\in[0.40,0.60)$ and the validation window $[0.20,0.30)$; 129 roughly equally spaced training points were taken from the rest, always including $s=0$. In the extrapolation split (EXT), training used $[0,0.70)$, validation $[0.70,0.80)$ and test $[0.80,1]$. Each compartment was scaled to $[0.05,0.95]$ with the minimum and range of its training points only.
+
+\section{Models}
+
+Every model maps $s$ to 15 features with 45 trainable parameters, followed by the same head with layers of 15, 24, 24 and 5 units (tanh, tanh, sigmoid; 1,109 parameters), so every model has 1,154 trainable parameters.
+
+\paragraph{Q, the hybrid circuit.} Five qubits start in $|0\rangle^{\otimes5}$. Each of three layers applies $R_X(\pi s)$ to every qubit, then the trainable rotation $R_Z(\gamma)R_Y(\beta)R_Z(\alpha)$ to every qubit, then a ring of CNOT gates $0\to1\to2\to3\to4\to0$. The features are the expectations of $X$, $Y$ and $Z$ on every qubit. With the input re-encoded in each layer, the features are trigonometric polynomials in $\pi s$ of degree at most three \citep{schuld2021}.
+\paragraph{Q0.} The same circuit without CNOT gates. Its state stays a product state, so each feature depends only on its own qubit.
+\paragraph{TR, trigonometric layer.} $f_j=a_j\cos(w_js+p_j)$, $j=1,\dots,15$, with trainable amplitude, frequency and phase.
+\paragraph{D, dense layer.} $f_j=a_j\tanh(w_js+b_j)$, $j=1,\dots,15$.
+\paragraph{QF and QF0 (amendment).} After the main runs we noticed that the circuit of \citep{alrajhi2026} differs from Q: it encodes $s$ by $R_Y(\omega_q s)$ followed by $R_Z(\omega_q s/2)$ with fixed frequencies $\omega=\pi(0.70,1.35,2.00,2.65,3.30)$ and uses the trainable rotation $R_Z R_Y R_X$. QF is that circuit and QF0 the same without CNOT gates; both were added in a dated amendment before their runs.
+
+The circuits were simulated exactly as state vectors in double precision with our own code; gradients were computed by the adjoint method and agreed with finite differences to a relative error below $10^{-8}$.
+
+\section{Training and analysis}
+
+All models were trained in the same way: full-batch Adam \citep{kingma2015} with learning rate $3\times10^{-3}$; loss equal to the mean squared error on the training points plus ten times the squared error at $s=0$; gradient norm clipped at 5; learning rate halved when the validation error had not improved for 250 epochs; early stopping after 750 epochs without improvement or at 5,000 epochs; the weights with the lowest validation error were kept. Initialization seeds were 0 to 9 for the deterministic data and 0 to 4 for each stochastic path, giving 480 runs for Q, Q0, TR and D, and 240 more for QF and QF0. No run was repeated or discarded.
+
+The primary outcome was the macro normalized root mean squared error (NRMSE) on the test points: the RMSE of each compartment divided by its training range, averaged over the five compartments. In each of the six settings (deterministic, $\sigma=0.1$, $\sigma=0.3$; INT, EXT) we estimated the contrasts Q$-$TR, Q$-$D and Q$-$Q0, paired by path and seed, with a crossed bootstrap over paths and seeds \citep{owen2007} (10,000 replicates; over seeds alone for the deterministic data) and Holm correction over the three contrasts \citep{holm1979}. A contrast was a difference when its 95\% interval excluded zero and equivalent when its 90\% interval lay within $\pm0.01$ \citep{lakens2017}; otherwise it was inconclusive. The protocol defined a benefit of the circuit as Q$-$TR and Q$-$D both significantly below zero after Holm correction in a setting. Protocol, code and amendment were committed to a version-controlled repository before the runs they govern.
+
+\section{Results}
+
+\begin{table}[t]\centering\small
+\caption{Macro test NRMSE (mean and standard deviation over runs).}\label{tab:levels}
+\begin{tabular}{llcccc}\toprule
+Setting & Split & Q & Q0 & TR & D\\\midrule
+Deterministic & INT & 0.043 (0.033) & 0.011 (0.008) & 0.022 (0.012) & 0.008 (0.003)\\
+ & EXT & 0.380 (0.165) & 0.200 (0.183) & 0.319 (0.243) & 0.037 (0.002)\\
+$\sigma=0.1$ & INT & 0.205 (0.063) & 0.168 (0.040) & 0.187 (0.051) & 0.169 (0.022)\\
+ & EXT & 0.396 (0.121) & 0.321 (0.122) & 0.330 (0.113) & 0.238 (0.059)\\
+$\sigma=0.3$ & INT & 0.266 (0.074) & 0.223 (0.100) & 0.218 (0.095) & 0.248 (0.084)\\
+ & EXT & 0.415 (0.213) & 0.431 (0.190) & 0.421 (0.204) & 0.381 (0.196)\\\bottomrule
+\end{tabular}
+\end{table}
+
+No run failed. The circuit did not reach a lower mean error than all controls in any setting (Table~\ref{tab:levels}), so the protocol's criterion for a benefit was met nowhere (Figure~\ref{fig:contrasts}). On deterministic interpolation, Q was worse than TR by 0.021 (95\% CI 0.004 to 0.041; Holm $p=0.029$), than D by 0.035 (0.020 to 0.057; $p=0.004$) and than Q0 by 0.032 (0.017 to 0.051; $p=0.004$). On deterministic extrapolation, Q was worse than D by 0.343 (0.246 to 0.442; $p<0.001$); the interval of Q$-$Q0 (0.180; 0.008 to 0.327) excluded zero but its Holm-adjusted $p$ was 0.053, and Q$-$TR was inconclusive. With $\sigma=0.1$, Q was worse than D on extrapolation by 0.157 (0.098 to 0.225; $p<0.001$) and every other contrast was inconclusive. With $\sigma=0.3$ all six contrasts were inconclusive; no contrast was equivalent within $\pm0.01$ NRMSE, because the intervals were wider than the margin.
+
+Among the 120 combinations of setting, split, path and seed, the lowest test error came from D in 64, Q0 in 27, TR in 18 and Q in 11. The circuit models took about 28 to 32 seconds per run in simulation against under one second for TR and D. Removing the entangling gates never made the circuit worse: Q0 was better than Q on deterministic interpolation and no contrast favoured Q.
+
+Because the interpolation test window lies on a plateau of most compartments, the test $R^2$ was dominated by small denominators and was negative for most models even when the NRMSE was small; for example D reached a test NRMSE of 0.008 and a macro $R^2$ of 0.83 on deterministic interpolation, and Q a NRMSE of 0.043 and an $R^2$ of $-6.5$. We therefore report $R^2$ only as a secondary outcome (supplementary file).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{../figures/fig2_contrasts.pdf}
+\caption{Prespecified contrasts in macro test NRMSE with 95\% bootstrap intervals; positive values mean that the circuit Q had the larger error. The grey band marks the equivalence margin of $\pm0.01$.}\label{fig:contrasts}
+\end{figure}
+
+\paragraph{Exact published circuit (amendment).} \todo{QF and QF0 results.}
+
+\section{Discussion}
+
+In this setting the quantum feature map gave no measurable benefit. A dense layer with 45 parameters was the most accurate feature map on deterministic data, and the circuit without entanglement did at least as well as the entangled one. This agrees with the view that a circuit with angle encoding is a constrained Fourier model \citep{schuld2021,schreiber2023}: on smooth, saturating trajectories, a few monotone tanh features are a better basis than bounded periodic ones, especially for extrapolation, where periodic features must turn back. The gap was largest on deterministic extrapolation, where a periodic basis cannot follow a trajectory that keeps approaching its equilibrium.
+
+With noisy data the differences shrank and the intervals widened, because the error was dominated by the noise of the path, which no surrogate of the mean trajectory can predict. This also means that a single stochastic path, as used to illustrate surrogates in earlier work, is too little to rank models: the share of runs in which Q beat TR ranged from 0.24 to 0.56 across stochastic settings.
+
+The study has limits. The main circuit Q simplified the encoding and rotations of the published circuit; the amendment tests the exact circuit \todo{summary}. We studied one compartmental model, one initial state, one head and one training schedule, chosen to match the published surrogate; other circuits, deeper heads or physics-informed losses may behave differently. The circuits were simulated without noise, so the comparison favours the circuit over any run on present hardware. Five paths per noise level give coarse estimates of path variation.
+
+\section{Conclusions}
+
+For a five-compartment breast cancer cardiotoxicity model, a five-qubit hybrid quantum surrogate was never more accurate than classical feature maps with the same number of parameters, and was less accurate than a dense layer on deterministic data. Surrogates of this kind should be reported with held-out windows, several seeds and sample paths, and classical controls of the same size.
+
+\section*{Use of Generative-AI tools declaration}
+The authors used Claude (Anthropic) to assist with writing, editing and reviewing the manuscript and the analysis code. The authors reviewed and edited all content and take full responsibility for it.
+
+\section*{Author contributions}
+\todo{CRediT}
+
+\section*{Acknowledgments}
+\todo{}
+
+\section*{Conflict of interest}
+The authors declare no conflict of interest.
+
+\section*{Data and code availability}
+Protocol, amendment, code, per-run results and figures are available at \todo{repository and DOI}.
+
+\bibliographystyle{unsrtnat}
+\begin{thebibliography}{99}
+\bibitem[Alrajhi and Ullah(2026)]{alrajhi2026} A. Alrajhi, M. Ullah, A novel quantum neural network approach for analyzing deterministic and stochastic breast cancer cardiotoxicity model, AIMS Mathematics 11 (11) (2026) 38850--38894. doi:10.3934/math.20261499.
+\bibitem[Raissi et~al.(2019)]{raissi2019} M. Raissi, P. Perdikaris, G.E. Karniadakis, Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations, J. Comput. Phys. 378 (2019) 686--707. doi:10.1016/j.jcp.2018.10.045.
+\bibitem[Kyriienko et~al.(2021)]{kyriienko2021} O. Kyriienko, A.E. Paine, V.E. Elfving, Solving nonlinear differential equations with differentiable quantum circuits, Phys. Rev. A 103 (2021) 052416. doi:10.1103/PhysRevA.103.052416.
+\bibitem[Mari et~al.(2020)]{mari2020} A. Mari, T.R. Bromley, J. Izaac, M. Schuld, N. Killoran, Transfer learning in hybrid classical-quantum neural networks, Quantum 4 (2020) 340. doi:10.22331/q-2020-10-09-340.
+\bibitem[Schuld et~al.(2021)]{schuld2021} M. Schuld, R. Sweke, J.J. Meyer, Effect of data encoding on the expressive power of variational quantum-machine-learning models, Phys. Rev. A 103 (2021) 032430. doi:10.1103/PhysRevA.103.032430.
+\bibitem[P\'erez-Salinas et~al.(2020)]{perez2020} A. P\'erez-Salinas, A. Cervera-Lierta, E. Gil-Fuster, J.I. Latorre, Data re-uploading for a universal quantum classifier, Quantum 4 (2020) 226. doi:10.22331/q-2020-02-06-226.
+\bibitem[Schreiber et~al.(2023)]{schreiber2023} F.J. Schreiber, J. Eisert, J.J. Meyer, Classical surrogates for quantum learning models, Phys. Rev. Lett. 131 (2023) 100803. doi:10.1103/PhysRevLett.131.100803.
+\bibitem[Landman et~al.(2023)]{landman2023} J. Landman, S. Thabet, C. Dalyac, H. Mhiri, E. Kashefi, Classically approximating variational quantum machine learning with random Fourier features, in: Proc. Int. Conf. Learn. Represent. (ICLR), 2023. \todo{check}
+\bibitem[Bowles et~al.(2024)]{bowles2024} J. Bowles, S. Ahmed, M. Schuld, Better than classical? The subtle art of benchmarking quantum machine learning models, arXiv:2403.07059, 2024.
+\bibitem[Basilewitsch et~al.(2025)]{basil2025} D. Basilewitsch, J.F. Bravo, C. Tutschku, F. Struckmeier, Quantum neural networks in practice: A comparative study with classical models from standard data sets to industrial images, Quantum Mach. Intell. 7 (2025) 110. doi:10.1007/s42484-025-00336-7.
+\bibitem[Fulton et~al.(2026)]{fulton2026} C.P. Fulton, I. Tsapara, L.V. Fulton, Classical SU(2) models match or exceed shallow variational quantum circuits on vision benchmarks, Quantum Mach. Intell. (2026). \todo{volume and doi from Paper 2 refs}
+\bibitem[Petzold(1983)]{petzold1983} L. Petzold, Automatic selection of methods for solving stiff and nonstiff systems of ordinary differential equations, SIAM J. Sci. Stat. Comput. 4 (1983) 136--148. doi:10.1137/0904010.
+\bibitem[Higham(2001)]{higham2001} D.J. Higham, An algorithmic introduction to numerical simulation of stochastic differential equations, SIAM Rev. 43 (2001) 525--546. doi:10.1137/S0036144500378302.
+\bibitem[Kingma and Ba(2015)]{kingma2015} D.P. Kingma, J. Ba, Adam: A method for stochastic optimization, in: Proc. Int. Conf. Learn. Represent. (ICLR), 2015.
+\bibitem[Owen(2007)]{owen2007} A.B. Owen, The pigeonhole bootstrap, Ann. Appl. Stat. 1 (2007) 386--411. doi:10.1214/07-AOAS122.
+\bibitem[Holm(1979)]{holm1979} S. Holm, A simple sequentially rejective multiple test procedure, Scand. J. Stat. 6 (1979) 65--70.
+\bibitem[Lakens(2017)]{lakens2017} D. Lakens, Equivalence tests: A practical primer for t tests, correlations, and meta-analyses, Soc. Psychol. Personal. Sci. 8 (2017) 355--362. doi:10.1177/1948550617697177.
+\end{thebibliography}
+\end{document}

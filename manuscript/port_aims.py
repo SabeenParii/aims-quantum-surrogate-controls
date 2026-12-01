@@ -10,6 +10,7 @@ for a, b in (('../figures/', '../../figures/'), ('\\input{tab_', '\\input{../tab
     body = body.replace(a, b)
 assert 'todo' not in body.replace('\\todo{', 'TODO{') or True
 REF = {
+ 'schuld2022': r"M. Schuld, N. Killoran, Is quantum advantage the right goal for quantum machine learning?, {\it PRX Quantum}, \textbf{3} (2022), 030101.", 'schuld2022doi': '10.1103/PRXQuantum.3.030101',
  'raissi2019': r"M. Raissi, P. Perdikaris, G. E. Karniadakis, Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations, {\it J. Comput. Phys.}, \textbf{378} (2019), 686--707.", 'raissi2019doi': '10.1016/j.jcp.2018.10.045',
  'kyriienko2021': r"O. Kyriienko, A. E. Paine, V. E. Elfving, Solving nonlinear differential equations with differentiable quantum circuits, {\it Phys. Rev. A}, \textbf{103} (2021), 052416.", 'kyriienko2021doi': '10.1103/PhysRevA.103.052416',
  'mari2020': r"A. Mari, T. R. Bromley, J. Izaac, M. Schuld, N. Killoran, Transfer learning in hybrid classical-quantum neural networks, {\it Quantum}, \textbf{4} (2020), 340.", 'mari2020doi': '10.22331/q-2020-10-09-340',
@@ -17,14 +18,14 @@ REF = {
  'schuld2021': r"M. Schuld, R. Sweke, J. J. Meyer, Effect of data encoding on the expressive power of variational quantum-machine-learning models, {\it Phys. Rev. A}, \textbf{103} (2021), 032430.", 'schuld2021doi': '10.1103/PhysRevA.103.032430',
  'perez2020': r"A. P\'erez-Salinas, A. Cervera-Lierta, E. Gil-Fuster, J. I. Latorre, Data re-uploading for a universal quantum classifier, {\it Quantum}, \textbf{4} (2020), 226.", 'perez2020doi': '10.22331/q-2020-02-06-226',
  'schreiber2023': r"F. J. Schreiber, J. Eisert, J. J. Meyer, Classical surrogates for quantum learning models, {\it Phys. Rev. Lett.}, \textbf{131} (2023), 100803.", 'schreiber2023doi': '10.1103/PhysRevLett.131.100803',
- 'landman2023': r"J. Landman, S. Thabet, C. Dalyac, H. Mhiri, E. Kashefi, Classically approximating variational quantum machine learning with random Fourier features, in {\it The Eleventh International Conference on Learning Representations (ICLR)}, 2023.", 'landman2023doi': None,
+ 'landman2023': r"J. Landman, S. Thabet, C. Dalyac, H. Mhiri, E. Kashefi, Classically approximating variational quantum machine learning with random Fourier features, in {\it The Eleventh International Conference on Learning Representations (ICLR)}, 2023. Available from: \url{https://arxiv.org/abs/2210.13200}.", 'landman2023doi': None,
  'basil2025': r"D. Basilewitsch, J. F. Bravo, C. Tutschku, F. Struckmeier, Quantum neural networks in practice: a comparative study with classical models from standard data sets to industrial images, {\it Quantum Mach. Intell.}, \textbf{7} (2025), 110.", 'basil2025doi': '10.1007/s42484-025-00336-7',
  'fulton2026': r"C. P. Fulton, I. Tsapara, L. V. Fulton, Classical SU(2) models match or exceed shallow variational quantum circuits on vision benchmarks, {\it Quantum Mach. Intell.}, \textbf{8} (2026), 93.", 'fulton2026doi': '10.1007/s42484-026-00430-4',
  'petzold1983': r"L. Petzold, Automatic selection of methods for solving stiff and nonstiff systems of ordinary differential equations, {\it SIAM J. Sci. Stat. Comput.}, \textbf{4} (1983), 136--148.", 'petzold1983doi': '10.1137/0904010',
  'higham2001': r"D. J. Higham, An algorithmic introduction to numerical simulation of stochastic differential equations, {\it SIAM Rev.}, \textbf{43} (2001), 525--546.", 'higham2001doi': '10.1137/S0036144500378302',
- 'kingma2015': r"D. P. Kingma, J. Ba, Adam: a method for stochastic optimization, in {\it The Third International Conference on Learning Representations (ICLR)}, 2015.", 'kingma2015doi': None,
+ 'kingma2015': r"D. P. Kingma, J. Ba, Adam: a method for stochastic optimization, in {\it The Third International Conference on Learning Representations (ICLR)}, 2015. Available from: \url{https://arxiv.org/abs/1412.6980}.", 'kingma2015doi': None,
  'owen2007': r"A. B. Owen, The pigeonhole bootstrap, {\it Ann. Appl. Stat.}, \textbf{1} (2007), 386--411.", 'owen2007doi': '10.1214/07-AOAS122',
- 'holm1979': r"S. Holm, A simple sequentially rejective multiple test procedure, {\it Scand. J. Stat.}, \textbf{6} (1979), 65--70.", 'holm1979doi': None,
+ 'holm1979': r"S. Holm, A simple sequentially rejective multiple test procedure, {\it Scand. J. Stat.}, \textbf{6} (1979), 65--70. Available from: \url{https://www.jstor.org/stable/4615733}.", 'holm1979doi': None,
  'lakens2017': r"D. Lakens, Equivalence tests: a practical primer for $t$ tests, correlations, and meta-analyses, {\it Soc. Psychol. Pers. Sci.}, \textbf{8} (2017), 355--362.", 'lakens2017doi': '10.1177/1948550617697177',
 }
 order = []
@@ -38,14 +39,15 @@ for k in order:
     d = REF[k + 'doi']
     bib.append(f"\\bibitem{{{k}}}" + (f"[{d}]" if d else '') + "\n" + REF[k] + (f" \\doilink{{https://doi.org/{d}}}" if d else ''))
 abbr = (r"\section*{Abbreviations}" "\n"
-        r"CI: confidence interval; CNOT: controlled-NOT gate; D: dense tanh feature layer; EXT: extrapolation split; "
-        r"HQNN: hybrid quantum neural network; INT: interpolation split; NRMSE: normalized root mean squared error; "
-        r"Q: five-qubit circuit with simplified encoding; Q0: Q without CNOT gates; QF: exact published circuit; "
-        r"QF0: QF without CNOT gates; RMSE: root mean squared error; SDE: stochastic differential equation; "
+        r"CNOT: controlled-NOT gate; D: dense tanh feature layer; EXT: extrapolation split; "
+        r"HQNN: hybrid quantum neural network; INT: interpolation split; L: linear feature layer; NRMSE: normalized root mean squared error; "
+        r"Q: standard data re-uploading circuit with five qubits; Q0: Q without CNOT gates; QF: exact published circuit; "
+        r"QF0: QF without CNOT gates; SDE: stochastic differential equation; "
         r"TR: trigonometric feature layer." "\n\n")
 tex = r"""\documentclass{aims}
 \usepackage{txfonts}
 \usepackage{booktabs}
+\usepackage{url}
 \usepackage{lineno}
 \linenumbers
 \def\typeofarticle{Research article}
@@ -60,6 +62,7 @@ tex = r"""\documentclass{aims}
 \def\Accepted{}
 \def\Published{}
 \numberwithin{equation}{section}
+\makeatletter\@ifundefined{proposition}{\newtheorem{proposition}{Proposition}[section]}{}\makeatother
 \makeatletter
 \renewcommand{\@biblabel}[1]{#1\hfill \hspace{-0.2cm}}
 \makeatother
@@ -103,8 +106,11 @@ This research received no external funding.
 \section*{Conflict of interest}
 All authors declare no conflicts of interest in this paper.
 
+\section*{Ethics statement}
+This study used simulated data only and involved no human or animal subjects.
+
 \section*{Data and code availability}
-Protocol, amendment, code, per-run results and figures are available at \todo{repository and DOI}.
+Protocol, amendment, code, split indices, per-run results, post hoc runs and the supplementary file with the $R^2$ values are available at \todo{repository and DOI}.
 
 \begin{thebibliography}{99}
 

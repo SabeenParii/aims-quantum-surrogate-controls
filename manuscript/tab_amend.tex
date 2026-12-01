@@ -1,8 +1,8 @@
 \begin{table}[t]\centering\small
-\caption{Contrasts of the exact published circuit QF from the amendment, read as in Table~\ref{tab:contrasts}.}\label{tab:amend}
+\caption{Contrasts of the exact published circuit QF from the amendment, read as in Table~\ref{tab:contrasts}. Higher error requires both a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05.}\label{tab:amend}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lllrcrl}\toprule
-Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule
+Setting & Split & Contrast & Difference & 95\% interval & Holm-adjusted $p$ & Verdict\\\midrule
 Deterministic & INT & QF$-$TR & 0.242 & 0.126 to 0.363 & $<$0.001 & Higher error\\
  & INT & QF$-$D & 0.256 & 0.144 to 0.379 & $<$0.001 & Higher error\\
  & INT & QF$-$QF0 & 0.204 & 0.081 to 0.329 & $<$0.001 & Higher error\\
@@ -19,7 +19,7 @@ $\sigma=0.1$ & INT & QF$-$TR & 0.106 & 0.028 to 0.185 & 0.018 & Higher error\\
 \addlinespace
 $\sigma=0.3$ & INT & QF$-$TR & 0.056 & 0.014 to 0.096 & 0.037 & Higher error\\
  & INT & QF$-$D & 0.026 & $-$0.044 to 0.078 & 0.722 & Inconclusive\\
- & INT & QF$-$QF0 & $-$0.000 & $-$0.084 to 0.069 & 0.991 & Inconclusive\\
+ & INT & QF$-$QF0 & 0.000 & $-$0.084 to 0.069 & 0.991 & Inconclusive\\
  & EXT & QF$-$TR & 0.016 & $-$0.023 to 0.065 & 0.403 & Inconclusive\\
  & EXT & QF$-$D & 0.056 & $-$0.011 to 0.126 & 0.221 & Inconclusive\\
  & EXT & QF$-$QF0 & $-$0.034 & $-$0.076 to $-$0.005 & 0.169 & Inconclusive\\
