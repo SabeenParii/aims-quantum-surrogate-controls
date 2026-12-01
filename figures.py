@@ -36,7 +36,7 @@ fig.text(0.5, 0.005, 'black: deterministic; blue: SDE sigma = 0.1 (5 paths); ora
          'dark band: test window; light band: validation window', ha='center', fontsize=8)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig('figures/fig1_data_splits.pdf')
-fig.savefig('figures/fig1_data_splits.png', dpi=200)
+fig.savefig('figures/fig1_data_splits.png', dpi=300)
 
 # Figure 2: prespecified contrasts
 C = pd.read_csv('results/contrasts.csv')
@@ -64,7 +64,7 @@ for a, kind in zip(axs, ('INT', 'EXT')):
     a.set_yticklabels(tl, fontsize=7)
 fig.tight_layout()
 fig.savefig('figures/fig2_contrasts.pdf')
-fig.savefig('figures/fig2_contrasts.png', dpi=200)
+fig.savefig('figures/fig2_contrasts.png', dpi=300)
 
 # Figure 3: per-compartment test NRMSE, INT split
 R = pd.read_csv('results/all_runs.csv')
@@ -83,5 +83,5 @@ for a, scen in zip(axs, ('det', 's0.1', 's0.3')):
 axs[0].legend(frameon=False, fontsize=8)
 fig.tight_layout()
 fig.savefig('figures/fig3_compartments.pdf')
-fig.savefig('figures/fig3_compartments.png', dpi=200)
+fig.savefig('figures/fig3_compartments.png', dpi=300)
 print('ok')
