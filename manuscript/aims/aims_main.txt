@@ -36,21 +36,19 @@ School of Computer Science and Artificial Intelligence, Wuhan University of Tech
 
 Abstract: Hybrid quantum neural networks have been proposed as time-only surrogates for compartmental models of disease, but their accuracy is rarely compared with that of classical networks of the
 same size. We revisit a published five-compartment model of breast cancer stages and chemotherapyinduced cardiotoxicity, with deterministic trajectories and stochastic sample paths at two noise levels.
-Our main circuit is a standard data re-uploading circuit with five qubits that simplifies the encoding
-of the published one; a dated amendment added the exact published circuit. Each circuit feeds the
-published classical head. Three controls replace the circuit by other feature layers with the same 1,154
-trainable parameters: the circuit without entangling gates, a classical layer of cosine features and a
-dense classical layer of saturating tanh features. We prove that each feature of the main circuit is a
-trigonometric polynomial whose degree is bounded by the number of encoding gates in the light cone
-of its measured qubit, at most 15 with entanglement and three without it. A protocol written before
-the experiments fixed the held-out interpolation and extrapolation windows and the bootstrap analysis
-with Holm correction. Its criterion for a benefit, a lower error than both classical layers, was met in
-none of the six settings. On deterministic data both the main and the exact published circuit had a
-higher normalized error than the dense layer, with gaps of 0.343 and 0.540 on extrapolation, and with
-noisy data most contrasts were inconclusive. Post hoc checks of the learning rate, the output ceiling,
-the input frequencies and scoring against the deterministic trajectory did not change the finding that the
-main circuit was never significantly more accurate than the dense layer. Time-only quantum surrogates
-of this kind should therefore be reported together with classical controls of the same size.
+Our main circuit is a five-qubit data re-uploading circuit with a simplified version of the published
+encoding; the exact published circuit was added in a protocol amendment before its runs. Each circuit
+feeds the published classical head. Three controls replace the circuit by other feature layers with the
+same 1,154 trainable parameters: the circuit without entangling gates, a classical layer of cosine features and a dense classical layer of saturating tanh features. We prove that each feature of the main
+circuit is a trigonometric polynomial whose degree is bounded by the number of encoding gates in
+its light cone, the gates that can influence the measured qubit; the bound is at most 15 with entanglement and three without it. A protocol written before the experiments fixed held-out interpolation and
+extrapolation windows and a bootstrap analysis with Holm correction. In this confirmatory test, the
+prespecified criterion for a benefit, a lower error than both classical layers, was not met in any of the
+six settings. On deterministic data, the main circuit and, in the amendment, the published circuit had a
+higher normalized error than the dense layer, with gaps of 0.343 and 0.540 on extrapolation. On noisy
+data most contrasts were inconclusive, and the design could detect only large differences. In post hoc
+checks, the main circuit was never significantly more accurate than the dense layer. Time-only quantum surrogates of this kind should therefore be reported together with classical controls of the same
+size.
 
 6
 
@@ -111,18 +109,22 @@ that is trained on numerical solutions [3, 4].
 26
 27
 
-37
+41
 
 A circuit that encodes a scalar input as rotation angles computes a truncated Fourier series of that
 input, whose frequencies are fixed by the encoding and whose coefficients are set by the trainable gates
-[5, 6]. Classical models can reproduce or closely approximate many such circuits [7, 8]. In benchmarks
-outside this field, classical models of similar size usually matched or outperformed the quantum ones,
-and removing entanglement often did not reduce accuracy [9, 10]. It has also been argued that quantum
-machine learning should be judged by what its models can learn rather than by a claimed advantage
-[11]. Whether a quantum feature map improves a surrogate of a compartmental model is therefore an
-empirical question, and it can only be answered with classical controls of the same size.
+[5, 6]. Classical models can reproduce or closely approximate many such circuits [7, 8]. Later work
+described how the frequency spectrum and its coefficients are constrained in such Fourier models [9]
+and how the frequencies relate to the gradients of re-uploading models [10]. Light-cone arguments,
+which restrict an observable to the gates that can influence it, are standard in the analysis of shallow
+circuits [11]. In benchmarks outside this field, classical models of similar size usually matched or
+outperformed the quantum ones, and removing entanglement often did not reduce accuracy [12, 13].
+It has also been argued that quantum machine learning should be judged by what its models can learn
+rather than by a claimed advantage [14]. Whether a quantum feature map improves a surrogate of a
+compartmental model is therefore an empirical question, and it can only be answered with classical
+controls of the same size.
 
-38
+42
 
 1.3. The published hybrid surrogate
 
@@ -133,11 +135,11 @@ empirical question, and it can only be answered with classical controls of the s
 34
 35
 36
-
+37
+38
 39
 40
-41
-42
+
 43
 44
 45
@@ -145,6 +147,7 @@ empirical question, and it can only be answered with classical controls of the s
 47
 48
 49
+50
 
 Alrajhi and Ullah [4] recently studied a five-compartment model of breast cancer stages, recovery
 and cardiotoxicity caused by chemotherapy. They proved existence, uniqueness and positivity results
@@ -154,32 +157,37 @@ the reported coefficient of determination exceeded 0.999, whereas on a withheld 
 much lower. The authors stated that no advantage over conventional networks had been established.
 Their ablation removed the entangling gates and the repeated encoding, and it varied the number
 of qubits. The circuit without entanglement reached a lower interpolation error than the full circuit.
-Because the variants differed in their number of parameters, the authors did not claim an architectural
-advantage. The ablation, however, contained no classical feature layer of the same size, so it could not
-show whether the circuit helps at all.
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
 3
-50
+
+53
+
+Because the variants differed in their number of parameters, the authors did not claim an architectural
+advantage. The ablation, however, contained no classical feature layer of the same size, so it could not
+show whether the circuit helps at all.
+
+54
+
+1.4. Purpose and contributions
 
 51
 52
-53
-54
+
 55
 56
 57
 58
 59
 60
-
 61
 62
 63
 64
 65
+
 66
 67
 68
@@ -189,8 +197,18 @@ Volume x, Issue x, xxx–xxx
 72
 73
 74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
 
-1.4. Purpose and contributions
 The present study asks this question directly. We keep the published model and the published
 regression head, and we replace only the feature map in front of the head. A surrogate is most useful
 for the stochastic model, which needs many sample paths and parameter values; the deterministic
@@ -198,57 +216,62 @@ system is cheap to solve. As in the published work, we study both. We also keep 
 in which time is the only input, because our question concerns the feature map of that surrogate. Each
 model is therefore a fitted curve for one parameter set, one initial state and one sample path, and our
 conclusions concern time-only surrogates of this kind, not surrogates that map parameters or initial
-states to trajectories. To our knowledge, this is the first parameter-matched and prespecified test of
-whether the quantum feature map of a published surrogate adds value. The key contributions are
-summarized as follows:
-
-• We prove that every feature of the circuits is a finite Fourier sum whose frequencies are set by
-the encoding gates in the backward light cone of the measured qubit, and we count these gates
-for the main circuit, which bounds the degree of its features by 13 to 15 and by three without
-entanglement (Proposition 3.1 and Corollary 3.2).
+states to trajectories. The model has a known closed form, which is what makes it a clean testbed: the
+ground truth is exact, and the spectral content of the trajectories can be compared with the spectrum
+of each feature map. We are not aware of an earlier parameter-matched and prespecified test of the
+quantum feature map of a published surrogate. The contributions are labeled by their evidential status:
+• Analytical: we prove that every feature of the circuits is a finite Fourier sum whose frequencies
+are set by the encoding gates in the backward light cone of the measured qubit, and we count
+these gates for the main circuit, which bounds the degree of its features by 13 to 15 and by three
+without entanglement (Proposition 3.1 and Corollary 3.2). This combines the known Fourier view
+of angle encoding with a light-cone argument and shows how entanglement enlarges the spectrum
+of each feature.
 • Confirmatory: a protocol, written before any run, compares a standard data re-uploading circuit,
 which simplifies the published HQNN, with three controls that share its classical head and its
 1,154 trainable parameters. The controls are the circuit without entangling gates, a trigonometric
 feature layer and a dense feature layer.
-• The comparison uses held-out interpolation and extrapolation windows, deterministic trajectories
-and stochastic sample paths at two noise levels, and 480 training runs over seeds and paths.
-• Differences are estimated with a crossed bootstrap over paths and seeds, with Holm correction
-and an equivalence margin fixed in advance.
-• From the dated amendment, with its own Holm families: a circuit that reproduces the published
-one exactly, in 240 further runs, which also allows a direct comparison with the published values.
+• Confirmatory: the comparison uses held-out interpolation and extrapolation windows, deterministic trajectories and stochastic sample paths at two noise levels, and 480 training runs over seeds
+and paths.
+• Confirmatory: differences are estimated with a crossed bootstrap over paths and seeds, with Holm
+correction and an equivalence margin fixed in advance.
+• Amendment, with its own Holm families: a circuit that reproduces the published one exactly, in
+240 further runs, which also allows a direct comparison with the published values.
+• Post hoc: checks of the learning rate, the output layer, fixed input frequencies, a linear feature
+layer, a second initial state, the scoring target, the statistical method and, with 20 sample paths
+per noise level, the power of the noisy-data contrasts.
 
-75
+86
 
 2. Model formulation
 
-76
+87
 
 2.1. Deterministic model
 
-77
-78
-79
-80
+88
+89
 
-We use the model of [4] with the parameter values of its Table 2, which Table 5 in the Appendix
-repeats. The population is divided into five compartments. X(t) denotes patients with stage I or II
-breast cancer, while B(t) and C(t) denote patients with stage III and stage IV disease. R(t) contains
-patients who recovered after chemotherapy, and E(t) contains patients with cardiotoxicity caused by
+We use the model of [4] with the parameter values of its Table 2, reproduced in Table 6 (Appendix).
+The population is divided into five compartments. X(t) denotes patients with stage I or II breast cancer,
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
 4
-81
+90
+91
+92
 
-82
-83
-84
-85
-86
-87
+93
+94
+95
+96
+97
+98
 
-chemotherapy. The deterministic system is
+while B(t) and C(t) denote patients with stage III and stage IV disease. R(t) contains patients who
+recovered after chemotherapy, and E(t) contains patients with cardiotoxicity caused by chemotherapy.
+The deterministic system is
 
 
 dX
@@ -278,6 +301,7 @@ dt
 
 
  dC
+(2.1)
 = Λ3 + β1 B + ψ2 R − (ϕ3 + τ2 + µ2 )C,
 
 
@@ -308,16 +332,14 @@ dE
 = τ1 B + τ2C + τ3 R − µ3 E.
 
 dt
-
-(2.1)
-
 Here Λ1 , Λ2 and Λ3 are recruitment rates, ϕi are recovery rates, βi are progression rates, ψi are relapse
 rates, τi are rates of developing cardiotoxicity and µi are removal rates. The source study does not fix
 a time unit and describes its values as illustrative [4], so all rates are per unit of model time.
 System (2.1) is linear with constant coefficients, ẋ = Ax + ℓ with ℓ = (Λ1 , Λ2 , Λ3 , 0, 0)⊤ . With the
-values of Table 5, the matrix A has the real eigenvalues −0.616, −0.388, −0.127, −0.064 and −0.0256,
+values of Table 6, the matrix A has the real eigenvalues −0.616, −0.388, −0.127, −0.064 and −0.0256,
 so every solution has the closed form
-x(t) = x∗ +
+x(t) = x +
+∗
 
 5
 X
@@ -329,12 +351,12 @@ x∗ = −A−1 ℓ ≈ (218750, 17889, 61827, 27050, 473800),
 (2.2)
 
 i=1
-88
-89
-90
-91
-92
-93
+99
+100
+101
+102
+103
+104
 
 where vi are the eigenvectors and the ci are fixed by the initial state. Every compartment is therefore
 a constant plus a sum of decaying exponentials, and the slowest mode, e−0.0256t , keeps E rising at
@@ -346,20 +368,17 @@ a second state (Section 4.5). The state is
 
 (2.3)
 
-95
+106
 
-The system was solved on [0, 100] with 1,024 steps by LSODA [12], with relative and absolute tolerances of 10−10 and 10−8 .
+The system was solved on [0, 100] with 1,024 steps by LSODA [15], with relative and absolute tolerances of 10−10 and 10−8 .
 
-96
+107
 
 2.2. Stochastic model
 
-94
+105
 
-97
-
-98
-99
+108
 
 Following [4], the stochastic version adds multiplicative noise to every compartment:
 
@@ -418,48 +437,20 @@ dC = Λ3 + β1 B + ψ2 R − (ϕ3 + τ2 + µ2 )C dt + σC dW3 ,
 
 
 
-ϕ
-X
-+
-ϕ
-B
-+
-ϕ
-C
-−
-(ψ
-+
-ψ
-+
-τ
-)R
-dt + σR dW4 ,
-dR
-=
-1
-2
-3
-1
-2
-3
+dR = ϕ1 X + ϕ2 B + ϕ3C − (ψ1 + ψ2 + τ3 )R dt + σR dW4 ,
 
 
 
-
-
 
-dE = τ B + τ C + τ R − µ E dt + σE dW ,
+dE = τ B + τ C + τ R − µ E dt + σE dW ,
 1
 2
 3
 3
 5
+AIMS Mathematics
 
 (2.4)
-
-where W1 , . . . , W5 are independent Wiener processes. The published study reports the noise intensity
-only as an indicator, equal to one when noise is active. We therefore used two explicit levels, σ =
-AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
@@ -476,7 +467,7 @@ R: recovered
 
 106
 
-number of patients (log scale)
+individuals, model units (log scale)
 EXT split
 INT split
 
@@ -579,45 +570,49 @@ and σ = 0.3 in orange, on a logarithmic axis. The dark band marks the test wind
 light band the validation window of the interpolation split in the top row and the extrapolation
 split in the bottom row.
 
-107
+118
 
+where W1 , . . . , W5 are independent Wiener processes. The published study reports the noise intensity
+only as an indicator, equal to one when noise is active. We therefore used two explicit levels, σ =
 0.1 and σ = 0.3, which are illustrative and not fitted to cohort data. With multiplicative noise the
 variance of log X grows like σ2 t, so the paths at σ = 0.3 are very irregular. Five independent sample
-paths for each level were generated by the Euler–Maruyama scheme [13] on the same grid, with step
+paths for each level were generated by the Euler–Maruyama scheme [16] on the same grid, with step
 ∆t = 100/1024 and the NumPy default generator with seeds 1000 to 1004 and 2000 to 2004. Negative
 values would have been set to zero, but none occurred at either level. Because the drift of (2.4) is
 linear and the noise enters through Itô integrals with zero mean, the expected path E[x(t)] solves (2.1),
 so the deterministic trajectory is the mean of the stochastic process. Figure 1 shows the deterministic
 trajectories and the sample paths.
 
-108
+119
 
 3. Surrogate models
 
-109
+120
 
 3.1. Shared regression head
 
-100
-101
-102
-103
-104
-105
-106
-
+109
 110
 111
 112
+113
+114
+115
+116
+117
+
+121
+122
+123
 
 Every surrogate takes the normalized time s = t/100 as input and maps it to a feature vector
 f (s) ∈ R15 with 45 trainable parameters. The normalized time, denoted τ in [4], is written s here to
 avoid confusion with the rates τi . All surrogates then use the published head,
 h1 = tanh(W1 f + b1 ),
 
-113
-114
-115
+124
+125
+126
 
 h2 = tanh(W2 h1 + b2 ),
 
@@ -632,11 +627,11 @@ AIMS Mathematics
 Volume x, Issue x, xxx–xxx
 
 6
-116
-117
-118
-119
-120
+127
+128
+129
+130
+131
 
 3.2. The hybrid circuit Q and its version without entanglement Q0
 Q, five qubits start in the state |0⟩⊗5 . NEach of three layers applies the encoding S (s) =
@@ -653,35 +648,34 @@ qubit 6 means qubit 1, so that
 Y
 
 
-|ψ(s)⟩ =
 Uent V(θl ) S (s) |0⟩⊗5 .
+|ψ(s)⟩ =
 
 (3.2)
 
 l=1
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
 132
 133
-
 134
 135
 136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
 
 The 15 features are the expectations ⟨ψ(s)|Pq |ψ(s)⟩ of the Pauli operators P ∈ {X, Y, Z} on each qubit
 q. Q0 is the same circuit with Uent removed. Its state then remains a product state, and each feature
 depends only on the angles of its own qubit, as in the ablation of [4]. We call Q a standard data
 re-uploading circuit, because it repeats a fixed angle encoding before every trainable layer [6].
-The frequencies that such a circuit can represent follow from its encoding gates [5, 14]. The next
+The frequencies that such a circuit can represent follow from its encoding gates [5, 17]. The next
 result is a light-cone refinement of this known spectral result: it restricts the spectrum of each feature
 to the encoding gates that can influence its measurement, which shows how entanglement enlarges the
 spectrum. We first make the light cone precise. Write the circuit as a sequence of gates g1 , . . . , gT in
@@ -703,46 +697,8 @@ kg ωg : kg ∈ {−1, 0, 1} ,
 (3.3)
 ν∈Ωq
 
-137
-
-138
-139
-140
-141
-142
-143
-144
-145
-
-146
-147
-
 148
 149
-
-g∈Gq
-
-with coefficients c−ν = cν that depend only on the trainable parameters.
-Proof. Write the circuit as U(s) = WL E L (s) · · · W1 E1 (s), where each El (s) is a product of encoding
-gates and each Wl is fixed. In the Heisenberg picture, fq (s) = ⟨0|U(s)† Pq U(s)|0⟩. Conjugate Pq layer
-by layer, starting from the last layer. At each step the conjugated operator acts nontrivially only on the
-qubits of the backward light cone up to that layer, so a single-qubit gate on any other qubit commutes
-with it, and the gate and its adjoint cancel. Only the encoding gates in Gq therefore remain. Each of
-them has the spectral form e−isωgGg = e−isωg /2 Π+g + eisωg /2 Π−g with projectors Π±g . Expanding U † and U
-′
-in these forms gives a sum of terms whose phases are eisωg (µg −µg ) with µg , µ′g ∈ {± 12 } for every g ∈ Gq ,
-P
-so each frequency has the form g kg ωg with kg = µg − µ′g ∈ {−1, 0, 1}. Since fq is real, c−ν = cν .
-□
-Corollary 3.2. Every feature of Q measured on qubit q is a trigonometric polynomial in πs of degree
-at most dq , with (d1 , . . . , d5 ) = (15, 13, 14, 15, 15). Every feature of Q0 has degree at most three.
-Proof. All encoding gates of Q and Q0 are RX (πs) = e−iπsX/2 , so ωg = π for every g, and the set Ωq
-of Proposition 3.1 consists of the multiples kπ with integers |k| ≤ |Gq |. Hence the degree is at most
-AIMS Mathematics
-
-Volume x, Issue x, xxx–xxx
-
-7
 150
 151
 152
@@ -752,6 +708,61 @@ Volume x, Issue x, xxx–xxx
 156
 157
 
+g∈Gq
+
+with coefficients c−ν = cν that depend only on the trainable parameters.
+Proof. Write U(s) = gT · · · g1 and, in the Heisenberg picture, fq (s) = ⟨0|O0 |0⟩, where OT = Pq and
+Ot−1 = g†t Ot gt for t = T, . . . , 1. We show by induction over t = T, . . . , 0 that Ot acts nontrivially only
+P
+on the qubits in Lt and has the form Ot = ν eiνs At,ν , where the At,ν do not depend on s and every ν
+P
+is a sum kg ωg with kg ∈ {−1, 0, 1} over the encoding gates g ∈ Gq among gt+1 , . . . , gT . For t = T
+this holds with OT = Pq and LT = {q}. Assume it holds for t and consider gt . If gt acts only on qubits
+outside Lt , it commutes with Ot , so Ot−1 = Ot and Lt−1 = Lt . If gt is a fixed gate whose support meets
+Lt , conjugation keeps every At,ν independent of s and enlarges the support to Lt ∪ supp(gt ), which is
+Lt−1 for a two-qubit gate and Lt for a single-qubit gate. If gt is an encoding gate on a qubit in Lt , then
+gt ∈ Gq , and with the spectral form e−isωgGg = e−isωg /2 Π+g + eisωg /2 Π−g we obtain
+X
+′
+′
+g†t Ot gt =
+eisωg (µ−µ ) Πµg Ot Πµg ,
+µ,µ′ ∈{± 21 }
+
+158
+159
+
+which adds kg ωg with kg = µ − µ′ ∈ {−1, 0, 1} to every frequency and keeps the support. This completes
+the induction. At t = 0 we obtain (3.3) with cν = ⟨0|A0,ν |0⟩, and c−ν = cν because fq is real. The set Ωq
+AIMS Mathematics
+
+Volume x, Issue x, xxx–xxx
+
+7
+160
+161
+
+162
+163
+
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+
+is an upper bound on the spectrum: some coefficients may vanish, and which frequencies are attained
+depends on the measured Pauli operator and on the trainable parameters.
+□
+Corollary 3.2. Every feature of Q measured on qubit q is a trigonometric polynomial in πs of degree
+at most dq , with (d1 , . . . , d5 ) = (15, 13, 14, 15, 15). Every feature of Q0 has degree at most three.
+Proof. All encoding gates of Q and Q0 are RX (πs) = e−iπsX/2 , so ωg = π for every g, and the set Ωq
+of Proposition 3.1 consists of the multiples kπ with integers |k| ≤ |Gq |. Hence the degree is at most
 dq = |Gq |. In Q0 there are no two-qubit gates, so Lt = {q} for all t and Gq contains the three encoding
 gates of qubit q. In Q, each layer ends with the ring CNOT(1, 2), CNOT(2, 3), . . . , CNOT(5, 1), and
 the encoding gates of a layer come before its ring. Passing backward through the last ring, the set {q}
@@ -762,7 +773,7 @@ sets. The last layer therefore contributes 5, 3 or 4 encoding gates, and the fir
 five each, which gives dq = 15, 13, 14, 15, 15.
 □
 
-166
+182
 
 An exact simulation with five random parameter sets agrees with the corollary. Every feature of
 Q0 had degree three. The features ⟨Yq ⟩ of Q reached the bound dq exactly, whereas the features ⟨Xq ⟩
@@ -774,20 +785,20 @@ Section 6.1. The same result applies to the circuits QF and QF0 of Section 3.4, 
 have the frequencies ωq and ωq /2 on qubit q. A feature of QF0 then has frequencies ωq (a + b/2) with
 integers |a|, |b| ≤ 3, whereas a feature of QF can combine the frequencies of all five qubits.
 
-167
+183
 
 3.3. Classical controls
 
-158
-159
-160
-161
-162
-163
-164
-165
+174
+175
+176
+177
+178
+179
+180
+181
 
-168
+184
 
 The trigonometric layer TR and the dense layer D compute
 f jTR (s) = a j cos(w j s + p j ),
@@ -798,18 +809,26 @@ j = 1, . . . , 15,
 
 (3.4)
 
-170
+187
 
 each with a trainable amplitude, frequency and phase or offset. TR spans the same kind of periodic
 functions as a single encoding layer of the circuit, whereas D provides monotone features that saturate.
+Table 1 summarizes all feature maps of the study.
 
-171
+188
 
 3.4. The exact published circuit QF and QF0
 
-169
+185
+186
 
-178
+189
+190
+191
+192
+193
+194
+195
 
 The circuit of [4] differs from Q in its encoding and rotations. It encodes s on qubit q by RY (ωq s)
 followed by RZ (ωq s/2), with the fixed frequencies ω = π(0.70, 1.35, 2.00, 2.65, 3.30), and its trainable
@@ -818,52 +837,113 @@ Q, both have three layers and 45 trainable parameters, so every model keeps 1,15
 were added by a dated amendment, which Section 4.5 describes.
 All circuits were simulated exactly as state vectors in double precision. Gradients were computed
 by the adjoint method, and they agreed with finite differences to a relative error below 10−8 .
-
-179
-
-4. Experimental design and statistical analysis
-
-180
-
-4.1. Data splits and normalization
-
-172
-173
-174
-175
-176
-177
-
-181
-182
-183
-184
-
-The interpolation split (INT) follows the ablation of [4]. Its test window is s ∈ [0.40, 0.60) and its
-validation window is [0.20, 0.30), and 129 roughly equally spaced training points were taken from the
-remaining grid, always including s = 0. The exact indices of all splits are stored with the code. In
-the extrapolation split (EXT), training used [0, 0.70), validation [0.70, 0.80) and testing [0.80, 1]. Each
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
 8
 
-186
+Table 1. Feature maps compared in front of the shared head. Every map except L has 45
+trainable parameters, so every model except L has 1,154.
+Name
 
+Feature f j (s)
+
+Parameters
+
+Status
+
+Q
+Q0
+
+Pauli expectation of the circuit (3.2)
+as Q, without CNOT gates
+
+45
+45
+
+Protocol
+Protocol
+
+TR
+
+a j cos(w j s + p j )
+
+45
+
+Protocol
+
+D
+
+a j tanh(w j s + b j )
+
+45
+
+Protocol
+
+QF
+
+Pauli expectation of the published circuit
+
+45
+
+Amendment
+
+QF0
+
+as QF, without CNOT gates
+
+45
+
+Amendment
+
+TRF
+
+a j cos(k j πs + p j ) + c j , k j ∈ {1, 2, 3}
+
+45
+
+Post hoc
+
+L
+
+wjs + bj
+
+30
+
+Post hoc
+
+196
+
+4. Experimental design and statistical analysis
+
+197
+
+4.1. Data splits and normalization
+
+203
+
+The interpolation split (INT) follows the ablation of [4]. Its test window is s ∈ [0.40, 0.60) and its
+validation window is [0.20, 0.30), and 129 roughly equally spaced training points were taken from the
+remaining grid, always including s = 0. The exact indices of all splits are stored with the code. In
+the extrapolation split (EXT), training used [0, 0.70), validation [0.70, 0.80) and testing [0.80, 1]. Each
 compartment was scaled to [0.05, 0.95] using the minimum and range of its training points only, so
 that no test information entered the normalization.
 
-187
+204
 
 4.2. Training
 
-185
+198
+199
+200
+201
+202
 
-188
-189
+205
+206
 
-All models were trained with the same settings. We used full-batch Adam [15] with an initial
+All models were trained with the same settings. We used full-batch Adam [18] with an initial
 learning rate of 3 × 10−3 and the loss
 N
 
@@ -876,10 +956,19 @@ ŷ(0) − y0 ,
 L=
 5N n=1
 5
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
 
 (4.1)
-
-202
 
 where the second term weights the initial condition at the single point s = 0, which is also a training
 point. The weight of 10 on the initial condition and the 129 training points of the interpolation split
@@ -890,115 +979,34 @@ These settings follow [4] with two exceptions. Their scheduler waited 75 evaluat
 the rate. We used a patience of 250 epochs so that the rate was not halved before the more slowly
 converging circuits had settled, and a post hoc check varies the initial rate (Section 4.5). Their ablation
 used three seeds on one path. We used seeds 0 to 9 for the deterministic data and seeds 0 to 4 on each
-of the five paths for noisy data. This gave 480 runs for Q, Q0, TR and D and 240 runs for QF and QF0.
-No run was repeated or discarded. Every run used one core of an Intel Xeon processor at 2.10 GHz,
-with Python 3.13, NumPy 2.5 and SciPy 1.18; the circuits were simulated by our own state-vector
-code.
-
-203
-
-4.3. Error measure
-
-190
-191
-192
-193
-194
-195
-196
-197
-198
-199
-200
-201
-
-204
-
-The primary outcome was the macro normalized root mean squared error on the M test points,
-v
-t
-5
-M
-2
-1X 1
-1 X
-NRMSE =
-ŷk (sm ) − yk (sm ) ,
-(4.2)
-5 k=1 rk M m=1
-
-207
-
-where rk is the range of compartment k over its training points. The errors are computed in the original units, and “macro” means the unweighted mean over the five compartments. The coefficient of
-determination was recorded as a secondary outcome.
-
-208
-
-4.4. Contrasts, bootstrap and decision rules
-
-205
-206
-
-209
-210
-
-There are six settings, formed by three data types and two splits. In each setting we estimated the
-contrasts Q−TR, Q−D and Q−Q0. For two models a and b, the contrast is the mean paired difference
-P
-
-S
-
-
-1 XX
-∆ab =
-NRMSEa,ps − NRMSEb,ps
-PS p=1 s=1
-211
-212
-213
-
-(4.3)
-
-over P paths and S seeds, so a positive value means that a had the larger error. Intervals came from a
-crossed bootstrap that resampled paths and seeds independently with replacement, with 10,000 replicates [16]. For deterministic data only the seeds were resampled. The 95% and 90% intervals are
+of the five paths on noisy data. This gave 480 runs for Q, Q0, TR and D and 240 runs for QF and QF0.
+No run was repeated or discarded.
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
 9
 
-234
+230
 
-percentile intervals of the bootstrap distribution. The p-value of a contrast is the share of bootstrap
-replicates, centered at zero, whose absolute value is at least as large as the observed difference [16].
-We applied Holm correction over the three contrasts of each setting [17], because each setting
-answers a separate question about one type of data and one split. A contrast showed a difference
-when its 95% interval excluded zero and its Holm-adjusted p-value was below 0.05. The two parts
-of this rule come from different summaries of the bootstrap distribution, so they can disagree when
-that distribution is skewed. In such a case the contrast does not meet the rule and is reported as
-inconclusive. For deterministic data, the inference is conditional on one trajectory and generalizes
-over optimizer initializations only. Because the percentile bootstrap can undercover with ten seeds, we
-also report, post hoc, an exact paired sign-flip permutation test over the ten seeds, with all 210 = 1,024
-sign patterns. A contrast was called equivalent when its 90% interval lay within ±0.01 NRMSE, which
-follows the logic of two one-sided tests [18], and inconclusive otherwise. The protocol defined a benefit
-of the circuit as Q−TR and Q−D both being differences below zero in the same setting.
-The margin of 0.01 NRMSE equals one percent of the training range of each compartment. A
-difference of this size is hardly visible in a plot of the trajectories, so we regarded it as negligible.
-The margin was fixed in the protocol before any run. It is smaller than the error of every model
-with noisy data, and with five paths the 90% intervals of the noisy settings were 0.05 to 0.20 wide.
-Equivalence therefore could not be shown with noisy data at the planned sample size, and we report
-this as a limit of the design. The difference that the noisy-data design would detect with 80% power, 2.8
-bootstrap standard errors, was 0.05 to 0.17 NRMSE (supplementary Table S11). Smaller differences
-could therefore have been missed with noisy data.
+Reproducibility details The circuit angles of Q, Q0, QF and QF0 were drawn uniformly from
+[0, 2π). TR started with amplitudes 1, frequencies uniform on [0, 3π) and phases uniform on [0, 2π),
+and D with amplitudes 1, slopes from N(0, 9) and offsets from N(0, 1). The weights of the head were
+drawn with the Glorot uniform rule and its biases set to zero. The random generator of each run was
+seeded with the run seed. Adam used β1 = 0.9, β2 = 0.999 and ϵ = 10−8 . Both splits used 129 training
+points; in the extrapolation split they were roughly equally spaced over the 717 grid points of [0, 0.70),
+again including s = 0. The validation error was the mean squared error over all scaled targets of the
+validation window, and the same scheduler and stopping rule were applied to all six feature maps. In
+the state vector, qubit 1 is the most significant factor of the Kronecker product, and V applies RZ (α)
+first and RZ (γ) last. The bootstrap generators were seeded with 2026 for the protocol analysis and
+20261201 for the amendment, and the replicates are stored with the code. Every run used one core of
+an Intel Xeon processor at 2.10 GHz, with Python 3.13, NumPy 2.5 and SciPy 1.18; the circuits were
+simulated by our own state-vector code.
 
-235
+231
 
-4.5. Protocol, amendment and post hoc checks
+4.3. Error measure
 
-214
-215
-216
-217
 218
 219
 220
@@ -1011,14 +1019,44 @@ could therefore have been missed with noisy data.
 227
 228
 229
-230
-231
+
 232
-233
+
+The primary outcome was the macro normalized root mean squared error on the M test points,
+v
+t
+5
+M
+X
+2
+1
+1
+1 X
+NRMSE =
+(4.2)
+ŷk (sm ) − yk (sm ) ,
+5 k=1 rk M m=1
+
+235
+
+where rk is the range of compartment k over its training points. The errors are computed in the original units, and “macro” means the unweighted mean over the five compartments. The coefficient of
+determination was recorded as a secondary outcome.
 
 236
+
+4.4. Contrasts, bootstrap and decision rules
+
+233
+234
+
 237
 238
+
+There are six settings, formed by three data types and two splits. In each setting we estimated the
+contrasts Q−TR, Q−D and Q−Q0. For two models a and b, the contrast is the mean paired difference
+P
+
+∆ab =
 239
 240
 241
@@ -1031,11 +1069,94 @@ could therefore have been missed with noisy data.
 248
 249
 250
+
+S
+
+
+1 XX
+NRMSEa,ps − NRMSEb,ps
+PS p=1 s=1
+
+(4.3)
+
+over P paths and S seeds, so a positive value means that a had the larger error. Intervals came from a
+crossed bootstrap that resampled paths and seeds independently with replacement, with 10,000 replicates [19]. On deterministic data, only the seeds were resampled. The 95% and 90% intervals are
+percentile intervals of the bootstrap distribution. The p-value of a contrast is the share of bootstrap
+replicates, centered at zero, whose absolute value is at least as large as the observed difference [19].
+We applied Holm correction over the three contrasts of each setting [20], because each setting
+answers a separate question about one type of data and one split. A contrast showed a difference
+when its 95% interval excluded zero and its Holm-adjusted p-value was below 0.05. The two parts
+of this rule come from different summaries of the bootstrap distribution, so they can disagree when
+that distribution is skewed. In such a case the contrast does not meet the rule and is reported as
+inconclusive. On deterministic data, the inference is conditional on one trajectory and generalizes over
+optimizer initializations only. Because the percentile bootstrap can undercover with ten seeds, we also
+AIMS Mathematics
+
+Volume x, Issue x, xxx–xxx
+
+10
 251
 252
 253
 254
+
+report, post hoc, an exact paired sign-flip permutation test over the ten seeds, with all 210 = 1,024
+sign patterns. A contrast was called equivalent when its 90% interval lay within ±0.01 NRMSE, which
+follows the logic of two one-sided tests [21], and inconclusive otherwise. The protocol defined a benefit
+of the circuit as Q−TR and Q−D both being differences below zero in the same setting.
+
+262
+
+The margin of 0.01 NRMSE equals one percent of the training range of each compartment. A
+difference of this size is hardly visible in a plot of the trajectories, so we regarded it as negligible.
+The margin was fixed in the protocol before any run. It is smaller than the error of every model
+on noisy data, and with five paths the 90% intervals of the noisy settings were 0.05 to 0.20 wide.
+Equivalence therefore could not be shown on noisy data at the planned sample size, and we report this
+as a limit of the design. The difference that the noisy-data design would detect with 80% power, 2.8
+bootstrap standard errors, was 0.05 to 0.17 NRMSE (supplementary Table S11). Smaller differences
+could therefore have been missed on noisy data.
+
+263
+
+4.5. Protocol, amendment and post hoc checks
+
 255
+256
+257
+258
+259
+260
+261
+
+264
+265
+266
+267
+268
+269
+
+270
+271
+272
+273
+274
+275
+276
+
+277
+278
+279
+280
+281
+282
+283
+284
+285
+
+286
+287
+288
+289
 
 The protocol and the experiment code were committed to a version-controlled repository on 1 December 2026 at 00:07 (UTC+8), before any run (commit 1524752). After the main runs we noticed
 that Q differs from the circuit of [4], and a dated amendment, committed at 02:08 on the same day
@@ -1056,13 +1177,19 @@ A linear output head without the sigmoid removes the ceiling of the scaled targe
 settings, the trained models were run again with the same seeds, which reproduces them exactly, and
 their predictions were scored against the deterministic trajectory and against the mean of the five paths
 instead of the path they were trained on. Finally, the four main models were trained on deterministic
+data with initial learning rates of 10−3 and 10−2 in addition to 3 × 10−3 , and the rate of each model and
+split was chosen by the mean validation error over seeds.
+Two checks address the statistics. We report unadjusted p-values, simultaneous Bonferroni intervals
+at level 1 − 0.05/3 for the three contrasts of a setting, and a random-effects analysis in which the paired
+differences are decomposed by a two-way analysis of variance into path, seed and residual components,
+with a t interval on min(P, S ) − 1 degrees of freedom.
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
-10
+11
 
-Table 1. Macro test NRMSE, mean and standard deviation over runs. For noisy data the standard deviation is pooled over paths and seeds, whereas the bootstrap treats the two sources
+Table 2. Macro test NRMSE, mean and standard deviation over runs. On noisy data the standard deviation is pooled over paths and seeds, whereas the bootstrap treats the two sources
 separately. QF and QF0 come from the amendment.
 Setting
 
@@ -1100,102 +1227,102 @@ INT
 
 EXT 0.415 (0.213) 0.431 (0.190) 0.421 (0.204) 0.381 (0.196) 0.437 (0.229) 0.471 (0.218)
 
-261
-
-data with initial learning rates of 10−3 and 10−2 in addition to 3 × 10−3 , and the rate of each model and
-split was chosen by the mean validation error over seeds.
-Two checks address the statistics. We report unadjusted p-values, simultaneous Bonferroni intervals
-at level 1 − 0.05/3 for the three contrasts of a setting, and a random-effects analysis in which the paired
-differences are decomposed by a two-way analysis of variance into path, seed and residual components,
-with a t interval on min(P, S ) − 1 degrees of freedom.
-
-262
+290
 
 5. Results
 
-263
+291
 
 5.1. Overall accuracy
 
-256
-257
-258
-259
-260
+296
 
-268
-
-All 720 runs finished without failure. Table 1 reports the mean error of every model, and Table 2
+All 720 runs finished without failure. Table 2 reports the mean error of every model, and Table 3
 and Figure 2 report the prespecified contrasts. The criterion for a benefit of the circuit was met in none
 of the six settings, and Q never had the lowest mean error among the four main models. In other words,
 replacing the classical feature layer by the circuit never reduced the error in a way that the protocol
 could detect.
 
-269
+297
 
 5.2. Deterministic data
 
-264
-265
-266
-267
+292
+293
+294
+295
 
-275
+305
 
 On deterministic interpolation, Q had a higher error than all three controls, by 0.021 against TR,
 0.035 against D and 0.032 against Q0. On deterministic extrapolation the gap to the dense layer grew
 to 0.343. This is the setting in which the trajectory has to be continued beyond the training data, and
-the gap between the circuit and the classical layers was largest there. The contrast between Q and Q0
-had an interval above zero on extrapolation, but its Holm-adjusted p-value was 0.053, so it did not
-meet the rule and remained inconclusive.
+the gap between the circuit and the classical layers was largest there. The gap did not come from the
+output ceiling in compartment E: averaged over X, B, C and R only, the extrapolation error was 0.334
+for Q and 0.009 for D (supplementary Table S12). The contrast between Q and Q0 had an interval
+above zero on extrapolation, but its Holm-adjusted p-value was 0.053, so it did not meet the rule and
+remained inconclusive.
 
-276
+306
 
 5.3. Stochastic data
 
-270
-271
-272
-273
-274
+298
+299
+300
+301
+302
+303
+304
 
-277
-278
-279
-280
-281
+311
 
 With σ = 0.1, Q had a higher error than D on extrapolation by 0.157, while all other contrasts at
 this noise level were inconclusive. With σ = 0.3, all six contrasts were inconclusive. No contrast was
 equivalent within ±0.01, because every interval was wider than this margin. The inconclusive contrasts
 therefore leave open both a benefit and a harm of the circuit within their intervals, and they should not
 be read as showing that the models perform alike.
+
+312
+
+5.4. Model ranking, entanglement and cost
+
+307
+308
+309
+310
+
+313
+314
+
+On deterministic data, D gave the lowest test error in 16 of the 20 combinations of split and seed,
+Q0 in 3, TR in 1 and Q in none. On noisy data, where a single run is largely decided by the noise of
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
-11
+12
 
-Table 2. Prespecified contrasts of Q in macro test NRMSE. A positive difference means
+Table 3. Prespecified contrasts of Q in macro test NRMSE. A positive difference means
 that Q had the larger error. Holm correction over the three contrasts of each setting. Higher
 or lower error requires both a 95% interval that excludes zero and a Holm-adjusted p-value
 below 0.05; equivalence requires a 90% interval within ±0.01.
 Setting
 
-284
-285
-286
-287
-288
-289
-290
-291
-292
-293
-294
-295
-296
-297
+317
+318
+319
+320
+321
+322
+
+323
+324
+325
+326
+327
+328
+329
 
 Holm-adjusted p Verdict
 
@@ -1337,7 +1464,7 @@ EXT Q−Q0
 
 σ = 0.3
 
-283
+316
 
 95% interval
 
@@ -1345,38 +1472,37 @@ Deterministic INT
 
 σ = 0.1
 
-282
+315
 
 Split Contrast Difference
 
-5.4. Model ranking, entanglement and cost
-On deterministic data, D gave the lowest test error in 16 of the 20 combinations of split and seed,
-Q0 in 3, TR in 1 and Q in none. On noisy data, where a single run is largely decided by the noise of its
-path, D gave the lowest error in 48 of the 100 combinations of split, path and seed, Q0 in 24, TR in 17
-and Q in 11. Entanglement did not help. Q had a significantly higher error than Q0 on deterministic
-interpolation, and no contrast showed a significantly lower error for Q than for Q0. This agrees with
-the published ablation, in which the circuit without entanglement also had the lower error [4]. The
-circuits were also far more expensive, since one run took 16 to 149 seconds in simulation, compared
-with 0.4 to 3 seconds for TR and D on the same processor. These times refer to classical simulation
-and do not represent the cost on quantum hardware, which would add shot noise and queueing.
+its path, D gave the lowest error in 48 of the 100 combinations of split, path and seed, Q0 in 24, TR
+in 17 and Q in 11. Entanglement showed no detectable benefit. Q had a significantly higher error than
+Q0 on deterministic interpolation, and no contrast showed a significantly lower error for Q than for
+Q0. This agrees with the published ablation, in which the circuit without entanglement also had the
+lower error [4]. The circuits were also far more expensive, since one run took 16 to 149 seconds in
+simulation, compared with 0.4 to 3 seconds for TR and D on the same processor. These times refer to
+classical simulation and do not represent the cost on quantum hardware, which would add shot noise
+and queueing.
 The interpolation test window lies on a plateau of most compartments, so the test R2 was dominated
 by small denominators and was negative for most models even when the NRMSE was small. For
 example, D reached a test NRMSE of 0.008 with a macro R2 of 0.83 on deterministic interpolation,
 whereas Q reached 0.043 with −6.5. For this reason R2 is reported only as a secondary outcome in
 supplementary Table S1. On the training points, which cover most of the grid, the mean R2 was 0.997
 for QF0 and 0.987 for QF on deterministic interpolation, close to the value above 0.999 that [4] reported
+over the full grid.
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
-12
+13
 
 interpolation (INT)
 
 extrapolation (EXT)
 
 −0.04 −0.02 0.00 0.02 0.04 0.06 0.08 0.10 0.12
-difference in macro test NRMSE (positive: Q worse)
+difference in macro test NRMSE (positive: Q higher error)
 
 −0.1
 0.0
@@ -1384,7 +1510,7 @@ difference in macro test NRMSE (positive: Q worse)
 0.2
 0.3
 0.4
-difference in macro test NRMSE (positive: Q worse)
+difference in macro test NRMSE (positive: Q higher error)
 
 deterministic: Q - TR
 deterministic: Q - D
@@ -1400,17 +1526,20 @@ Figure 2. Prespecified contrasts in macro test NRMSE with 95% bootstrap interval
 marks Q−TR, red Q−D and grey Q−Q0. Positive values mean that the circuit Q had the
 larger error, and the grey band marks the equivalence margin of ±0.01, which is very narrow
 at the scale of the extrapolation panel.
-298
 
-over the full grid.
+330
 
-299
+331
+332
+333
+334
+335
+336
+337
+338
 
 5.5. The exact published circuit
-
-311
-
-The exact circuit QF had a higher error than both classical layers on deterministic data (Table 3).
+The exact circuit QF had a higher error than both classical layers on deterministic data (Table 4).
 Against D, the gap was 0.256 on interpolation and 0.540 on extrapolation, and QF0, the same circuit
 without CNOT gates, also had a lower error than QF in both splits. With σ = 0.1, QF had a higher error
 than TR, D and QF0 on interpolation, and a higher error than D on extrapolation, where its contrasts
@@ -1418,34 +1547,29 @@ with TR and QF0 were inconclusive. With σ = 0.3, QF had a higher error than TR 
 0.056, and the other five contrasts were inconclusive. On extrapolation at this level, QF−QF0 had an
 interval below zero, but its Holm-adjusted p-value was 0.169, because the bootstrap distribution was
 skewed and its unadjusted p-value was 0.056. By the rule of Section 4.4 this contrast is inconclusive.
+
+342
+
 In the descriptive comparison, QF had a higher error than our simplified circuit Q on deterministic
 data, by 0.221 on interpolation and 0.197 on extrapolation, and by 0.087 at σ = 0.1 on interpolation.
 The remaining three differences were inconclusive. Counting all six models, D gave the lowest error
 in 60 of the 120 combinations, Q0 in 25, TR in 15, QF0 in 8, QF in 7 and Q in 5.
 
-312
+343
 
 5.6. Comparison with the published values
 
-300
-301
-302
-303
-304
-305
-306
-307
-308
-309
-310
+339
+340
+341
 
-313
-314
-315
-316
-317
-318
-319
+344
+345
+346
+347
+348
+349
+350
 
 Our results agree with the published ones on the shared interpolation window. Alrajhi and Ullah
 reported a macro NRMSE of 0.060 for the circuit without entanglement on deterministic interpolation
@@ -1458,28 +1582,28 @@ AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
-13
+14
 
-Table 3. Contrasts of the exact published circuit QF from the amendment, read as in Table 2.
+Table 4. Contrasts of the exact published circuit QF from the amendment, read as in Table 3.
 Higher error requires both a 95% interval that excludes zero and a Holm-adjusted p-value
 below 0.05.
 Setting
 
-322
-323
-324
-325
-326
-327
-328
-329
-330
-331
-332
-333
-334
-335
-336
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
 
 95% interval
 
@@ -1593,7 +1717,7 @@ EXT QF−QF0
 
 σ = 0.3
 
-321
+352
 
 Difference
 
@@ -1601,7 +1725,7 @@ Deterministic INT
 
 σ = 0.1
 
-320
+351
 
 Split Contrast
 
@@ -1658,29 +1782,29 @@ EXT QF−QF0
 0.169 Inconclusive
 
 5.7. Post hoc checks
-Table 4 summarizes the post hoc checks, and supplementary Tables S4 to S11 give every contrast.
+Table 5 summarizes the post hoc checks, and supplementary Tables S4 to S11 give every contrast.
 The linear feature layer L, which passes the time directly to the head, was as accurate as the dense layer:
 equivalent to D on deterministic interpolation and lower by 0.002 on deterministic extrapolation. A
 nonlinear feature layer was therefore not needed for this head and these data. With the second initial
 state, Q again had a higher error than D in both splits, by 0.032 and 0.319, and D or L gave the lowest
 error in 19 of the 20 combinations of split and seed.
-The fairness checks did not reverse any result. With the learning rate chosen per model on the
-validation window, Q still had a higher error than D on extrapolation, by 0.341, and its interpolation
-contrast became inconclusive. With a linear output head the extrapolation gap remained, at 0.445. The
-layer TRF with the fixed spectrum of Q0 had a higher error than D in both deterministic splits, and Q
-had a higher error than TRF on deterministic extrapolation, by 0.230. Scored against the deterministic
-trajectory, Q had a higher error than D at σ = 0.1 on extrapolation, by 0.184, and the other three
-contrasts with D were inconclusive. Since the deterministic trajectory is the mean of the stochastic
-process, scoring against the mean of the five paths estimates the same target, and it gave the same
-verdicts.
-The statistical checks agreed with the prespecified verdicts. The exact sign-flip test reproduced
+The fairness checks did not reverse any result. Learning rate chosen per model: Q still had a higher
+error than D on extrapolation, by 0.341, and its interpolation contrast became inconclusive. Linear
+output head: the extrapolation gap remained, at 0.445. Fixed-frequency layer TRF: Q had a higher
+error than TRF on deterministic extrapolation, by 0.230. Scoring against the deterministic trajectory:
+Q had a higher error than D at σ = 0.1 on extrapolation, by 0.184, and the other three contrasts with
+D were inconclusive. Since the deterministic trajectory is the mean of the stochastic process, scoring
+against the mean of the five paths estimates the same target, and it gave the same verdicts.
+The statistical checks agreed with the prespecified verdicts. All of them used the same bootstrap
+replicates as the prespecified analysis, and the Monte Carlo standard error of a bootstrap p-value was
+at most 0.005. The exact sign-flip test reproduced every deterministic verdict of the protocol and the
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
-14
+15
 
-Table 4. Selected post hoc checks, read as in Table 2; each check has its own Holm family.
+Table 5. Selected post hoc checks, read as in Table 3; each check has its own Holm family.
 A positive difference means that the first model had the larger error. The supplementary file
 gives every contrast of every check.
 Check
@@ -1786,107 +1910,23 @@ EXT Q−D
 0.304 Inconclusive
 1.000 Inconclusive
 
-347
+377
 
-every deterministic verdict of the protocol and the amendment after Holm correction (supplementary
-Table S10). Every contrast that met the rule of Section 4.4 also had a simultaneous interval that
-excluded zero, and the two contrasts that the rule left inconclusive despite an unadjusted interval that
-excluded zero, deterministic extrapolation Q−Q0 and QF−QF0 at σ = 0.3, had simultaneous intervals
-that included zero. In the random-effects analysis, Q−TR on deterministic interpolation and the three
-contrasts of QF on interpolation at σ = 0.1 and its contrast with TR on interpolation at σ = 0.3 were no
-longer significant, whereas Q−D remained significant on deterministic interpolation and extrapolation
-and at σ = 0.1 on extrapolation. With Holm correction over all 18 prespecified contrasts instead
-of within each setting, only Q−TR on deterministic interpolation would become inconclusive. On
-deterministic extrapolation, the floor set by the output ceiling was 0.113 in compartment E and zero in
-the other four (supplementary Table S3).
+amendment after Holm correction (supplementary Table S10). Every contrast that met the rule of
+Section 4.4 also had a simultaneous interval that excluded zero, and the two contrasts that the rule left
+inconclusive despite an unadjusted interval that excluded zero, deterministic extrapolation Q−Q0 and
+QF−QF0 at σ = 0.3, had simultaneous intervals that included zero. In the random-effects analysis,
+Q−TR on deterministic interpolation and the three contrasts of QF on interpolation at σ = 0.1 and
+its contrast with TR on interpolation at σ = 0.3 were no longer significant, whereas Q−D remained
+significant on deterministic interpolation and extrapolation and at σ = 0.1 on extrapolation. With Holm
+correction over all 18 prespecified contrasts instead of within each setting, only Q−TR on deterministic
+interpolation would become inconclusive. On deterministic extrapolation, the floor set by the output
+ceiling was 0.113 in compartment E and zero in the other four (supplementary Table S3).
 
-348
+378
 
 6. Discussion
 
-337
-338
-339
-340
-341
-342
-343
-344
-345
-346
-
-352
-
-In this first parameter-matched and prespecified test of the quantum feature map of a published
-surrogate, neither circuit had a significantly lower error than TR or D in any setting. Post hoc checks
-of the learning rate, the output ceiling, the input frequencies and scoring against the deterministic
-trajectory did not change this result for the main circuit Q.
-
-353
-
-6.1. Why the classical layers had lower error
-
-349
-350
-351
-
-354
-355
-
-The mechanism follows from the closed form (2.2). Every compartment is a constant plus decaying
-exponentials with real rates, so on the late part of the grid the trajectories approach their equilibrium
-AIMS Mathematics
-
-Volume x, Issue x, xxx–xxx
-
-15
-
-382
-
-monotonically. A tanh feature a tanh(ws + b) has the same qualitative shape, a monotone approach to
-a constant, so a few of them describe such curves well and keep doing so beyond the training window.
-A feature of Q or Q0 is a trigonometric polynomial of period 2 in s (Corollary 3.2). To follow a slow
-exponential on [0, 0.8], the head has to combine several such polynomials. Nothing in the fit constrains
-that combination to level off on [0.8, 1]. The same check can be made in advance for any linear
-compartmental model: real negative eigenvalues of A predict approaches that are eventually monotone,
-for which saturating features are the natural basis and periodic features are not. In line with this, the
-dense layer D had the lowest mean error of all six feature maps on deterministic data. In no prespecified
-or amendment contrast did a circuit have a significantly lower error than D. Moreover, in no setting
-did an entangled circuit have a significantly lower error than its version without entanglement. The
-closest case was QF−QF0 at σ = 0.3 on extrapolation, with −0.034 and a 95% interval below zero,
-but a Holm-adjusted p-value of 0.169. This agrees with the view that a circuit with angle encoding is
-a constrained Fourier model [5, 7], and Proposition 3.1 states which Fourier model it is. Entanglement
-raised the possible degree of Q from three to 15, yet Q never had a significantly lower error than Q0,
-so the extra frequencies showed no detectable benefit for these trajectories. The post hoc linear layer L
-points the same way. A head that receives the time directly was equivalent to D within ±0.01 NRMSE
-on deterministic interpolation and had a lower error by 0.002 on deterministic extrapolation. Over the
-last fifth of the grid, four compartments change by less than 1% while E still rises by about 12%, driven
-by the slowest mode. This argument explains the extrapolation gap qualitatively; it is not a theorem
-about every head.
-The circuits used fixed input frequencies, π for Q and the published values for QF, while TR and D
-learn their frequencies or slopes. We kept the fixed scaling because it is part of the published design
-[4]. The post hoc layer TRF shows that fixed frequencies also cost a classical layer accuracy, since TRF
-had a higher error than D in both deterministic splits. They do not explain the result for the entangled
-circuit, however, because Q had a higher error than TRF on deterministic extrapolation although TRF
-used only the frequencies of Q0. A circuit with trainable input scaling [19] could narrow the gap to D,
-and this is a natural next test.
-
-383
-
-6.2. Noisy data
-
-356
-357
-358
-359
-360
-361
-362
-363
-364
-365
-366
-367
 368
 369
 370
@@ -1896,86 +1936,94 @@ and this is a natural next test.
 374
 375
 376
-377
-378
+
+382
+
+In this parameter-matched and prespecified test of the quantum feature map of a published surrogate,
+neither circuit had a significantly lower error than TR or D in any setting. Post hoc checks of the
+learning rate, the output ceiling, the input frequencies and scoring against the deterministic trajectory
+did not change this result for the main circuit Q.
+
+383
+
+6.1. Why the classical layers had lower error
+
 379
 380
 381
 
-391
-
-With noisy data the differences shrank and the intervals widened, because the error was then dominated by the noise of each path, which no surrogate of the mean trajectory can predict. A single
-stochastic path is therefore too little to rank surrogates. Across the noisy settings, the proportion of
-runs in which Q had a lower error than TR ranged from 24 to 56 percent (supplementary Table S2),
-so a study based on one path could have reached either conclusion. Scoring the same models against
-the deterministic trajectory asks whether a feature map helps to remove the noise, which is what a
-surrogate trained on noisy data is meant to do. By this measure too, Q never had a significantly lower
-error than D, and it had a higher error at σ = 0.1 on extrapolation.
-
-392
-
-6.3. Implications for modeling cardiotoxicity
-
 384
 385
 386
-387
-388
-389
-390
 
-393
-394
-395
-
-For the modeling question of [4], the results suggest that a small classical surrogate is the better
-choice. With the same head and the same number of parameters, no circuit was significantly more
-accurate than the dense layer, and the dense layer trained faster by about two orders of magnitude.
+A direct fit shows the mechanism. We fitted each deterministic trajectory on the training points
+of the extrapolation split by ridge regression within fixed sets of features, with the penalty chosen
+on the validation window, and scored the fit on the extrapolation window (supplementary Table S13).
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
 16
 
-400
+425
 
-A quantum surrogate would need to beat this baseline before it can be recommended for studies of
-treatment scenarios. More generally, Proposition 3.1 and the closed form give a simple check for any
-compartmental, epidemic or pharmacokinetic model: the spectrum allowed by the encoding should be
-compared with the spectral content of the trajectories before a quantum feature map is chosen. For
-system (2.1) this check predicts in advance that periodic features will extrapolate poorly.
+Trigonometric polynomials of period 2 fitted the training points almost exactly, but their extrapolation
+error grew with the degree, from 0.087 for degree three, the spectrum of Q0, to 0.94 for degree 15,
+the bound for Q. Fifteen tanh features at their random initial values gave 0.007, and a straight line in
+s gave 0.043. Periodic features can therefore represent these curves on the training window, and the
+failure lies in what the fitted combination does outside it.
+The closed form (2.2) explains why. Every compartment is a constant plus decaying exponentials
+with real rates, so on the late part of the grid the trajectories approach their equilibrium monotonically.
+A tanh feature a tanh(ws + b) has the same qualitative shape, a monotone approach to a constant, so a
+few of them describe such curves well and keep doing so beyond the training window. A feature of Q
+or Q0 is a trigonometric polynomial of period 2 in s (Corollary 3.2). To follow a slow exponential on
+[0, 0.8], the head has to combine several such polynomials. Nothing in the fit constrains that combination to level off on [0.8, 1]. The same check can be made in advance for any linear compartmental
+model: real negative eigenvalues of A predict approaches that are eventually monotone, for which
+saturating features extrapolate well, whereas a high-degree periodic fit is free to turn away from the
+equilibrium. In line with this, the dense layer D had the lowest mean error of all six feature maps on
+deterministic data. In no prespecified or amendment contrast did a circuit have a significantly lower
+error than D. Moreover, in no setting did an entangled circuit have a significantly lower error than its
+version without entanglement. The closest case was QF−QF0 at σ = 0.3 on extrapolation, with −0.034
+and a 95% interval below zero, but a Holm-adjusted p-value of 0.169. This agrees with the view that
+a circuit with angle encoding is a constrained Fourier model [5, 7], and Proposition 3.1 states which
+Fourier model it is. Entanglement raised the possible degree of Q from three to 15, yet Q never had a
+significantly lower error than Q0, so the extra frequencies showed no detectable benefit for these trajectories. The post hoc linear layer L points the same way. A head that receives the time directly was
+equivalent to D within ±0.01 NRMSE on deterministic interpolation and had a lower error by 0.002 on
+deterministic extrapolation. Over the last fifth of the grid, four compartments change by less than 1%
+while E still rises by about 12%, driven by the slowest mode. This argument and the fit above explain
+the extrapolation gap; they are not a theorem about every head.
+Two features of the design shape this interpretation. First, the linear layer L was as accurate as D,
+so the head could use the time directly, and the experiment shows that a periodic feature map distorts
+an input that the head could already use. Second, we studied one parameter set and one primary initial
+state; the second initial state was post hoc. The closed form suggests that the result holds whenever the
+eigenvalues of A are real and negative, but other parameter sets were not tested.
+The circuits used fixed input frequencies, π for Q and the published values for QF, while TR and D
+learn their frequencies or slopes. We kept the fixed scaling because it is part of the published design
+[4]. The post hoc layer TRF shows that fixed frequencies also cost a classical layer accuracy, since TRF
+had a higher error than D in both deterministic splits. They do not explain the result for the entangled
+circuit, however, because Q had a higher error than TRF on deterministic extrapolation although TRF
+used only the frequencies of Q0. A circuit with trainable input scaling [22] could narrow the gap to D,
+and this is a natural next test.
 
-401
+426
 
-6.4. Limitations
+6.2. Noisy data
 
+387
+388
+389
+390
+391
+392
+393
+394
+395
 396
 397
 398
 399
-
-418
-
-Our main circuit Q simplified the encoding and rotations of the published circuit, a difference that
-we found only after the main runs. The amendment tested the exact circuit and led to the same conclusion, but its comparison with Q is descriptive. We studied one compartmental model, one regression
-head and one training schedule, all chosen to match the published surrogate, and other circuits, deeper
-heads or physics-informed losses may behave differently. The linear layer L, the second initial state,
-the fixed-frequency layer, the linear output, the learning-rate search, the rescoring of noisy runs and the
-statistical sensitivity analyses were post hoc checks, and the paths for the classical models, which are
-inexpensive to train, were not increased beyond the five of the protocol. The circuits were simulated
-without hardware noise, which favors the circuit over any run on present devices. Targets were scaled
-with the training range and the head ends in a sigmoid, so test values outside (0, 1) after scaling cannot
-be reached by any model. This affected 20 percent of the deterministic extrapolation targets, all in
-compartment E, and on average 14 to 15 percent of the noisy extrapolation targets (supplementary Table S3). The floor is the same for all models, but saturating features may approach it more easily than
-periodic ones; with a linear output the gap between Q and D remained. Finally, five paths per noise
-level give only a coarse estimate of the variation between paths, a crossed bootstrap over five paths has
-few distinct resamples, and no prespecified or amendment contrast could be shown to be equivalent
-with noisy data at this sample size.
-
-419
-
-7. Conclusions
-
+400
+401
 402
 403
 404
@@ -1992,49 +2040,154 @@ with noisy data at this sample size.
 415
 416
 417
-
+418
+419
 420
 421
 422
 423
 424
-425
-426
+
 427
 428
+
+On noisy data the differences shrank and the intervals widened, because the error was then dominated by the noise of each path, which no surrogate of the mean trajectory can predict. A single
+AIMS Mathematics
+
+Volume x, Issue x, xxx–xxx
+
+17
+
+434
+
+stochastic path is therefore too little to rank surrogates. Across the noisy settings, the proportion of
+runs in which Q had a lower error than TR ranged from 24 to 56 percent (supplementary Table S2),
+so a study based on one path could have reached either conclusion. Scoring the same models against
+the deterministic trajectory asks whether a feature map helps to remove the noise, which is what a
+surrogate trained on noisy data is meant to do. By this measure too, Q never had a significantly lower
+error than D, and it had a higher error at σ = 0.1 on extrapolation.
+
+435
+
+6.3. Implications for modeling cardiotoxicity
+
 429
 430
 431
 432
 433
 
+443
+
+For the modeling question of [4], the results suggest that a small classical surrogate is the better
+choice. With the same head and the same number of parameters, no circuit was significantly more
+accurate than the dense layer, and the dense layer trained faster by about two orders of magnitude.
+A quantum surrogate would need to beat this baseline before it can be recommended for studies of
+treatment scenarios. More generally, Proposition 3.1 and the closed form give a simple check for any
+compartmental, epidemic or pharmacokinetic model: the spectrum allowed by the encoding should be
+compared with the spectral content of the trajectories before a quantum feature map is chosen. For
+system (2.1) this check predicts in advance that periodic features will extrapolate poorly.
+
+444
+
+6.4. Limitations
+
+436
+437
+438
+439
+440
+441
+442
+
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+
+Design limitations Our main circuit Q simplified the encoding and rotations of the published circuit,
+a difference that we found only after the main runs. The amendment tested the exact circuit and led to
+the same conclusion, but its comparison with Q is descriptive. Targets were scaled with the training
+range and the head ends in a sigmoid, so test values outside (0, 1) after scaling cannot be reached by any
+model. This affected 20 percent of the deterministic extrapolation targets, all in compartment E, and
+on average 14 to 15 percent of the noisy extrapolation targets (supplementary Table S3). The floor is
+the same for all models, and without E or with a linear output the gap between Q and D remained. Five
+paths per noise level gave only a coarse estimate of the variation between paths, and no prespecified
+or amendment contrast could be shown to be equivalent on noisy data. The linear layer L, the second
+initial state, the fixed-frequency layer, the linear output, the learning-rate search, the rescoring of noisy
+runs, the extension to 20 paths and the statistical sensitivity analyses were post hoc.
+
+460
+
+Scope limitations We studied one compartmental model with one parameter set, one regression head
+and one training schedule, all chosen to match the published surrogate, and other circuits, deeper
+heads or physics-informed losses may behave differently. Each model is a time-only surrogate for one
+trajectory, not a map from parameters to trajectories. The circuits were simulated without hardware
+noise, which favors the circuit over any run on present devices.
+
+461
+
+7. Conclusions
+
+456
+457
+458
+459
+
+462
+463
+464
+465
+
 Time-only hybrid quantum surrogates should be evaluated on held-out windows, with several seeds
 and sample paths, against classical controls of the same size, and on noisy data also against the underlying trajectory. Applied to a breast cancer cardiotoxicity model, this evaluation found no benefit of
 the quantum feature map. Neither the published circuit, tested in the amendment, nor our simplified
-version had a significantly lower error than both classical layers in any of the six settings. Both had
-a higher error than the dense layer on deterministic interpolation and extrapolation, and with noisy
-data most comparisons were inconclusive, with none significantly favoring a circuit over TR or D. In
-post hoc checks, the main circuit never had a significantly lower error than the dense layer, and its
-extrapolation gap remained with a tuned learning rate and with a linear output. The closed form of
-the model offers a qualitative explanation of this gap: its trajectories are sums of decaying exponentials, which saturating features follow and periodic features do not. Our main circuit simplified the
-published one, and we studied one model, one head and one training schedule, so other designs may
-behave differently. Three next tests could change the conclusion: circuits with trainable input scaling,
-physics-informed losses, and tasks with a known quantum structure.
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
-17
-434
+18
+
+475
+
+version had a significantly lower error than both classical layers in any of the six settings. Both had
+a higher error than the dense layer on deterministic interpolation and extrapolation, and on noisy data
+most comparisons were inconclusive, with none significantly favoring a circuit over TR or D. In post
+hoc checks, the main circuit never had a significantly lower error than the dense layer, and its extrapolation gap remained with a tuned learning rate and with a linear output. The closed form of the model
+offers a qualitative explanation of this gap: its trajectories are sums of decaying exponentials, which
+saturating features follow and periodic features do not. Our main circuit simplified the published one,
+and we studied one model, one head and one training schedule, so other designs may behave differently.
+Three next tests could change the conclusion: circuits with trainable input scaling, physics-informed
+losses, and tasks with a known quantum structure.
+
+476
 
 A. Model parameters
-Table 5. Parameter values of the compartmental model, taken from Table 2 of [4].
 
-435
+466
+467
+468
+469
+470
+471
+472
+473
+474
 
-436
+Table 6. Parameter values of the compartmental model, taken from Table 2 of [4].
 
-437
+477
+
+478
+
+479
 
 Parameter
 
@@ -2112,104 +2265,87 @@ Author contributions
 [CRediT roles of each author]
 Use of Generative-AI tools declaration
 
-441
+483
 
 The authors declare they have used Artificial Intelligence (AI) tools in the creation of this article.
 AI tools used: Claude (Anthropic). How were the AI tools used? Claude helped with writing and
 reviewing the article. Where in the article is the information located? Throughout the text. The authors
 checked all content and take full responsibility for it.
 
-442
+484
 
 Acknowledgments
 
-438
-439
-440
+480
+481
+482
 
-443
-
-444
-
-445
-
-446
-
-447
-
-448
-
-449
-450
-451
+485
 
 This research received no external funding.
+AIMS Mathematics
+
+Volume x, Issue x, xxx–xxx
+
+19
+486
+
+487
+
+488
+
+489
+
+490
+
 Conflict of interest
 All authors declare no conflicts of interest in this paper.
 Ethics statement
 This study used simulated data only and involved no human or animal subjects.
 Data and code availability
-The protocol, the amendment, the code, the split indices, the per-run results and
-the post hoc runs are available at [repository and DOI]. The protocol file was committed in commit 1524752 and the amendment in commit fe82975; their SHA-256
-AIMS Mathematics
 
-Volume x, Issue x, xxx–xxx
+498
 
-18
-
-checksums
-
-are
-
-453
-
-0718dcc5d6c880c181f094b7391e9ae3a9b3f02f51122436f72427120889e024
+The protocol, the amendment, the code, the split indices, the per-run results and the post hoc
+runs are available at https://github.com/SabeenParii/aims-quantum-surrogate-controls
+and archived on Zenodo (all versions: https://doi.org/10.5281/zenodo.24728092; version 1.0.0: https://doi.org/10.5281/zenodo.24728093). The protocol, its amendment
+and the plan of the 20-path extension are also provided as Supplementary file 2. The protocol file was committed in commit 1524752 and the amendment in commit fe82975; their
+SHA-256 checksums are 0718dcc5d6c880c181f094b7391e9ae3a9b3f02f51122436f72427120889e024 and
 15a75b3accf464659934dd20e2a44d7a7411c2c1791955fea11c9103e414f403.
 
-454
+499
 
 References
 
-452
+491
+492
+493
+494
+495
+496
+497
 
-455
-456
-457
-458
-459
-460
-461
-462
-463
-464
-465
-466
-467
-468
-469
-470
-471
-472
-473
-474
-475
-476
-477
-478
-479
-480
-481
-482
-483
-484
-485
-486
-487
-488
-489
-490
-
-and
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
 
 1. M. Raissi, P. Perdikaris, G. E. Karniadakis, Physics-informed neural networks: a deep learning
 framework for solving forward and inverse problems involving nonlinear partial differential
@@ -2232,64 +2368,101 @@ quantum classifier, Quantum, 4 (2020), 226. https://doi.org/10.22331/q-2020-02-0
 Rev. Lett., 131 (2023), 100803. https://doi.org/10.1103/PhysRevLett.131.100803
 8. J. Landman, S. Thabet, C. Dalyac, H. Mhiri, E. Kashefi, Classically approximating variational
 quantum machine learning with random Fourier features, in The Eleventh International
-Conference on Learning Representations (ICLR), 2023. Available from:
-https://arxiv.org/abs/2210.13200.
-9. D. Basilewitsch, J. F. Bravo, C. Tutschku, F. Struckmeier, Quantum neural networks in practice:
-a comparative study with classical models from standard data sets to industrial images, Quantum
-Mach. Intell., 7 (2025), 110. https://doi.org/10.1007/s42484-025-00336-7
-10. C. P. Fulton, I. Tsapara, L. V. Fulton, Classical SU(2) models match or exceed shallow
-variational quantum circuits on vision benchmarks, Quantum Mach. Intell., 8 (2026), 93.
-https://doi.org/10.1007/s42484-026-00430-4
-11. M. Schuld, N. Killoran, Is quantum advantage the right goal for quantum machine learning?,
-PRX Quantum, 3 (2022), 030101. https://doi.org/10.1103/PRXQuantum.3.030101
-12. L. Petzold, Automatic selection of methods for solving stiff and nonstiff systems of ordinary
-differential equations, SIAM J. Sci. Stat. Comput., 4 (1983), 136–148.
-https://doi.org/10.1137/0904010
-13. D. J. Higham, An algorithmic introduction to numerical simulation of stochastic differential
-equations, SIAM Rev., 43 (2001), 525–546. https://doi.org/10.1137/S0036144500378302
 AIMS Mathematics
 
 Volume x, Issue x, xxx–xxx
 
-19
-491
-492
-493
-494
-495
-496
-497
-498
-499
-500
-501
-502
-503
-504
-505
+20
+521
+522
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
 
-14. M. C. Caro, E. Gil-Fuster, J. J. Meyer, J. Eisert, R. Sweke, Encoding-dependent generalization
+Conference on Learning Representations (ICLR), 2023. Available from:
+https://arxiv.org/abs/2210.13200.
+9. H. Mhiri, L. Monbroussou, M. Herrero-Gonzalez, S. Thabet, E. Kashefi, J. Landman,
+Constrained and vanishing expressivity of quantum Fourier models, Quantum, 9 (2025), 1847.
+https://doi.org/10.22331/q-2025-09-03-1847
+10. A. Barthe, A. Pérez-Salinas, Gradients and frequency profiles of quantum re-uploading models,
+Quantum, 8 (2024), 1523. https://doi.org/10.22331/q-2024-11-14-1523
+11. M. Cerezo, A. Sone, T. Volkoff, L. Cincio, P. J. Coles, Cost function dependent barren plateaus
+in shallow parametrized quantum circuits, Nat. Commun., 12 (2021), 1791.
+https://doi.org/10.1038/s41467-021-21728-w
+12. D. Basilewitsch, J. F. Bravo, C. Tutschku, F. Struckmeier, Quantum neural networks in practice:
+a comparative study with classical models from standard data sets to industrial images, Quantum
+Mach. Intell., 7 (2025), 110. https://doi.org/10.1007/s42484-025-00336-7
+13. C. P. Fulton, I. Tsapara, L. V. Fulton, Classical SU(2) models match or exceed shallow
+variational quantum circuits on vision benchmarks, Quantum Mach. Intell., 8 (2026), 93.
+https://doi.org/10.1007/s42484-026-00430-4
+14. M. Schuld, N. Killoran, Is quantum advantage the right goal for quantum machine learning?,
+PRX Quantum, 3 (2022), 030101. https://doi.org/10.1103/PRXQuantum.3.030101
+15. L. Petzold, Automatic selection of methods for solving stiff and nonstiff systems of ordinary
+differential equations, SIAM J. Sci. Stat. Comput., 4 (1983), 136–148.
+https://doi.org/10.1137/0904010
+16. D. J. Higham, An algorithmic introduction to numerical simulation of stochastic differential
+equations, SIAM Rev., 43 (2001), 525–546. https://doi.org/10.1137/S0036144500378302
+17. M. C. Caro, E. Gil-Fuster, J. J. Meyer, J. Eisert, R. Sweke, Encoding-dependent generalization
 bounds for parametrized quantum circuits, Quantum, 5 (2021), 582.
 https://doi.org/10.22331/q-2021-11-17-582
-15. D. P. Kingma, J. Ba, Adam: a method for stochastic optimization, in The Third International
+18. D. P. Kingma, J. Ba, Adam: a method for stochastic optimization, in The Third International
 Conference on Learning Representations (ICLR), 2015. Available from:
 https://arxiv.org/abs/1412.6980.
-16. A. B. Owen, The pigeonhole bootstrap, Ann. Appl. Stat., 1 (2007), 386–411.
+19. A. B. Owen, The pigeonhole bootstrap, Ann. Appl. Stat., 1 (2007), 386–411.
 https://doi.org/10.1214/07-AOAS122
-17. S. Holm, A simple sequentially rejective multiple test procedure, Scand. J. Stat., 6 (1979),
+20. S. Holm, A simple sequentially rejective multiple test procedure, Scand. J. Stat., 6 (1979),
 65–70. Available from: https://www.jstor.org/stable/4615733.
-18. D. Lakens, Equivalence tests: a practical primer for t tests, correlations, and meta-analyses, Soc.
+21. D. Lakens, Equivalence tests: a practical primer for t tests, correlations, and meta-analyses, Soc.
 Psychol. Pers. Sci., 8 (2017), 355–362. https://doi.org/10.1177/1948550617697177
-19. S. Jerbi, C. Gyurik, S. Marshall, H. Briegel, V. Dunjko, Parametrized quantum policies for
+22. S. Jerbi, C. Gyurik, S. Marshall, H. Briegel, V. Dunjko, Parametrized quantum policies for
 reinforcement learning, in Advances in Neural Information Processing Systems 34 (NeurIPS
 2021), 2021. Available from: https://arxiv.org/abs/2103.05577.
+AIMS Mathematics
+
+Volume x, Issue x, xxx–xxx
+
+21
+
 © 2026 the Author(s), licensee AIMS Press.
 This
 is an open access article distributed under the
 terms of the Creative Commons Attribution License
 (https://creativecommons.org/licenses/by/4.0)
 
-506
+559
 
 AIMS Mathematics
 

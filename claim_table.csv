@@ -25,3 +25,6 @@ results,LR chosen: Q-D det EXT 0.341 higher,0.3406,"difference, rounds to 0.341"
 "results, conclusion",linear output: det EXT gap remained at 0.445,0.4448,"difference, rounds to 0.445",True
 results,sign-flip test reproduced every deterministic verdict,12,agreement in all 12 contrasts,True
 methods,noisy-data detectable difference 0.05 to 0.17,0.051 to 0.166,rounds to 0.05 and 0.17,True
+discussion,"fit check: trig degree 3 0.087, degree 15 0.94, tanh 0.007, linear 0.043","0.0869, 0.9408, 0.0067, 0.0430",round to stated values,True
+results,"without E: det EXT Q 0.334, D 0.009","0.3342, 0.0094",round to 0.334 and 0.009,True
+results,Monte Carlo SE of bootstrap p at most 0.005,0.005,<= 0.005,True

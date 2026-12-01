@@ -16,6 +16,9 @@ REF = {
  'kyriienko2021': r"O. Kyriienko, A. E. Paine, V. E. Elfving, Solving nonlinear differential equations with differentiable quantum circuits, {\it Phys. Rev. A}, \textbf{103} (2021), 052416.", 'kyriienko2021doi': '10.1103/PhysRevA.103.052416',
  'mari2020': r"A. Mari, T. R. Bromley, J. Izaac, M. Schuld, N. Killoran, Transfer learning in hybrid classical-quantum neural networks, {\it Quantum}, \textbf{4} (2020), 340.", 'mari2020doi': '10.22331/q-2020-10-09-340',
  'alrajhi2026': r"A. Alrajhi, M. Ullah, A novel quantum neural network approach for analyzing deterministic and stochastic breast cancer cardiotoxicity model, {\it AIMS Math.}, \textbf{11} (2026), 38850--38894.", 'alrajhi2026doi': '10.3934/math.20261499',
+ 'mhiri2025': r"H. Mhiri, L. Monbroussou, M. Herrero-Gonzalez, S. Thabet, E. Kashefi, J. Landman, Constrained and vanishing expressivity of quantum Fourier models, {\it Quantum}, \textbf{9} (2025), 1847.", 'mhiri2025doi': '10.22331/q-2025-09-03-1847',
+ 'barthe2024': r"A. Barthe, A. P\'erez-Salinas, Gradients and frequency profiles of quantum re-uploading models, {\it Quantum}, \textbf{8} (2024), 1523.", 'barthe2024doi': '10.22331/q-2024-11-14-1523',
+ 'cerezo2021': r"M. Cerezo, A. Sone, T. Volkoff, L. Cincio, P. J. Coles, Cost function dependent barren plateaus in shallow parametrized quantum circuits, {\it Nat. Commun.}, \textbf{12} (2021), 1791.", 'cerezo2021doi': '10.1038/s41467-021-21728-w',
  'schuld2021': r"M. Schuld, R. Sweke, J. J. Meyer, Effect of data encoding on the expressive power of variational quantum-machine-learning models, {\it Phys. Rev. A}, \textbf{103} (2021), 032430.", 'schuld2021doi': '10.1103/PhysRevA.103.032430',
  'perez2020': r"A. P\'erez-Salinas, A. Cervera-Lierta, E. Gil-Fuster, J. I. Latorre, Data re-uploading for a universal quantum classifier, {\it Quantum}, \textbf{4} (2020), 226.", 'perez2020doi': '10.22331/q-2020-02-06-226',
  'schreiber2023': r"F. J. Schreiber, J. Eisert, J. J. Meyer, Classical surrogates for quantum learning models, {\it Phys. Rev. Lett.}, \textbf{131} (2023), 100803.", 'schreiber2023doi': '10.1103/PhysRevLett.131.100803',
@@ -114,7 +117,7 @@ All authors declare no conflicts of interest in this paper.
 This study used simulated data only and involved no human or animal subjects.
 
 \section*{Data and code availability}
-The protocol, the amendment, the code, the split indices, the per-run results and the post hoc runs are available at \todo{repository and DOI}. The protocol file was committed in commit 1524752 and the amendment in commit fe82975; their SHA-256 checksums are {\small\texttt{0718dcc5d6c880c181f094b7391e9ae3\allowbreak a9b3f02f51122436f72427120889e024}} and {\small\texttt{15a75b3accf464659934dd20e2a44d7a\allowbreak 7411c2c1791955fea11c9103e414f403}}.
+The protocol, the amendment, the code, the split indices, the per-run results and the post hoc runs are available at \url{https://github.com/SabeenParii/aims-quantum-surrogate-controls} and archived on Zenodo (all versions: \url{https://doi.org/10.5281/zenodo.24728092}; version 1.0.0: \url{https://doi.org/10.5281/zenodo.24728093}). The protocol, its amendment and the plan of the 20-path extension are also provided as Supplementary file 2. The protocol file was committed in commit 1524752 and the amendment in commit fe82975; their SHA-256 checksums are {\small\texttt{0718dcc5d6c880c181f094b7391e9ae3\allowbreak a9b3f02f51122436f72427120889e024}} and {\small\texttt{15a75b3accf464659934dd20e2a44d7a\allowbreak 7411c2c1791955fea11c9103e414f403}}.
 
 \begin{thebibliography}{99}\raggedright
 

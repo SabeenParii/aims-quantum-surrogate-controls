@@ -39,7 +39,7 @@ h = [Line2D([], [], color='k', lw=1.6, label='deterministic'),
      Line2D([], [], color='#4f86d6', lw=1.6, label='$\\sigma$ = 0.1 (5 paths)'),
      Line2D([], [], color='#e08a6b', lw=1.6, label='$\\sigma$ = 0.3 (5 paths)'),
      Patch(color='#cfcfcf', label='test window'), Patch(color='#ececec', label='validation window')]
-fig.supylabel('number of patients (log scale)', fontsize=10)
+fig.supylabel('individuals, model units (log scale)', fontsize=10)
 fig.legend(handles=h, loc='lower center', ncol=5, frameon=False, fontsize=10)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig('figures/fig1_data_splits.pdf')
@@ -50,6 +50,7 @@ C = pd.read_csv('results/contrasts.csv')
 lab = {'det': 'deterministic', 's0.1': '$\\sigma$ = 0.1', 's0.3': '$\\sigma$ = 0.3'}
 fig, axs = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
 cols = {'Q - TR': '#1b6ca8', 'Q - D': '#c0392b', 'Q - Q0': '#7d7d7d'}
+mk = {'Q - TR': 'o', 'Q - D': 's', 'Q - Q0': '^'}
 for a, kind in zip(axs, ('INT', 'EXT')):
     sub = C[C.split == kind]
     y = 0
@@ -58,7 +59,7 @@ for a, kind in zip(axs, ('INT', 'EXT')):
         for con in ('Q - TR', 'Q - D', 'Q - Q0'):
             r = sub[(sub.scenario == scen) & (sub.contrast == con)].iloc[0]
             a.plot([r.ci_lo, r.ci_hi], [y, y], color=cols[con], lw=1.6)
-            a.plot(r['diff'], y, 'o', color=cols[con], ms=4)
+            a.plot(r['diff'], y, mk[con], color=cols[con], ms=5)
             ticks.append(y)
             tl.append(f'{lab[scen]}: {con}')
             y -= 1
@@ -66,7 +67,7 @@ for a, kind in zip(axs, ('INT', 'EXT')):
     a.axvline(0, color='k', lw=0.7)
     a.axvspan(-0.01, 0.01, color='#cccccc', lw=0)
     a.set_title('interpolation (INT)' if kind == 'INT' else 'extrapolation (EXT)')
-    a.set_xlabel('difference in macro test NRMSE (positive: Q worse)')
+    a.set_xlabel('difference in macro test NRMSE (positive: Q higher error)')
     a.set_yticks(ticks)
     a.set_yticklabels(tl, fontsize=7)
 fig.tight_layout()

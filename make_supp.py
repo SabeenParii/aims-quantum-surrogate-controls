@@ -19,12 +19,12 @@ df = df[df.dataset.isin(['det', 's0.1', 's0.3'])].drop_duplicates(subset=['datas
 out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath}",
        r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file) /Author (Sabeen Parii)}", r"\begin{document}",
        r"\noindent{\large\bfseries Supplementary file}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]",
-       r"All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S11 are post hoc.\par\medskip\footnotesize"]
+       r"All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S13 are post hoc.\par\medskip\footnotesize"]
 # S1 R2
 g = df.groupby(['dataset', 'kind', 'model'])[['train_macro_r2', 'test_macro_r2']].mean().reset_index()
-L = [r"\begin{longtable}{@{}lllrr@{}}", r"\caption{Mean coefficient of determination over runs on the training points and on the test window. The test window of the interpolation split lies on a plateau of most compartments, so its $R^2$ has small denominators and is often negative.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$ & Test $R^2$\\\midrule\endhead"]
+L = [r"\begin{longtable}{@{}lllr@{}}", r"\caption{Mean coefficient of determination over runs on the training points. Test $R^2$ is not reported: the test windows lie on plateaus of most compartments, so its denominators are tiny and its values carry little information; the test error is given as NRMSE in Table 1 of the main text.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$\\\midrule\endhead"]
 for _, r in g.iterrows():
-    L.append(f"{SC[r.dataset]} & {r.kind} & {r.model} & {f3(r.train_macro_r2)} & {('%.2f' % r.test_macro_r2).replace('-', '$-$')}\\\\")
+    L.append(f"{SC[r.dataset]} & {r.kind} & {r.model} & {f3(r.train_macro_r2)}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 # S2 proportions
 m4 = df[df.model.isin(['Q', 'Q0', 'TR', 'D'])]
@@ -42,8 +42,8 @@ for m in ['Q', 'Q0', 'TR', 'D']:
     r = c2.loc[('linear', m)]; L.append(f"Linear & {m} & " + ' & '.join(f3(r[f'test_nrmse_{n}']) for n in 'XBCRE') + r"\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 # S4 statistics
-S = pd.read_csv('results_review2_stats.csv')
-L = [r"\begin{longtable}{@{}lllrrccc@{}}", r"\caption{Sensitivity of the prespecified and amendment contrasts (post hoc). Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D and QF0$-$D are descriptive.}\label{s:stats}\\", r"\toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead"]
+S = pd.read_csv('results_review4_stats.csv')
+L = [r"\begin{longtable}{@{}lllrrccc@{}}", r"\caption{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Tables 2 and 3 (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}\label{s:stats}\\", r"\toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead"]
 for _, r in S.iterrows():
     L.append(f"{SC[r.scenario]} & {r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {pp(r.p_unadj)} & {f3(r.sim_lo)} to {f3(r.sim_hi)} & {f3(r.re_lo)} to {f3(r.re_hi)} & {pp(r.get('re_p_holm', np.nan))}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
@@ -68,6 +68,16 @@ Dd = pd.read_csv('results_review3_detectable.csv')
 L = [r"\begin{longtable}{@{}lllrrr@{}}", r"\caption{Difference detectable with 80\% power at a two-sided level of 0.05, computed as 2.8 bootstrap standard errors of each contrast (post hoc). Inconclusive contrasts rule out only differences larger than this value.}\label{s:detect}\\", r"\toprule Setting & Split & Contrast & Difference & Standard error & Detectable difference\\\midrule\endhead"]
 for _, r in Dd.iterrows():
     L.append(f"{SC[r.scenario]} & {r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.se)} & {f3(r.detectable_80)}\\\\")
+L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
+M4 = pd.read_csv('results_review4_macro4.csv')
+L = [r"\begin{longtable}{@{}llrrrrrr@{}}", r"\caption{Mean test NRMSE over the compartments $X$, $B$, $C$ and $R$ only, which the sigmoid output can always reach (post hoc).}\label{s:macro4}\\", r"\toprule Setting & Split & Q & Q0 & TR & D & QF & QF0\\\midrule\endhead"]
+for _, r in M4.iterrows():
+    L.append(f"{SC[r.dataset]} & {r.kind} & " + ' & '.join(f3(r[m_]) for m_ in ('Q', 'Q0', 'TR', 'D', 'QF', 'QF0')) + "\\\\")
+L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
+FT = pd.read_csv('results_review4_fit.csv')
+L = [r"\begin{longtable}{@{}lrrrr@{}}", r"\caption{Least-squares fits of the deterministic trajectories on the training points of the extrapolation split within fixed feature sets (post hoc). Ridge penalty chosen per compartment on the validation window; tanh features drawn as at the initialization of D and averaged over 100 draws. Errors are NRMSE as in the main text.}\label{s:fit}\\", r"\toprule Feature set & Features & Training & Extrapolation & Extrapolation, $E$\\\midrule\endhead"]
+for _, r in FT.iterrows():
+    L.append(f"{r.basis} & {r.n_features} & {f3(r.train)} & {f3(r.extrap)} & {f3(r.extrap_E)}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 import re
 def cont(t):

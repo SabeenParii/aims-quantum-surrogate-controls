@@ -44,4 +44,13 @@ agree = ((SF.p_signflip_holm < 0.05) == rule).all()
 add('results', 'sign-flip test reproduced every deterministic verdict', int(((SF.p_signflip_holm < 0.05) == rule).sum()), f'agreement in all {len(SF)} contrasts', agree)
 DD = pd.read_csv('results_review3_detectable.csv'); nz = DD[DD.scenario != 'det'].detectable_80
 add('methods', 'noisy-data detectable difference 0.05 to 0.17', f'{nz.min():.3f} to {nz.max():.3f}', 'rounds to 0.05 and 0.17', round(nz.min(), 2) == .05 and round(nz.max(), 2) == .17)
+FT = pd.read_csv('results_review4_fit.csv').set_index('basis')
+v3, v15, vt, vl = FT.loc['trigonometric, degree 3', 'extrap'], FT.loc['trigonometric, degree 15', 'extrap'], FT.loc['15 tanh features (random, as initialized)', 'extrap'], FT.loc['linear in s', 'extrap']
+add('discussion', 'fit check: trig degree 3 0.087, degree 15 0.94, tanh 0.007, linear 0.043', f'{v3:.4f}, {v15:.4f}, {vt:.4f}, {vl:.4f}', 'round to stated values',
+    round(v3, 3) == .087 and round(v15, 2) == .94 and round(vt, 3) == .007 and round(vl, 3) == .043)
+M4 = pd.read_csv('results_review4_macro4.csv').set_index(['dataset', 'kind'])
+add('results', 'without E: det EXT Q 0.334, D 0.009', f"{M4.loc[('det','EXT'),'Q']:.4f}, {M4.loc[('det','EXT'),'D']:.4f}", 'round to 0.334 and 0.009',
+    round(M4.loc[('det','EXT'),'Q'], 3) == .334 and round(M4.loc[('det','EXT'),'D'], 3) == .009)
+ST = pd.read_csv('results_review4_stats.csv')
+add('results', 'Monte Carlo SE of bootstrap p at most 0.005', round(ST.mc_se.max(), 4), '<= 0.005', ST.mc_se.max() <= 0.005)
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

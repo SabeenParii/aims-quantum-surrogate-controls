@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  2 DEC 2026 02:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  2 DEC 2026 03:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -687,9 +687,6 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [2]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
@@ -698,15 +695,12 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [4]
-<../../figures/fig1_data_splits.pdf, id=221, 867.24pt x 375.804pt>
+<../../figures/fig1_data_splits.pdf, id=227, 867.24pt x 375.804pt>
 File: ../../figures/fig1_data_splits.pdf Graphic file (type pdf)
 <use ../../figures/fig1_data_splits.pdf>
 Package pdftex.def Info: ../../figures/fig1_data_splits.pdf  used on input line
- 115.
+ 116.
 (pdftex.def)             Requested size: 489.38776pt x 212.07161pt.
-
-Underfull \vbox (badness 4036) has occurred while \output is active []
-
 
 Overfull \vbox (4.825pt too high) has occurred while \output is active []
 
@@ -725,36 +719,42 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
-[9] (../tab_contrasts.tex)
+[9]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
-[10]
-Underfull \vbox (badness 4205) has occurred while \output is active []
-
-
+[10] (../tab_contrasts.tex)
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [11]
-<../../figures/fig2_contrasts.pdf, id=354, 650.43pt x 260.17201pt>
+<../../figures/fig2_contrasts.pdf, id=364, 650.43pt x 260.17201pt>
 File: ../../figures/fig2_contrasts.pdf Graphic file (type pdf)
 <use ../../figures/fig2_contrasts.pdf>
 Package pdftex.def Info: ../../figures/fig2_contrasts.pdf  used on input line 2
-45.
+67.
 (pdftex.def)             Requested size: 489.38776pt x 195.75972pt.
  (../tab_amend.tex)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
-[12 <../../figures/fig2_contrasts.pdf>] (../tab_posthoc.tex)
+[12] (../tab_posthoc.tex
+Underfull \vbox (badness 7907) has occurred while \output is active []
+
+
+Overfull \vbox (4.68999pt too high) has occurred while \output is active []
+
+
+[13 <../../figures/fig2_contrasts.pdf>])
 Underfull \vbox (badness 2150) has occurred while \output is active []
 
 
-Overfull \vbox (4.68999pt too high) has occurred while \output is active []
-
-
-[13]
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
@@ -762,71 +762,69 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 Overfull \vbox (4.825pt too high) has occurred while \output is active []
 
  [15]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 Overfull \vbox (4.825pt too high) has occurred while \output is active []
 
  [16]
-LaTeX Font Info:    Trying to load font information for OT1+txtt on input line 
-325.
-
-(/usr/share/texlive/texmf-dist/tex/latex/txfonts/ot1txtt.fd
-File: ot1txtt.fd 2000/12/15 v3.1
-)
-Underfull \hbox (badness 6063) in paragraph at lines 325--326
-[]\OT1/txr/m/n/12 The pro-to-col, the amend-ment, the code, the split in-dices,
- the per-run re-sults and
- []
-
-
-Underfull \hbox (badness 5036) in paragraph at lines 325--326
-\OT1/txr/m/n/12 the post hoc runs are avail-able at [][repos-i-tory and DOI][].
- The pro-to-col file was com-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 325--326
-\OT1/txr/m/n/12 mit-ted in com-mit 1524752 and the amend-ment in com-mit fe8297
-5; their SHA-256
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 325--326
-\OT1/txr/m/n/12 check-sums are \OT1/txtt/m/n/10 0718dcc5d6c880c181f094b7391e9ae
-3a9b3f02f51122436f72427120889e024 \OT1/txr/m/n/12 and
- []
-
-
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [17]
+Underfull \vbox (badness 1888) has occurred while \output is active []
+
+
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [18]
+LaTeX Font Info:    Trying to load font information for OT1+txtt on input line 
+353.
+ (/usr/share/texlive/texmf-dist/tex/latex/txfonts/ot1txtt.fd
+File: ot1txtt.fd 2000/12/15 v3.1
+)
+Underfull \hbox (badness 1072) in paragraph at lines 353--354
+\OT1/txr/m/n/12 and archived on Zen-odo (all ver-sions: [][]$\OT1/txtt/m/n/12 h
+ttps : / / doi . org / 10 . 5281 / zenodo . 24728092$[][]\OT1/txr/m/n/12 ; ver-
+
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 353--354
+\OT1/txr/m/n/12 sion 1.0.0: [][]$\OT1/txtt/m/n/12 https : / / doi . org / 10 . 
+5281 / zenodo . 24728093$[][]\OT1/txr/m/n/12 ). The pro-to-col, its amend-ment
+ []
+
+
+Underfull \hbox (badness 1127) in paragraph at lines 353--354
+\OT1/txr/m/n/12 to-col file was com-mit-ted in com-mit 1524752 and the amend-me
+nt in com-mit fe82975; their
+ []
+
+
+Overfull \vbox (4.68999pt too high) has occurred while \output is active []
+
+
+[19]
 
 pdfTeX warning: pdflatex (file ./logobottom.pdf): PDF inclusion: found PDF vers
 ion <1.6>, but at most version <1.5> allowed
-<logobottom.pdf, id=494, 266.20453pt x 76.19467pt>
+<logobottom.pdf, id=518, 266.20453pt x 76.19467pt>
 File: logobottom.pdf Graphic file (type pdf)
 <use logobottom.pdf>
-Package pdftex.def Info: logobottom.pdf  used on input line 388.
+Package pdftex.def Info: logobottom.pdf  used on input line 425.
 (pdftex.def)             Requested size: 132.13513pt x 37.82053pt.
 
-Underfull \hbox (badness 4779) in paragraph at lines 388--388
+Underfull \hbox (badness 4779) in paragraph at lines 425--425
 []\TS1/txr/m/n/12 ©\OT1/txr/m/n/12 2026 the Au-thor(s), li-censee AIMS Press. T
 his
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 388--388
+Underfull \hbox (badness 10000) in paragraph at lines 425--425
 \OT1/txr/m/n/12 is an open ac-cess ar-ti-cle dis-tributed un-der the
  []
 
 
-Underfull \hbox (badness 6927) in paragraph at lines 388--388
+Underfull \hbox (badness 6927) in paragraph at lines 425--425
 \OT1/txr/m/n/12 terms of the Cre-ative Com-mons At-tri-bu-tion Li-cense
  []
 
@@ -834,7 +832,11 @@ Underfull \hbox (badness 6927) in paragraph at lines 388--388
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
-[19 <./logobottom.pdf>] (./aims_main.aux)
+[20]
+Overfull \vbox (4.68999pt too high) has occurred while \output is active []
+
+
+[21 <./logobottom.pdf>] (./aims_main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -843,13 +845,13 @@ Package rerunfilecheck Info: File `aims_main.out' has not changed.
 (rerunfilecheck)             Checksum: 715F7D2ED57415BF62C6C05A4AE558C7;6237.
  ) 
 Here is how much of TeX's memory you used:
- 13740 strings out of 476106
- 211532 string characters out of 5793933
+ 13761 strings out of 476106
+ 211834 string characters out of 5793933
  1954975 words of memory out of 5000000
- 35421 multiletter control sequences out of 15000+600000
- 606373 words of font info for 149 fonts, out of 8000000 for 9000
+ 35429 multiletter control sequences out of 15000+600000
+ 609065 words of font info for 153 fonts, out of 8000000 for 9000
  60 hyphenation exceptions out of 8191
- 90i,17n,93p,2284b,613s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,17n,93p,2319b,613s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/txfonts/rtxi.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/txfonts/rtxmi.pfb></usr/share/texlive/texmf-dist/f
@@ -862,10 +864,10 @@ mf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/font
 s/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/tim
 es/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on aims_main.pdf (19 pages, 907900 bytes).
+Output written on aims_main.pdf (21 pages, 915448 bytes).
 PDF statistics:
- 588 PDF objects out of 1000 (max. 8388607)
- 430 compressed objects within 5 object streams
- 100 named destinations out of 1000 (max. 500000)
+ 618 PDF objects out of 1000 (max. 8388607)
+ 458 compressed objects within 5 object streams
+ 109 named destinations out of 1000 (max. 500000)
  293 words of extra memory for PDF output out of 10000 (max. 10000000)
 
