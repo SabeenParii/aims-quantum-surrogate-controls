@@ -1,0 +1,167 @@
+kind model    lr
+ EXT     D 0.003
+ EXT     Q 0.010
+ EXT    Q0 0.003
+ EXT    TR 0.003
+ INT     D 0.010
+ INT     Q 0.010
+ INT    Q0 0.010
+ INT    TR 0.010
+               test_nrmse_X  test_nrmse_B  ...  test_nrmse_R  test_nrmse_E
+head    model                              ...                            
+linear  D             0.026         0.016  ...         0.018         0.029
+        Q             0.380         0.454  ...         0.470         0.597
+        Q0            0.445         0.527  ...         0.358         0.513
+        TR            0.485         0.501  ...         0.394         0.624
+sigmoid D             0.013         0.015  ...         0.006         0.146
+        Q             0.320         0.345  ...         0.321         0.564
+        Q0            0.227         0.238  ...         0.159         0.233
+        TR            0.283         0.303  ...         0.295         0.418
+
+[8 rows x 5 columns]
+                  set dataset kind model  runs  nrmse
+                  LIN     det  EXT     D    10 0.0228
+                  LIN     det  EXT     Q    10 0.4677
+                  LIN     det  EXT    Q0    10 0.4244
+                  LIN     det  EXT    TR    10 0.4909
+                  LIN     det  INT     D    10 0.0053
+                  LIN     det  INT     Q    10 0.0400
+                  LIN     det  INT    Q0    10 0.0143
+                  LIN     det  INT    TR    10 0.0189
+          LR selected     det  EXT     D    10 0.0368
+          LR selected     det  EXT     Q    10 0.3774
+          LR selected     det  EXT    Q0    10 0.2001
+          LR selected     det  EXT    TR    10 0.3192
+          LR selected     det  INT     D    10 0.0064
+          LR selected     det  INT     Q    10 0.0473
+          LR selected     det  INT    Q0    10 0.0065
+          LR selected     det  INT    TR    10 0.0213
+PRED vs deterministic    s0.1  EXT     D    25 0.2684
+PRED vs deterministic    s0.1  EXT     L    25 0.2586
+PRED vs deterministic    s0.1  EXT     Q    25 0.4528
+PRED vs deterministic    s0.1  EXT    Q0    25 0.4004
+PRED vs deterministic    s0.1  EXT    TR    25 0.3920
+PRED vs deterministic    s0.1  INT     D    25 0.2413
+PRED vs deterministic    s0.1  INT     L    25 0.2438
+PRED vs deterministic    s0.1  INT     Q    25 0.3268
+PRED vs deterministic    s0.1  INT    Q0    25 0.2827
+PRED vs deterministic    s0.1  INT    TR    25 0.3025
+PRED vs deterministic    s0.3  EXT     D    25 0.4775
+PRED vs deterministic    s0.3  EXT     L    25 0.4767
+PRED vs deterministic    s0.3  EXT     Q    25 0.5051
+PRED vs deterministic    s0.3  EXT    Q0    25 0.5458
+PRED vs deterministic    s0.3  EXT    TR    25 0.5366
+PRED vs deterministic    s0.3  INT     D    25 0.2968
+PRED vs deterministic    s0.3  INT     L    25 0.2893
+PRED vs deterministic    s0.3  INT     Q    25 0.4641
+PRED vs deterministic    s0.3  INT    Q0    25 0.4484
+PRED vs deterministic    s0.3  INT    TR    25 0.4646
+     PRED vs own path    s0.1  EXT     D    25 0.2384
+     PRED vs own path    s0.1  EXT     L    25 0.2361
+     PRED vs own path    s0.1  EXT     Q    25 0.3958
+     PRED vs own path    s0.1  EXT    Q0    25 0.3207
+     PRED vs own path    s0.1  EXT    TR    25 0.3302
+     PRED vs own path    s0.1  INT     D    25 0.1687
+     PRED vs own path    s0.1  INT     L    25 0.1674
+     PRED vs own path    s0.1  INT     Q    25 0.2049
+     PRED vs own path    s0.1  INT    Q0    25 0.1675
+     PRED vs own path    s0.1  INT    TR    25 0.1867
+     PRED vs own path    s0.3  EXT     D    25 0.3807
+     PRED vs own path    s0.3  EXT     L    25 0.3786
+     PRED vs own path    s0.3  EXT     Q    25 0.4145
+     PRED vs own path    s0.3  EXT    Q0    25 0.4306
+     PRED vs own path    s0.3  EXT    TR    25 0.4214
+     PRED vs own path    s0.3  INT     D    25 0.2475
+     PRED vs own path    s0.3  INT     L    25 0.2556
+     PRED vs own path    s0.3  INT     Q    25 0.2656
+     PRED vs own path    s0.3  INT    Q0    25 0.2228
+     PRED vs own path    s0.3  INT    TR    25 0.2176
+    PRED vs path mean    s0.1  EXT     D    25 0.2869
+    PRED vs path mean    s0.1  EXT     L    25 0.2786
+    PRED vs path mean    s0.1  EXT     Q    25 0.4683
+    PRED vs path mean    s0.1  EXT    Q0    25 0.4185
+    PRED vs path mean    s0.1  EXT    TR    25 0.4071
+    PRED vs path mean    s0.1  INT     D    25 0.2561
+    PRED vs path mean    s0.1  INT     L    25 0.2571
+    PRED vs path mean    s0.1  INT     Q    25 0.3308
+    PRED vs path mean    s0.1  INT    Q0    25 0.2844
+    PRED vs path mean    s0.1  INT    TR    25 0.3042
+    PRED vs path mean    s0.3  EXT     D    25 0.5015
+    PRED vs path mean    s0.3  EXT     L    25 0.5022
+    PRED vs path mean    s0.3  EXT     Q    25 0.5331
+    PRED vs path mean    s0.3  EXT    Q0    25 0.5509
+    PRED vs path mean    s0.3  EXT    TR    25 0.5480
+    PRED vs path mean    s0.3  INT     D    25 0.3105
+    PRED vs path mean    s0.3  INT     L    25 0.2978
+    PRED vs path mean    s0.3  INT     Q    25 0.4585
+    PRED vs path mean    s0.3  INT    Q0    25 0.4341
+    PRED vs path mean    s0.3  INT    TR    25 0.4345
+                  family scenario split contrast    diff   ci_lo   ci_hi  p_holm      verdict
+                     TRF      det   INT  Q - TRF -0.0075 -0.0375  0.0240  0.6362 inconclusive
+                     TRF      det   INT Q0 - TRF -0.0393 -0.0650 -0.0162  0.0092   difference
+                     TRF      det   INT TRF - TR  0.0281  0.0033  0.0577  0.0840 inconclusive
+                     TRF      det   INT  TRF - D  0.0427  0.0198  0.0711  0.0092   difference
+                     TRF      det   EXT  Q - TRF  0.2304  0.1302  0.3235  0.0004   difference
+                     TRF      det   EXT Q0 - TRF  0.0503 -0.0516  0.1750  0.4000 inconclusive
+                     TRF      det   EXT TRF - TR -0.1695 -0.3410 -0.0405  0.0598 inconclusive
+                     TRF      det   EXT  TRF - D  0.1130  0.0736  0.1576  0.0004   difference
+                     TRF     s0.1   INT  Q - TRF  0.0213 -0.0290  0.0801  1.0000 inconclusive
+                     TRF     s0.1   INT Q0 - TRF -0.0160 -0.0501  0.0162  1.0000 inconclusive
+                     TRF     s0.1   INT TRF - TR -0.0032 -0.0449  0.0365  1.0000 inconclusive
+                     TRF     s0.1   INT  TRF - D  0.0148 -0.0084  0.0463  1.0000 inconclusive
+                     TRF     s0.1   EXT  Q - TRF  0.1120  0.0391  0.1776  0.0088   difference
+                     TRF     s0.1   EXT Q0 - TRF  0.0369 -0.0213  0.1222  0.4150 inconclusive
+                     TRF     s0.1   EXT TRF - TR -0.0465 -0.1347  0.0129  0.4150 inconclusive
+                     TRF     s0.1   EXT  TRF - D  0.0454  0.0112  0.0751  0.0297   difference
+                     TRF     s0.3   INT  Q - TRF  0.0386 -0.0001  0.0775  0.2040 inconclusive
+                     TRF     s0.3   INT Q0 - TRF -0.0042 -0.0628  0.0475  1.0000 inconclusive
+                     TRF     s0.3   INT TRF - TR  0.0094 -0.0364  0.0654  1.0000 inconclusive
+                     TRF     s0.3   INT  TRF - D -0.0205 -0.0756  0.0199  0.9917 inconclusive
+                     TRF     s0.3   EXT  Q - TRF -0.0880 -0.1940  0.0158  0.0943 inconclusive
+                     TRF     s0.3   EXT Q0 - TRF -0.0719 -0.1402 -0.0105  0.0909 inconclusive
+                     TRF     s0.3   EXT TRF - TR  0.0811  0.0048  0.1645  0.0918 inconclusive
+                     TRF     s0.3   EXT  TRF - D  0.1218  0.0320  0.2207  0.0368   difference
+                     LIN      det   INT   Q - TR  0.0211  0.0042  0.0452  0.0431   difference
+                     LIN      det   INT    Q - D  0.0347  0.0173  0.0603  0.0198   difference
+                     LIN      det   INT   Q - Q0  0.0258  0.0079  0.0504  0.0416   difference
+                     LIN      det   EXT   Q - TR -0.0233 -0.1514  0.0987  1.0000 inconclusive
+                     LIN      det   EXT    Q - D  0.4448  0.3376  0.5494  0.0003   difference
+                     LIN      det   EXT   Q - Q0  0.0432 -0.0996  0.1875  1.0000 inconclusive
+   PRED vs deterministic     s0.1   INT   Q - TR  0.0244 -0.0460  0.1228  0.5462 inconclusive
+   PRED vs deterministic     s0.1   INT    Q - D  0.0855 -0.0008  0.1668  0.1389 inconclusive
+   PRED vs deterministic     s0.1   INT   Q - Q0  0.0441 -0.0329  0.1190  0.4632 inconclusive
+PRED vs deterministic, L     s0.1   INT    L - D  0.0024 -0.0233  0.0323     NaN  descriptive
+       PRED vs path mean     s0.1   INT   Q - TR  0.0266 -0.0371  0.1170  0.4558 inconclusive
+       PRED vs path mean     s0.1   INT    Q - D  0.0747 -0.0014  0.1500  0.1617 inconclusive
+       PRED vs path mean     s0.1   INT   Q - Q0  0.0464 -0.0269  0.1238  0.4304 inconclusive
+    PRED vs path mean, L     s0.1   INT    L - D  0.0009 -0.0220  0.0273     NaN  descriptive
+   PRED vs deterministic     s0.1   EXT   Q - TR  0.0608 -0.0600  0.1877  0.6617 inconclusive
+   PRED vs deterministic     s0.1   EXT    Q - D  0.1845  0.0745  0.2864  0.0060   difference
+   PRED vs deterministic     s0.1   EXT   Q - Q0  0.0524 -0.1332  0.2003  0.6617 inconclusive
+PRED vs deterministic, L     s0.1   EXT    L - D -0.0098 -0.0330  0.0084     NaN  descriptive
+       PRED vs path mean     s0.1   EXT   Q - TR  0.0612 -0.0544  0.1765  0.6099 inconclusive
+       PRED vs path mean     s0.1   EXT    Q - D  0.1814  0.0770  0.2802  0.0024   difference
+       PRED vs path mean     s0.1   EXT   Q - Q0  0.0498 -0.1260  0.1921  0.6099 inconclusive
+    PRED vs path mean, L     s0.1   EXT    L - D -0.0083 -0.0256  0.0076     NaN  descriptive
+   PRED vs deterministic     s0.3   INT   Q - TR -0.0004 -0.1548  0.1319  1.0000 inconclusive
+   PRED vs deterministic     s0.3   INT    Q - D  0.1674 -0.0386  0.3642  0.3045 inconclusive
+   PRED vs deterministic     s0.3   INT   Q - Q0  0.0158 -0.1113  0.1422  1.0000 inconclusive
+PRED vs deterministic, L     s0.3   INT    L - D -0.0075 -0.1029  0.0552     NaN  descriptive
+       PRED vs path mean     s0.3   INT   Q - TR  0.0240 -0.0996  0.1395  1.0000 inconclusive
+       PRED vs path mean     s0.3   INT    Q - D  0.1480 -0.0221  0.3459  0.3117 inconclusive
+       PRED vs path mean     s0.3   INT   Q - Q0  0.0245 -0.0661  0.1439  1.0000 inconclusive
+    PRED vs path mean, L     s0.3   INT    L - D -0.0128 -0.0811  0.0218     NaN  descriptive
+   PRED vs deterministic     s0.3   EXT   Q - TR -0.0314 -0.1339  0.1057  1.0000 inconclusive
+   PRED vs deterministic     s0.3   EXT    Q - D  0.0277 -0.0750  0.1379  1.0000 inconclusive
+   PRED vs deterministic     s0.3   EXT   Q - Q0 -0.0406 -0.1568  0.0421  1.0000 inconclusive
+PRED vs deterministic, L     s0.3   EXT    L - D -0.0008 -0.0638  0.0683     NaN  descriptive
+       PRED vs path mean     s0.3   EXT   Q - TR -0.0149 -0.1138  0.0872  1.0000 inconclusive
+       PRED vs path mean     s0.3   EXT    Q - D  0.0316 -0.0439  0.1231  1.0000 inconclusive
+       PRED vs path mean     s0.3   EXT   Q - Q0 -0.0177 -0.0946  0.0524  1.0000 inconclusive
+    PRED vs path mean, L     s0.3   EXT    L - D  0.0006 -0.0549  0.0542     NaN  descriptive
+             LR selected      det   INT   Q - TR  0.0260 -0.0087  0.0852  0.4181 inconclusive
+             LR selected      det   INT    Q - D  0.0410  0.0079  0.0995  0.2139 inconclusive
+             LR selected      det   INT   Q - Q0  0.0408  0.0082  0.0989  0.2139 inconclusive
+             LR selected      det   EXT   Q - TR  0.0582 -0.1038  0.2133  0.4816 inconclusive
+             LR selected      det   EXT    Q - D  0.3406  0.2229  0.4613  0.0003   difference
+             LR selected      det   EXT   Q - Q0  0.1773  0.0160  0.3282  0.0514 inconclusive

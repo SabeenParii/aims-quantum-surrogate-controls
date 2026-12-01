@@ -1,0 +1,9 @@
+kind,model,lr
+EXT,D,0.003
+EXT,Q,0.01
+EXT,Q0,0.003
+EXT,TR,0.003
+INT,D,0.01
+INT,Q,0.01
+INT,Q0,0.01
+INT,TR,0.01

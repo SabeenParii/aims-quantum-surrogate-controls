@@ -1,0 +1,8 @@
+{
+  "title": "Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model: protocol, code and results",
+  "upload_type": "software",
+  "description": "Protocol, dated amendment, code, split indices, per-run results and post hoc analyses for the manuscript 'Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model'.",
+  "creators": [{"name": "Parii, Sabeen", "affiliation": "Wuhan University of Technology"}],
+  "license": "MIT",
+  "keywords": ["quantum machine learning", "hybrid quantum neural network", "compartmental model", "cardiotoxicity", "parameter-matched controls"]
+}
