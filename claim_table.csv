@@ -22,3 +22,6 @@ abstract,runs: 480 main + 240 amendment,480,count,True
 results,LR chosen: Q-D det EXT 0.341 higher,0.3406,"difference, rounds to 0.341",True
 "results, discussion",deterministic target: Q-D s0.1 EXT 0.184 higher,0.1845,difference,True
 "results, discussion",Q higher than TRF on det EXT by 0.230,0.2304,difference,True
+"results, conclusion",linear output: det EXT gap remained at 0.445,0.4448,"difference, rounds to 0.445",True
+results,sign-flip test reproduced every deterministic verdict,12,agreement in all 12 contrasts,True
+methods,noisy-data detectable difference 0.05 to 0.17,0.051 to 0.166,rounds to 0.05 and 0.17,True

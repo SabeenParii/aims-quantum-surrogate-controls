@@ -65,6 +65,7 @@ tex = r"""\documentclass{aims}
 \def\Published{}
 \numberwithin{equation}{section}
 \makeatletter\@ifundefined{proposition}{\newtheorem{proposition}{Proposition}[section]}{}\makeatother
+\makeatletter\@ifundefined{corollary}{\newtheorem{corollary}[proposition]{Corollary}}{}\makeatother
 \makeatletter
 \renewcommand{\@biblabel}[1]{#1\hfill \hspace{-0.2cm}}
 \makeatother
@@ -73,7 +74,7 @@ tex = r"""\documentclass{aims}
 \makeatletter\def\@biblabel#1{\@ifnotempty{#1}{#1\hspace{0.4em}}}\makeatother
 \begin{document}
 
-\title{Does the quantum feature map help? Parameter-matched classical controls for a hybrid quantum surrogate of a breast cancer cardiotoxicity model}
+\title{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}
 
 \author{%
   Sabeen Parii\affil{1,}\corrauth
@@ -113,7 +114,7 @@ All authors declare no conflicts of interest in this paper.
 This study used simulated data only and involved no human or animal subjects.
 
 \section*{Data and code availability}
-Protocol, amendment, code, split indices, per-run results, post hoc runs and the supplementary file with the $R^2$ values are available at \todo{repository and DOI}.
+The protocol, the amendment, the code, the split indices, the per-run results and the post hoc runs are available at \todo{repository and DOI}. The protocol file was committed in commit 1524752 and the amendment in commit fe82975; their SHA-256 checksums are {\small\texttt{0718dcc5d6c880c181f094b7391e9ae3\allowbreak a9b3f02f51122436f72427120889e024}} and {\small\texttt{15a75b3accf464659934dd20e2a44d7a\allowbreak 7411c2c1791955fea11c9103e414f403}}.
 
 \begin{thebibliography}{99}\raggedright
 

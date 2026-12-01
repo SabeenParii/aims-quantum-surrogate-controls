@@ -36,4 +36,12 @@ r = P2[(P2.family == 'PRED vs deterministic') & (P2.scenario == 's0.1') & (P2.sp
 add('results, discussion', 'deterministic target: Q-D s0.1 EXT 0.184 higher', round(r['diff'], 4), 'difference', r.verdict == 'difference' and round(r['diff'], 3) == .184)
 r = P2[(P2.family == 'TRF') & (P2.scenario == 'det') & (P2.split == 'EXT') & (P2.contrast == 'Q - TRF')].iloc[0]
 add('results, discussion', 'Q higher than TRF on det EXT by 0.230', round(r['diff'], 4), 'difference', r.verdict == 'difference' and round(r['diff'], 3) == .230)
+r = P2[(P2.family == 'LIN') & (P2.split == 'EXT') & (P2.contrast == 'Q - D')].iloc[0]
+add('results, conclusion', 'linear output: det EXT gap remained at 0.445', round(r['diff'], 4), 'difference, rounds to 0.445', r.verdict == 'difference' and round(r['diff'], 3) == .445)
+SF = pd.read_csv('results_review3_signflip.csv')
+rule = (SF.verdict == 'difference') & (SF.p_holm < 0.05)
+agree = ((SF.p_signflip_holm < 0.05) == rule).all()
+add('results', 'sign-flip test reproduced every deterministic verdict', int(((SF.p_signflip_holm < 0.05) == rule).sum()), f'agreement in all {len(SF)} contrasts', agree)
+DD = pd.read_csv('results_review3_detectable.csv'); nz = DD[DD.scenario != 'det'].detectable_80
+add('methods', 'noisy-data detectable difference 0.05 to 0.17', f'{nz.min():.3f} to {nz.max():.3f}', 'rounds to 0.05 and 0.17', round(nz.min(), 2) == .05 and round(nz.max(), 2) == .17)
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

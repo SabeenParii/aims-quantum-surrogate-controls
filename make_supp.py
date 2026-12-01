@@ -18,8 +18,8 @@ df = pd.concat([A.load('runs'), A.load('runs_extra')], ignore_index=True)
 df = df[df.dataset.isin(['det', 's0.1', 's0.3'])].drop_duplicates(subset=['dataset', 'path', 'kind', 'model', 'seed'])
 out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath}",
        r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file) /Author (Sabeen Parii)}", r"\begin{document}",
-       r"\noindent{\large\bfseries Supplementary file}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]",
-       r"All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S9 are post hoc.\par\medskip\footnotesize"]
+       r"\noindent{\large\bfseries Supplementary file}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]",
+       r"All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S11 are post hoc.\par\medskip\footnotesize"]
 # S1 R2
 g = df.groupby(['dataset', 'kind', 'model'])[['train_macro_r2', 'test_macro_r2']].mean().reset_index()
 L = [r"\begin{longtable}{@{}lllrr@{}}", r"\caption{Mean coefficient of determination over runs on the training points and on the test window. The test window of the interpolation split lies on a plateau of most compartments, so its $R^2$ has small denominators and is often negative.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$ & Test $R^2$\\\midrule\endhead"]
@@ -58,5 +58,24 @@ out.append(ctab(P, 'Noisy-data models scored against the deterministic trajector
 sel = pd.read_csv('results_review2_lr_selected.csv')
 out.append(r"\noindent Learning rates chosen by the mean validation error over seeds: " + '; '.join(f"{r.kind} {r.model} {r.lr:g}" for _, r in sel.iterrows()) + r".\par\medskip")
 out.append(ctab(R[R.family == 'LR selected'], 'Main contrasts with the learning rate of each model and split chosen on the validation window (post hoc).', 's:lr'))
+F = pd.read_csv('results_review3_signflip.csv')
+L = [r"\begin{longtable}{@{}lllrrrl@{}}", r"\caption{Exact paired sign-flip permutation test over the ten seeds, deterministic data, with all $2^{10}=1{,}024$ sign patterns (post hoc). Holm correction within each family of three contrasts; the verdict column repeats the verdict of the prespecified bootstrap rule.}\label{s:signflip}\\", r"\toprule Split & Family & Contrast & Difference & Sign-flip $p$ & Sign-flip Holm $p$ & Bootstrap verdict\\\midrule\endhead"]
+for _, r in F.iterrows():
+    fam = 'Protocol' if r.family == 'main' else 'Amendment'
+    L.append(f"{r.split} & {fam} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {pp(r.p_signflip)} & {pp(r.p_signflip_holm)} & {vv(r) if r.p_holm < 0.05 or r.verdict != 'difference' else 'Inconclusive'}\\\\")
+L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
+Dd = pd.read_csv('results_review3_detectable.csv')
+L = [r"\begin{longtable}{@{}lllrrr@{}}", r"\caption{Difference detectable with 80\% power at a two-sided level of 0.05, computed as 2.8 bootstrap standard errors of each contrast (post hoc). Inconclusive contrasts rule out only differences larger than this value.}\label{s:detect}\\", r"\toprule Setting & Split & Contrast & Difference & Standard error & Detectable difference\\\midrule\endhead"]
+for _, r in Dd.iterrows():
+    L.append(f"{SC[r.scenario]} & {r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.se)} & {f3(r.detectable_80)}\\\\")
+L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
+import re
+def cont(t):
+    m = re.search(r"(\\caption\{.*?\}\\label\{[^}]*\}\\\\)\n(\\toprule .*?\\\\)\\midrule\\endhead", t, re.S)
+    if not m: return t
+    h = m.group(2)
+    return t.replace(m.group(0), m.group(1) + "\n" + h + r"\midrule\endfirsthead" + "\n" + r"\caption*{Table \thetable\ (continued)}\\" + "\n" + h + r"\midrule\endhead" + "\n" + r"\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot", 1)
+out = [cont(t) for t in out]
+out = [t.replace(r"\bottomrule\end{longtable}", r"\end{longtable}") if r"\endlastfoot" in t else t for t in out]
 out.append(r"\end{document}")
 open('manuscript/supplementary.tex', 'w').write('\n\n'.join(out) + '\n')

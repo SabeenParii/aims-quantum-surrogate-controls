@@ -14,27 +14,34 @@ t = D['t']
 NAMES = ['X: stage I-II', 'B: stage III', 'C: stage IV', 'R: recovered', 'E: cardiotoxicity']
 
 # Figure 1: data and splits
-fig, ax = plt.subplots(2, 5, figsize=(11, 4.2), sharex=True)
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+fig, ax = plt.subplots(2, 5, figsize=(12, 5.2), sharex=True)
 for row, (kind, spans) in enumerate((('INT', [((0.40, 0.60), 'test'), ((0.20, 0.30), 'val')]),
                                      ('EXT', [((0.80, 1.00), 'test'), ((0.70, 0.80), 'val')]))):
     for j in range(5):
         a = ax[row, j]
         for (lo, hi), lab in spans:
-            a.axvspan(lo * 100, hi * 100, color='#d9d9d9' if lab == 'test' else '#f0f0f0', lw=0)
+            a.axvspan(lo * 100, hi * 100, color='#cfcfcf' if lab == 'test' else '#ececec', lw=0)
         for k in range(5):
-            a.plot(t, D[f's0.3_{2000 + k}'][:, j], color='#e08a6b', lw=0.6, alpha=0.7)
-            a.plot(t, D[f's0.1_{1000 + k}'][:, j], color='#6b9ae0', lw=0.6, alpha=0.7)
-        a.plot(t, D['det_0'][:, j], color='k', lw=1.2)
+            a.plot(t, D[f's0.3_{2000 + k}'][:, j], color='#e08a6b', lw=0.7, alpha=0.75)
+            a.plot(t, D[f's0.1_{1000 + k}'][:, j], color='#4f86d6', lw=0.7, alpha=0.75)
+        a.plot(t, D['det_0'][:, j], color='k', lw=1.4)
+        a.tick_params(labelsize=9)
         if row == 0:
-            a.set_title(NAMES[j], fontsize=8, pad=14)
+            a.set_title(NAMES[j], fontsize=10, pad=16)
         if row == 1:
-            a.set_xlabel('time')
+            a.set_xlabel('time', fontsize=10)
         if j == 0:
-            a.set_ylabel(f'{kind} split\ncount')
-        a.ticklabel_format(axis='y', style='sci', scilimits=(0, 3))
-fig.text(0.5, 0.005, 'black: deterministic; blue: $\\sigma$ = 0.1 (5 paths); orange: $\\sigma$ = 0.3 (5 paths); '
-         'dark band: test window; light band: validation window', ha='center', fontsize=8)
-fig.tight_layout(rect=(0, 0.04, 1, 1))
+            a.set_ylabel(f'{kind} split', fontsize=10)
+        a.set_yscale('log')
+h = [Line2D([], [], color='k', lw=1.6, label='deterministic'),
+     Line2D([], [], color='#4f86d6', lw=1.6, label='$\\sigma$ = 0.1 (5 paths)'),
+     Line2D([], [], color='#e08a6b', lw=1.6, label='$\\sigma$ = 0.3 (5 paths)'),
+     Patch(color='#cfcfcf', label='test window'), Patch(color='#ececec', label='validation window')]
+fig.supylabel('number of patients (log scale)', fontsize=10)
+fig.legend(handles=h, loc='lower center', ncol=5, frameon=False, fontsize=10)
+fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig('figures/fig1_data_splits.pdf')
 fig.savefig('figures/fig1_data_splits.png', dpi=300)
 

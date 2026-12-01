@@ -10,13 +10,16 @@
 
 \begin{document}
 
-\noindent{\large\bfseries Supplementary file}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]
+\noindent{\large\bfseries Supplementary file}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]
 
-All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S9 are post hoc.\par\medskip\footnotesize
+All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S11 are post hoc.\par\medskip\footnotesize
 
 \begin{longtable}{@{}lllrr@{}}
 \caption{Mean coefficient of determination over runs on the training points and on the test window. The test window of the interpolation split lies on a plateau of most compartments, so its $R^2$ has small denominators and is often negative.}\label{s:r2}\\
+\toprule Setting & Split & Model & Training $R^2$ & Test $R^2$\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Model & Training $R^2$ & Test $R^2$\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Deterministic & EXT & D & 1.000 & $-$64.86\\
 Deterministic & EXT & L & 1.000 & $-$28.53\\
 Deterministic & EXT & Q & 0.977 & $-$52388.24\\
@@ -59,22 +62,28 @@ $\sigma=0.3$ & INT & Q0 & 0.539 & $-$1.90\\
 $\sigma=0.3$ & INT & QF & 0.648 & $-$8.93\\
 $\sigma=0.3$ & INT & QF0 & 0.722 & $-$9.67\\
 $\sigma=0.3$ & INT & TR & 0.533 & $-$2.22\\
-\bottomrule\end{longtable}
+\end{longtable}
 
 \begin{longtable}{@{}llrrr@{}}
 \caption{Proportion of runs, matched by path and seed, in which Q had a lower test error than each control.}\label{s:share}\\
+\toprule Setting & Split & Q $<$ TR & Q $<$ D & Q $<$ Q0\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Q $<$ TR & Q $<$ D & Q $<$ Q0\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Deterministic & EXT & 0.30 & 0.00 & 0.20\\
 Deterministic & INT & 0.20 & 0.00 & 0.10\\
 $\sigma=0.1$ & EXT & 0.24 & 0.04 & 0.28\\
 $\sigma=0.1$ & INT & 0.44 & 0.28 & 0.32\\
 $\sigma=0.3$ & EXT & 0.56 & 0.24 & 0.68\\
 $\sigma=0.3$ & INT & 0.32 & 0.44 & 0.36\\
-\bottomrule\end{longtable}
+\end{longtable}
 
 \begin{longtable}{@{}llrrrrr@{}}
 \caption{Test NRMSE per compartment on deterministic extrapolation. Floor: the smallest error that any model with the sigmoid output can reach, because scaled targets above 1 cannot be predicted. Linear output: post hoc runs without the sigmoid. Scaled test targets outside $(0,1)$, which no model with the sigmoid can reach, made up 20\% of the deterministic extrapolation targets, all in compartment $E$, and on average 15\% at $\sigma=0.1$ and 14\% at $\sigma=0.3$ over the five paths.}\label{s:comp}\\
+\toprule Output & Model & $X$ & $B$ & $C$ & $R$ & $E$\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Output & Model & $X$ & $B$ & $C$ & $R$ & $E$\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Sigmoid & Q & 0.320 & 0.345 & 0.350 & 0.321 & 0.564\\
 Sigmoid & Q0 & 0.227 & 0.238 & 0.143 & 0.159 & 0.233\\
 Sigmoid & TR & 0.283 & 0.303 & 0.295 & 0.295 & 0.418\\
@@ -86,11 +95,14 @@ Linear & Q & 0.380 & 0.454 & 0.436 & 0.470 & 0.597\\
 Linear & Q0 & 0.445 & 0.527 & 0.279 & 0.358 & 0.513\\
 Linear & TR & 0.485 & 0.501 & 0.451 & 0.394 & 0.624\\
 Linear & D & 0.026 & 0.016 & 0.025 & 0.018 & 0.029\\
-\bottomrule\end{longtable}
+\end{longtable}
 
 \begin{longtable}{@{}lllrrccc@{}}
 \caption{Sensitivity of the prespecified and amendment contrasts (post hoc). Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D and QF0$-$D are descriptive.}\label{s:stats}\\
+\toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Deterministic & INT & Q$-$TR & 0.021 & 0.030 & 0.001 to 0.046 & $-$0.003 to 0.044 & 0.075\\
 Deterministic & INT & Q$-$D & 0.035 & 0.002 & 0.018 to 0.062 & 0.012 to 0.058 & 0.021\\
 Deterministic & INT & Q$-$Q0 & 0.032 & 0.001 & 0.014 to 0.056 & 0.011 to 0.053 & 0.021\\
@@ -139,11 +151,14 @@ $\sigma=0.3$ & EXT & QF$-$D & 0.056 & 0.117 & $-$0.028 to 0.144 & $-$0.034 to 0.
 $\sigma=0.3$ & EXT & QF$-$QF0 & $-$0.034 & 0.060 & $-$0.088 to 0.003 & $-$0.072 to 0.004 & 0.209\\
 $\sigma=0.3$ & EXT & Q0$-$D & 0.050 & 0.063 & $-$0.006 to 0.127 & $-$0.021 to 0.121 & --\\
 $\sigma=0.3$ & EXT & QF0$-$D & 0.090 & 0.007 & 0.008 to 0.159 & 0.023 to 0.158 & --\\
-\bottomrule\end{longtable}
+\end{longtable}
 
 \begin{longtable}{@{}lllrcrl@{}}
 \caption{Linear feature layer L in all settings, and the main models with the second initial state (post hoc).}\label{s:extra}\\
+\toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Deterministic & INT & L$-$D & $-$0.002 & $-$0.004 to 0.001 & 0.274 & Equivalent\\
 Deterministic & INT & L$-$TR & $-$0.016 & $-$0.023 to $-$0.009 & $<$0.001 & Lower error\\
 Deterministic & EXT & L$-$D & $-$0.002 & $-$0.004 to $-$0.001 & 0.003 & Lower error\\
@@ -164,11 +179,14 @@ Deterministic, second state & EXT & Q$-$TR & 0.054 & $-$0.113 to 0.208 & 0.750 &
 Deterministic, second state & EXT & Q$-$D & 0.319 & 0.231 to 0.410 & $<$0.001 & Higher error\\
 Deterministic, second state & EXT & Q$-$Q0 & 0.164 & 0.027 to 0.298 & 0.051 & Inconclusive\\
 Deterministic, second state & EXT & L$-$D & $-$0.004 & $-$0.014 to 0.001 & 0.750 & Inconclusive\\
-\bottomrule\end{longtable}
+\end{longtable}
 
 \begin{longtable}{@{}lllrcrl@{}}
 \caption{Fixed-frequency trigonometric layer TRF with the spectrum of Q0 (post hoc).}\label{s:trf}\\
+\toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Deterministic & INT & Q$-$TRF & $-$0.008 & $-$0.038 to 0.024 & 0.636 & Inconclusive\\
 Deterministic & INT & Q0$-$TRF & $-$0.039 & $-$0.065 to $-$0.016 & 0.009 & Lower error\\
 Deterministic & INT & TRF$-$TR & 0.028 & 0.003 to 0.058 & 0.084 & Inconclusive\\
@@ -193,22 +211,28 @@ $\sigma=0.3$ & EXT & Q$-$TRF & $-$0.088 & $-$0.194 to 0.016 & 0.094 & Inconclusi
 $\sigma=0.3$ & EXT & Q0$-$TRF & $-$0.072 & $-$0.140 to $-$0.010 & 0.091 & Inconclusive\\
 $\sigma=0.3$ & EXT & TRF$-$TR & 0.081 & 0.005 to 0.164 & 0.092 & Inconclusive\\
 $\sigma=0.3$ & EXT & TRF$-$D & 0.122 & 0.032 to 0.221 & 0.037 & Higher error\\
-\bottomrule\end{longtable}
+\end{longtable}
 
 \begin{longtable}{@{}lllrcrl@{}}
 \caption{Linear output head without the sigmoid, deterministic data (post hoc).}\label{s:lin}\\
+\toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Deterministic & INT & Q$-$TR & 0.021 & 0.004 to 0.045 & 0.043 & Higher error\\
 Deterministic & INT & Q$-$D & 0.035 & 0.017 to 0.060 & 0.020 & Higher error\\
 Deterministic & INT & Q$-$Q0 & 0.026 & 0.008 to 0.050 & 0.042 & Higher error\\
 Deterministic & EXT & Q$-$TR & $-$0.023 & $-$0.151 to 0.099 & 1.000 & Inconclusive\\
 Deterministic & EXT & Q$-$D & 0.445 & 0.338 to 0.549 & $<$0.001 & Higher error\\
 Deterministic & EXT & Q$-$Q0 & 0.043 & $-$0.100 to 0.188 & 1.000 & Inconclusive\\
-\bottomrule\end{longtable}
+\end{longtable}
 
 \begin{longtable}{@{}lllrcrl@{}}
 \caption{Noisy-data models scored against the deterministic trajectory or the mean of the five paths (post hoc). L$-$D is descriptive.}\label{s:pred}\\
+\toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 $\sigma=0.1$ & INT & vs deterministic: Q$-$TR & 0.024 & $-$0.046 to 0.123 & 0.546 & Inconclusive\\
 $\sigma=0.1$ & INT & vs deterministic: Q$-$D & 0.086 & $-$0.001 to 0.167 & 0.139 & Inconclusive\\
 $\sigma=0.1$ & INT & vs deterministic: Q$-$Q0 & 0.044 & $-$0.033 to 0.119 & 0.463 & Inconclusive\\
@@ -241,19 +265,92 @@ $\sigma=0.3$ & EXT & vs path mean: Q$-$TR & $-$0.015 & $-$0.114 to 0.087 & 1.000
 $\sigma=0.3$ & EXT & vs path mean: Q$-$D & 0.032 & $-$0.044 to 0.123 & 1.000 & Inconclusive\\
 $\sigma=0.3$ & EXT & vs path mean: Q$-$Q0 & $-$0.018 & $-$0.095 to 0.052 & 1.000 & Inconclusive\\
 $\sigma=0.3$ & EXT & vs path mean: L$-$D & 0.001 & $-$0.055 to 0.054 & -- & Descriptive\\
-\bottomrule\end{longtable}
+\end{longtable}
 
 \noindent Learning rates chosen by the mean validation error over seeds: EXT D 0.003; EXT Q 0.01; EXT Q0 0.003; EXT TR 0.003; INT D 0.01; INT Q 0.01; INT Q0 0.01; INT TR 0.01.\par\medskip
 
 \begin{longtable}{@{}lllrcrl@{}}
 \caption{Main contrasts with the learning rate of each model and split chosen on the validation window (post hoc).}\label{s:lr}\\
+\toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Deterministic & INT & Q$-$TR & 0.026 & $-$0.009 to 0.085 & 0.418 & Inconclusive\\
 Deterministic & INT & Q$-$D & 0.041 & 0.008 to 0.100 & 0.214 & Inconclusive\\
 Deterministic & INT & Q$-$Q0 & 0.041 & 0.008 to 0.099 & 0.214 & Inconclusive\\
 Deterministic & EXT & Q$-$TR & 0.058 & $-$0.104 to 0.213 & 0.482 & Inconclusive\\
 Deterministic & EXT & Q$-$D & 0.341 & 0.223 to 0.461 & $<$0.001 & Higher error\\
 Deterministic & EXT & Q$-$Q0 & 0.177 & 0.016 to 0.328 & 0.051 & Inconclusive\\
-\bottomrule\end{longtable}
+\end{longtable}
+
+\begin{longtable}{@{}lllrrrl@{}}
+\caption{Exact paired sign-flip permutation test over the ten seeds, deterministic data, with all $2^{10}=1{,}024$ sign patterns (post hoc). Holm correction within each family of three contrasts; the verdict column repeats the verdict of the prespecified bootstrap rule.}\label{s:signflip}\\
+\toprule Split & Family & Contrast & Difference & Sign-flip $p$ & Sign-flip Holm $p$ & Bootstrap verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Split & Family & Contrast & Difference & Sign-flip $p$ & Sign-flip Holm $p$ & Bootstrap verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+INT & Protocol & Q$-$TR & 0.021 & 0.041 & 0.041 & Higher error\\
+INT & Protocol & Q$-$D & 0.035 & 0.002 & 0.006 & Higher error\\
+INT & Protocol & Q$-$Q0 & 0.032 & 0.006 & 0.012 & Higher error\\
+INT & Amendment & QF$-$TR & 0.242 & 0.002 & 0.006 & Higher error\\
+INT & Amendment & QF$-$D & 0.256 & 0.002 & 0.006 & Higher error\\
+INT & Amendment & QF$-$QF0 & 0.204 & 0.020 & 0.020 & Higher error\\
+EXT & Protocol & Q$-$TR & 0.061 & 0.553 & 0.553 & Inconclusive\\
+EXT & Protocol & Q$-$D & 0.343 & 0.002 & 0.006 & Higher error\\
+EXT & Protocol & Q$-$Q0 & 0.180 & 0.072 & 0.145 & Inconclusive\\
+EXT & Amendment & QF$-$TR & 0.258 & 0.037 & 0.039 & Higher error\\
+EXT & Amendment & QF$-$D & 0.540 & 0.002 & 0.006 & Higher error\\
+EXT & Amendment & QF$-$QF0 & 0.224 & 0.020 & 0.039 & Higher error\\
+\end{longtable}
+
+\begin{longtable}{@{}lllrrr@{}}
+\caption{Difference detectable with 80\% power at a two-sided level of 0.05, computed as 2.8 bootstrap standard errors of each contrast (post hoc). Inconclusive contrasts rule out only differences larger than this value.}\label{s:detect}\\
+\toprule Setting & Split & Contrast & Difference & Standard error & Detectable difference\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Setting & Split & Contrast & Difference & Standard error & Detectable difference\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+Deterministic & INT & Q$-$TR & 0.021 & 0.010 & 0.027\\
+Deterministic & INT & Q$-$D & 0.035 & 0.009 & 0.026\\
+Deterministic & INT & Q$-$Q0 & 0.032 & 0.009 & 0.024\\
+Deterministic & EXT & Q$-$TR & 0.061 & 0.094 & 0.262\\
+Deterministic & EXT & Q$-$D & 0.343 & 0.050 & 0.140\\
+Deterministic & EXT & Q$-$Q0 & 0.180 & 0.081 & 0.227\\
+$\sigma=0.1$ & INT & Q$-$TR & 0.018 & 0.027 & 0.075\\
+$\sigma=0.1$ & INT & Q$-$D & 0.036 & 0.022 & 0.060\\
+$\sigma=0.1$ & INT & Q$-$Q0 & 0.037 & 0.024 & 0.068\\
+$\sigma=0.1$ & EXT & Q$-$TR & 0.066 & 0.048 & 0.133\\
+$\sigma=0.1$ & EXT & Q$-$D & 0.157 & 0.033 & 0.091\\
+$\sigma=0.1$ & EXT & Q$-$Q0 & 0.075 & 0.059 & 0.166\\
+$\sigma=0.3$ & INT & Q$-$TR & 0.048 & 0.031 & 0.087\\
+$\sigma=0.3$ & INT & Q$-$D & 0.018 & 0.029 & 0.083\\
+$\sigma=0.3$ & INT & Q$-$Q0 & 0.043 & 0.034 & 0.095\\
+$\sigma=0.3$ & EXT & Q$-$TR & $-$0.007 & 0.030 & 0.083\\
+$\sigma=0.3$ & EXT & Q$-$D & 0.034 & 0.022 & 0.062\\
+$\sigma=0.3$ & EXT & Q$-$Q0 & $-$0.016 & 0.029 & 0.082\\
+Deterministic & INT & QF$-$TR & 0.242 & 0.061 & 0.169\\
+Deterministic & INT & QF$-$D & 0.256 & 0.060 & 0.168\\
+Deterministic & INT & QF$-$QF0 & 0.204 & 0.063 & 0.177\\
+Deterministic & INT & QF$-$Q & 0.221 & 0.064 & 0.180\\
+Deterministic & EXT & QF$-$TR & 0.258 & 0.093 & 0.262\\
+Deterministic & EXT & QF$-$D & 0.540 & 0.061 & 0.172\\
+Deterministic & EXT & QF$-$QF0 & 0.224 & 0.073 & 0.204\\
+Deterministic & EXT & QF$-$Q & 0.197 & 0.092 & 0.259\\
+$\sigma=0.1$ & INT & QF$-$TR & 0.106 & 0.040 & 0.113\\
+$\sigma=0.1$ & INT & QF$-$D & 0.124 & 0.044 & 0.122\\
+$\sigma=0.1$ & INT & QF$-$QF0 & 0.087 & 0.038 & 0.107\\
+$\sigma=0.1$ & INT & QF$-$Q & 0.087 & 0.039 & 0.109\\
+$\sigma=0.1$ & EXT & QF$-$TR & 0.068 & 0.039 & 0.110\\
+$\sigma=0.1$ & EXT & QF$-$D & 0.160 & 0.025 & 0.070\\
+$\sigma=0.1$ & EXT & QF$-$QF0 & $-$0.038 & 0.053 & 0.149\\
+$\sigma=0.1$ & EXT & QF$-$Q & 0.003 & 0.043 & 0.122\\
+$\sigma=0.3$ & INT & QF$-$TR & 0.056 & 0.021 & 0.059\\
+$\sigma=0.3$ & INT & QF$-$D & 0.026 & 0.031 & 0.087\\
+$\sigma=0.3$ & INT & QF$-$QF0 & $-$0.000 & 0.039 & 0.109\\
+$\sigma=0.3$ & INT & QF$-$Q & 0.008 & 0.035 & 0.097\\
+$\sigma=0.3$ & EXT & QF$-$TR & 0.016 & 0.022 & 0.063\\
+$\sigma=0.3$ & EXT & QF$-$D & 0.056 & 0.035 & 0.098\\
+$\sigma=0.3$ & EXT & QF$-$QF0 & $-$0.034 & 0.018 & 0.051\\
+$\sigma=0.3$ & EXT & QF$-$Q & 0.023 & 0.027 & 0.077\\
+\end{longtable}
 
 \end{document}
