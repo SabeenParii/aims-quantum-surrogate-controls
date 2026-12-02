@@ -25,6 +25,26 @@ for con in ('TRF - D', 'Q - TRF', 'Q0 - TRF'):
 for sc in ('s0.1', 's0.3'):
     for sp in ('INT', 'EXT'):
         rows.append(row('Deterministic target', R[(R.family == 'PRED vs deterministic') & (R.scenario == sc) & (R.split == sp) & (R.contrast == 'Q - D')].iloc[0]))
+P20 = pd.read_csv('results_paths20_contrasts.csv')
+for sc in ('s0.1', 's0.3'):
+    for sp in ('INT', 'EXT'):
+        rows.append(row('20 paths per noise level', P20[(P20.family == 'main') & (P20.scenario == sc) & (P20.split == sp) & (P20.contrast == 'Q - D')].iloc[0]))
+QS = pd.read_csv('results_scaling_contrasts.csv').assign(scenario='det')
+QS['verdict'] = QS.article_rule.map({'higher': 'difference', 'lower': 'difference', 'inconclusive': 'inconclusive'})
+for con in ('QS - D', 'QS - Q'):
+    for sp in ('INT', 'EXT'):
+        rows.append(row('Trainable scaling QS', QS[(QS.split == sp) & (QS.contrast == con)].iloc[0]))
+SC['osc'] = 'Forced model'
+for f, lab, sc, cons in (('results_long_contrasts.csv', 'Longer training', 'det', ('Q - D',)), ('results_osc_contrasts.csv', 'Positive control', 'osc', ('Q - D', 'Q - Q0'))):
+    T = pd.read_csv(f); T['scenario'] = sc; T['p_holm'] = T.p_inv_holm
+    T['verdict'] = T.holm_inverted.map({'higher': 'difference', 'lower': 'difference', 'inconclusive': 'inconclusive'})
+    for con in cons:
+        for sp in ('INT', 'EXT'):
+            rows.append(row(lab, T[(T.split == sp) & (T.contrast == con)].iloc[0]))
+TW = pd.read_csv('results_r7_trw.csv'); TW = TW[TW.contrast == 'Q - TRW'].copy(); TW['scenario'] = 'osc'
+TW['verdict'] = TW.holm_verdict.map({'higher': 'difference', 'lower': 'difference', 'inconclusive': 'inconclusive'})
+for sp in ('INT', 'EXT'):
+    rows.append(row('Wider TR initialization', TW[TW.split == sp].iloc[0]))
 out = [r"\begin{table}[t]\centering\footnotesize",
        r"\caption{Selected post hoc checks, read as in Table~\ref{tab:contrasts}; each check has its own Holm family. A positive difference means that the first model had the larger error. The supplementary file gives every contrast of every check.}\label{tab:posthoc}",
        r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llllrcrl}\toprule",
@@ -35,5 +55,5 @@ for r in rows:
     if prev is not None and chk != prev: out.append(r"\addlinespace")
     out.append(r if chk != prev else ' & ' + r.split(' & ', 1)[1]); prev = chk
 out += [r"\bottomrule\end{tabular}", r"\end{table}"]
-import os; os.makedirs('supplementary', exist_ok=True); open('supplementary/tab_posthoc.tex', 'w').write('\n'.join(out) + '\n')
+open('manuscript/tab_posthoc.tex', 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out))

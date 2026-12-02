@@ -44,4 +44,206 @@ agree = ((SF.p_signflip_holm < 0.05) == rule).all()
 add('results', 'sign-flip test reproduced every deterministic verdict', int(((SF.p_signflip_holm < 0.05) == rule).sum()), f'agreement in all {len(SF)} contrasts', agree)
 DD = pd.read_csv('results_review3_detectable.csv'); nz = DD[DD.scenario != 'det'].detectable_80
 add('methods', 'noisy-data detectable difference 0.05 to 0.17', f'{nz.min():.3f} to {nz.max():.3f}', 'rounds to 0.05 and 0.17', round(nz.min(), 2) == .05 and round(nz.max(), 2) == .17)
+FT = pd.read_csv('results_review4_fit.csv').set_index('basis')
+v3, v15, vt, vl = FT.loc['trigonometric, degree 3', 'extrap'], FT.loc['trigonometric, degree 15', 'extrap'], FT.loc['15 tanh features (random, as initialized)', 'extrap'], FT.loc['linear in s', 'extrap']
+add('discussion', 'fit check: trig degree 3 0.087, degree 15 0.94, tanh 0.007, linear 0.043', f'{v3:.4f}, {v15:.4f}, {vt:.4f}, {vl:.4f}', 'round to stated values',
+    round(v3, 3) == .087 and round(v15, 2) == .94 and round(vt, 3) == .007 and round(vl, 3) == .043)
+M4 = pd.read_csv('results_review4_macro4.csv').set_index(['dataset', 'kind'])
+add('results', 'without E: det EXT Q 0.334, D 0.009', f"{M4.loc[('det','EXT'),'Q']:.4f}, {M4.loc[('det','EXT'),'D']:.4f}", 'round to 0.334 and 0.009',
+    round(M4.loc[('det','EXT'),'Q'], 3) == .334 and round(M4.loc[('det','EXT'),'D'], 3) == .009)
+ST = pd.read_csv('results_review4_stats.csv')
+add('results', 'Monte Carlo SE of bootstrap p at most 0.005', round(ST.mc_se.max(), 4), '<= 0.005', ST.mc_se.max() <= 0.005)
+P20 = pd.read_csv('results_paths20_contrasts.csv')
+dif = P20[P20.verdict.str.contains('difference')]
+add('abstract, results, discussion, conclusion', '20 paths: no contrast favored a circuit; every decided contrast had the circuit with the higher error',
+    f'{len(dif)} differences, all positive: {(dif["diff"] > 0).all()}', 'no difference with negative sign', (dif['diff'] > 0).all())
+add('results, limitations', '20 paths: detectable 0.034 to 0.156; none equivalent; 18 inconclusive',
+    f"{P20.detectable_80.min():.4f} to {P20.detectable_80.max():.4f}; equivalent {P20.verdict.str.contains('equivalent').sum()}; inconclusive {(P20.verdict == 'inconclusive').sum()}",
+    'round to 0.034 and 0.156; 0 equivalent; 18 inconclusive',
+    round(P20.detectable_80.min(), 3) == .034 and round(P20.detectable_80.max(), 3) == .156 and not P20.verdict.str.contains('equivalent').any() and (P20.verdict == 'inconclusive').sum() == 18)
+g = lambda sc, sp, c: P20[(P20.scenario == sc) & (P20.split == sp) & (P20.contrast == c)].iloc[0]
+qd = g('s0.1', 'EXT', 'Q - D'); qq = g('s0.1', 'INT', 'QF - QF0')
+qf = P20[(P20.scenario == 's0.1') & P20.contrast.isin(['QF - TR', 'QF - D'])]
+add('results', '20 paths: Q higher than D at s0.1 EXT by 0.157; QF higher than TR and D at s0.1 by 0.104 to 0.162; QF higher than QF0 on INT by 0.073',
+    f"{qd['diff']:.4f} ({qd.verdict}); {qf['diff'].min():.4f} to {qf['diff'].max():.4f}, all difference {qf.verdict.eq('difference').all()}; {qq['diff']:.4f} ({qq.verdict})",
+    'round to stated values, each a difference',
+    round(qd['diff'], 3) == .157 and qd.verdict == 'difference' and round(qf['diff'].min(), 3) == .104 and round(qf['diff'].max(), 3) == .162
+    and qf.verdict.eq('difference').all() and len(qf) == 4 and round(qq['diff'], 3) == .073 and qq.verdict == 'difference')
+
+# Fifth round: rules, stability, noE, moments, Pauli bound, published comparison
+STB = pd.read_csv('results_review5_stability.csv')
+dis = STB[STB.protocol_rule != STB.article_rule]
+add('methods, abstract', 'the two rules differ in two of 36 contrasts: det EXT Q-Q0 and s0.3 EXT QF-QF0',
+    '; '.join(f'{r.scenario} {r.split} {r.contrast} {r.protocol_rule}/{r.article_rule}' for r in dis.itertuples()), 'exactly these two',
+    len(STB) == 36 and len(dis) == 2 and set(zip(dis.scenario, dis.split, dis.contrast)) == {('det', 'EXT', 'Q - Q0'), ('s0.3', 'EXT', 'QF - QF0')})
+r = STB[(STB.scenario == 's0.3') & (STB.split == 'EXT') & (STB.contrast == 'QF - QF0')].iloc[0]
+others = [r.article_rule, r.bonferroni, r.random_effects]
+add('abstract, results, conclusion', 'entanglement lowered the error of QF only under the protocol rule, in one noisy setting; not under the article rule or three other methods',
+    f'protocol {r.protocol_rule}; others {others}', 'protocol lower, other three inconclusive; no other lower verdict for an entanglement contrast',
+    r.protocol_rule == 'lower' and all(o == 'inconclusive' for o in others)
+    and not ((STB.contrast.isin(['Q - Q0', 'QF - QF0'])) & (STB[['protocol_rule', 'article_rule', 'bonferroni', 'random_effects']] == 'lower').any(axis=1)
+             & ~((STB.scenario == 's0.3') & (STB.split == 'EXT') & (STB.contrast == 'QF - QF0'))).any())
+add('results', '29 of 36 same verdict under every method; article rule and Bonferroni agree in all 36', f'{int(STB.all_agree.sum())}; {(STB.article_rule == STB.bonferroni).sum()}',
+    '29 and 36', STB.all_agree.sum() == 29 and (STB.article_rule == STB.bonferroni).all())
+det = STB[STB.scenario == 'det']
+add('results', 'sign-flip agrees with the article rule in every deterministic contrast', f'{(det.signflip == det.article_rule).sum()} of {len(det)}', 'all 12',
+    (det.signflip == det.article_rule).all() and len(det) == 12)
+neg = STB[(STB[['protocol_rule', 'article_rule', 'bonferroni', 'random_effects']] == 'lower').any(axis=1)]
+add('results', 'benefit criterion met under none of five methods', len(neg), 'no circuit-vs-classical contrast lower under any method',
+    not neg.contrast.isin(['Q - TR', 'Q - D', 'QF - TR', 'QF - D']).any())
+NE = pd.read_csv('results_review5_noE.csv')
+s3 = NE[NE.scenario == 's0.3']; s1 = NE[(NE.scenario == 's0.1') & (NE.article_rule != 'inconclusive')]
+add('results', 'without E and on E alone: all 24 inconclusive at s0.3; every decided contrast at s0.1 higher error of the circuit',
+    f'{(s3.article_rule == "inconclusive").sum()} of {len(s3)}; decided at 0.1: {list(s1.article_rule.unique())}', '24 of 24; only higher',
+    len(s3) == 24 and (s3.article_rule == 'inconclusive').all() and (s1.article_rule == 'higher').all())
+import json
+MO = json.load(open('results_review5_moments.json'))
+m3, m1 = MO['sigma=0.3'], MO['sigma=0.1']
+add('Section 2', 'E(100): CV 2.8 and median/mean 0.46 at s0.3; 0.45 and 0.91 at s0.1; rate 0.0388',
+    f"{m3['cv_E100']:.3f}, {m3['median_over_mean_E100']:.3f}; {m1['cv_E100']:.3f}, {m1['median_over_mean_E100']:.3f}; {m3['sigma2_minus_2mu3']:.4f}",
+    'round to stated values', round(m3['cv_E100'], 1) == 2.8 and round(m3['median_over_mean_E100'], 2) == .46 and round(m1['cv_E100'], 2) == .45
+    and round(m1['median_over_mean_E100'], 2) == .91 and round(m3['sigma2_minus_2mu3'], 4) == .0388)
+import pauli_path_bound as PB
+BQ = {o: [PB.bound(o, q, True) for q in range(5)] for o in 'XYZ'}
+B0 = [PB.bound('Z', q, False) for q in range(5)]
+add('Section 3', 'Pauli-path bounds Q: X 12,10,11,11,12; Y 15,13,14,15,15; Z 14,12,13,14,15; Q0 3', f'{BQ}; {B0}', 'equal',
+    BQ == {'X': [12, 10, 11, 11, 12], 'Y': [15, 13, 14, 15, 15], 'Z': [14, 12, 13, 14, 15]} and B0 == [3] * 5)
+
+QC = pd.read_csv('results_scaling_contrasts.csv'); QSC = json.load(open('results_scaling_scales.json'))
+q = lambda sp, c: QC[(QC.split == sp) & (QC.contrast == c)].iloc[0]
+add('abstract, results, discussion, conclusion', 'QS higher than D on INT 0.040 and EXT 0.375; higher than TR on INT 0.025; QS-Q inconclusive in both splits',
+    f"{q('INT','QS - D')['diff']:.4f}, {q('EXT','QS - D')['diff']:.4f}, {q('INT','QS - TR')['diff']:.4f}; QS-Q {q('INT','QS - Q').article_rule}/{q('EXT','QS - Q').article_rule}",
+    'differences under the article rule, rounding to stated values',
+    q('INT','QS - D').article_rule == 'higher' and q('EXT','QS - D').article_rule == 'higher' and q('INT','QS - TR').article_rule == 'higher'
+    and round(q('INT','QS - D')['diff'], 3) == .040 and round(q('EXT','QS - D')['diff'], 3) == .375 and round(q('INT','QS - TR')['diff'], 3) == .025
+    and q('INT','QS - Q').article_rule == 'inconclusive' and q('EXT','QS - Q').article_rule == 'inconclusive'
+    and (QC.article_rule != 'lower').all() and (QC.protocol_rule != 'lower').all())
+add('results, discussion', 'learned scales: 90% between 0.68 and 1.25, max 1.62', f"{QSC['p5']:.3f} to {QSC['p95']:.3f}, max {QSC['max']:.3f}", 'round to stated values',
+    round(QSC['p5'], 2) == .68 and round(QSC['p95'], 2) == 1.25 and round(QSC['max'], 2) == 1.62)
+
+# Sixth round: protocol rule primary, inverted Holm test, positive control, exact moments, TRF, LR
+R6 = pd.read_csv('results_review6_inference.csv')
+m36 = R6[R6.paths == 5]
+cnt = lambda col: {k: int((m36[col] == k).sum()) for k in ('higher', 'lower', 'inconclusive')}
+add('results (stability table)', 'protocol rule 17/1/18; Holm-inverted 16/0/20; conjunctive 16/0/20', f"{cnt('protocol_rule')}; {cnt('holm_inverted')}; {cnt('conjunctive')}",
+    'counts over 36 contrasts', cnt('protocol_rule') == {'higher': 17, 'lower': 1, 'inconclusive': 18} and cnt('holm_inverted') == {'higher': 16, 'lower': 0, 'inconclusive': 20}
+    and cnt('conjunctive') == cnt('holm_inverted'))
+add('methods', 'Holm-inverted and conjunctive agree in all 36+24', int((R6.holm_inverted == R6.conjunctive).sum()), f'all {len(R6)}', (R6.holm_inverted == R6.conjunctive).all() and len(R6) == 60)
+dis = R6[(R6.paths == 5) & (R6.protocol_rule != R6.holm_inverted)]
+add('methods, results, abstract', 'protocol rule differs in two of 36: det EXT Q-Q0 and s0.3 EXT QF-QF0', '; '.join(f'{r.scenario} {r.split} {r.contrast}' for r in dis.itertuples()),
+    'exactly these two', set(zip(dis.scenario, dis.split, dis.contrast)) == {('det', 'EXT', 'Q - Q0'), ('s0.3', 'EXT', 'QF - QF0')})
+r = R6[(R6.paths == 5) & (R6.scenario == 's0.3') & (R6.split == 'EXT') & (R6.contrast == 'QF - QF0')].iloc[0]
+r20 = R6[(R6.paths == 20) & (R6.scenario == 's0.3') & (R6.split == 'EXT') & (R6.contrast == 'QF - QF0')].iloc[0]
+add('abstract, results, discussion, conclusion', 'entanglement lowered QF error only under protocol rule at s0.3 EXT (-0.034); inconclusive after Holm and with 20 paths',
+    f'{r["diff"]:.4f} {r.protocol_rule}/{r.holm_inverted}; 20 paths {r20.protocol_rule}', 'protocol lower, Holm inconclusive, 20 paths inconclusive',
+    round(r['diff'], 3) == -.034 and r.protocol_rule == 'lower' and r.holm_inverted == 'inconclusive' and r20.protocol_rule == 'inconclusive')
+p20 = R6[R6.paths == 20]
+add('results', '20 paths: 8 of 24 higher under protocol rule; 2 of them inconclusive after Holm; none lower', f"{(p20.protocol_rule == 'higher').sum()}, {((p20.protocol_rule == 'higher') & (p20.holm_inverted == 'inconclusive')).sum()}, {(p20.protocol_rule == 'lower').sum()}",
+    '8, 2, 0', (p20.protocol_rule == 'higher').sum() == 8 and ((p20.protocol_rule == 'higher') & (p20.holm_inverted == 'inconclusive')).sum() == 2 and (p20.protocol_rule == 'lower').sum() == 0)
+add('results, discussion', 'no circuit-vs-classical contrast lower under any rule (36 + 24)', int(((R6[['protocol_rule', 'holm_inverted', 'conjunctive']] == 'lower').any(axis=1) & R6.contrast.isin(['Q - TR', 'Q - D', 'QF - TR', 'QF - D'])).sum()), 'zero',
+    not ((R6[['protocol_rule', 'holm_inverted', 'conjunctive']] == 'lower').any(axis=1) & R6.contrast.isin(['Q - TR', 'Q - D', 'QF - TR', 'QF - D'])).any())
+OC = pd.read_csv('results_osc_contrasts.csv'); OL = pd.read_csv('results_osc_levels.csv')
+o = lambda sp, c: OC[(OC.split == sp) & (OC.contrast == c)].iloc[0]
+add('abstract, results, discussion', 'positive control: Q lower than D on INT by 0.433, lower than Q0 on EXT by 0.215, lower than TR INT 0.046 EXT 0.223',
+    f"{o('INT','Q - D')['diff']:.4f}, {o('EXT','Q - Q0')['diff']:.4f}, {o('INT','Q - TR')['diff']:.4f}, {o('EXT','Q - TR')['diff']:.4f}", 'lower under all three rules, rounding to stated values',
+    all(o(sp, c)[k] == 'lower' for sp, c in (('INT','Q - D'), ('EXT','Q - Q0'), ('INT','Q - TR'), ('EXT','Q - TR')) for k in ('protocol_rule', 'holm_inverted', 'conjunctive'))
+    and round(o('INT','Q - D')['diff'], 3) == -.433 and round(o('EXT','Q - Q0')['diff'], 3) == -.215 and round(o('INT','Q - TR')['diff'], 3) == -.046 and round(o('EXT','Q - TR')['diff'], 3) == -.223)
+r = o('EXT', 'Q - D')
+add('abstract, results, discussion', 'positive control: primary prediction Q < D on EXT not confirmed, -0.060 (-0.124 to 0.005)', f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f}) {r.protocol_rule}",
+    'inconclusive', r.protocol_rule == 'inconclusive' and round(r['diff'], 3) == -.060 and round(r.ci_lo, 3) == -.124 and round(r.ci_hi, 3) == .005)
+lv = OL.set_index(['kind', 'model']).test_nrmse
+add('results', 'positive control EXT mean errors Q 0.376, D 0.436', f"{lv[('EXT','Q')]:.4f}, {lv[('EXT','D')]:.4f}", 'round', round(lv[('EXT','Q')], 3) == .376 and round(lv[('EXT','D')], 3) == .436)
+M6 = json.load(open('results_review6_moments.json'))
+add('Section 2', 'exact moments: CV of E(100) 4.70 at s0.3 and 0.46 at s0.1; late rate 0.0388', f"{M6['sigma=0.3']['cv_E100']:.3f}, {M6['sigma=0.1']['cv_E100']:.3f}, {M6['sigma=0.3']['rate_EE_late']:.4f}",
+    'round to stated values', round(M6['sigma=0.3']['cv_E100'], 2) == 4.70 and round(M6['sigma=0.1']['cv_E100'], 2) == .46 and round(M6['sigma=0.3']['rate_EE_late'], 4) == .0388)
+P2 = pd.read_csv('results_review2_runs_contrasts.csv')
+t = lambda sp: P2[(P2.family == 'TRF') & (P2.scenario == 'det') & (P2.split == sp) & (P2.contrast == 'TRF - TR')].iloc[0]
+add('discussion', 'TRF-TR det: EXT -0.169, INT 0.028, both differences after Holm', f"{t('EXT')['diff']:.4f} {t('EXT').verdict}; {t('INT')['diff']:.4f} {t('INT').verdict}", 'differences, rounding',
+    t('EXT').verdict == 'difference' and t('INT').verdict == 'difference' and round(t('EXT')['diff'], 3) == -.169 and round(t('INT')['diff'], 3) == .028)
+r = P2[(P2.family == 'LR selected') & (P2.split == 'INT') & (P2.contrast == 'Q - D')].iloc[0]
+add('results', 'LR chosen: Q-D det INT 0.041 higher', f"{r['diff']:.4f} {r.verdict}", 'difference', r.verdict == 'difference' and round(r['diff'], 3) == .041)
+
+LC = pd.read_csv('results_long_contrasts.csv'); LL = pd.read_csv('results_long_levels.csv').set_index(['kind', 'model'])
+lc = lambda sp, c: LC[(LC.split == sp) & (LC.contrast == c)].iloc[0]
+r = lc('EXT', 'Q - D')
+add('abstract, results, discussion, conclusion', 'longer training did not close the gap: Q-D EXT 0.315 (0.236 to 0.396) higher; INT Q-D 0.037, Q-TR 0.022 higher; Q-TR EXT inconclusive; QF higher than D and TR in both splits',
+    f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f}); {lc('INT','Q - D')['diff']:.4f}, {lc('INT','Q - TR')['diff']:.4f}; {lc('EXT','Q - TR').protocol_rule}",
+    'verdicts under all three rules and rounding', round(r['diff'], 3) == .315 and round(r.ci_lo, 3) == .236 and round(r.ci_hi, 3) == .396
+    and all(lc(sp, c)[k] == 'higher' for sp, c in (('EXT','Q - D'), ('INT','Q - D'), ('INT','Q - TR'), ('INT','QF - D'), ('INT','QF - TR'), ('EXT','QF - D'), ('EXT','QF - TR')) for k in ('protocol_rule', 'holm_inverted', 'conjunctive'))
+    and round(lc('INT','Q - D')['diff'], 3) == .037 and round(lc('INT','Q - TR')['diff'], 3) == .022 and lc('EXT','Q - TR').protocol_rule == 'inconclusive' and not (LC.protocol_rule == 'lower').any())
+q, d = LL.loc[('EXT', 'Q')], LL.loc[('EXT', 'D')]
+add('results, discussion, limitations', 'longer cap: Q EXT 0.380 to 0.344, D 0.037 to 0.029; Q train R2 0.977 and 0.978; half of Q and D EXT runs at cap',
+    f"{q.test5000:.4f}->{q.test_nrmse:.4f}; {d.test5000:.4f}->{d.test_nrmse:.4f}; R2 {q.train_r2_5000:.4f}/{q.train_r2:.4f}; at cap {q.at_cap}, {d.at_cap}", 'round to stated values',
+    round(q.test5000, 3) == .380 and round(q.test_nrmse, 3) == .344 and round(d.test5000, 3) == .037 and round(d.test_nrmse, 3) == .029
+    and round(q.train_r2, 3) == .978 and round(q.train_r2_5000, 3) == .977 and q.at_cap == .5 and d.at_cap == .5)
+
+# Seventh round: Holm primary, readouts, TRW, exact attainment, amplification, relative margin
+import numpy as np
+hp = R6[R6.paths == 5]
+_ben = int(sum(
+    (hp[(hp.scenario == sc) & (hp.split == sp) & hp.contrast.isin([f'{c} - TR', f'{c} - D'])].holm_inverted == 'lower').sum() == 2
+    for sc in ('det', 's0.1', 's0.3') for sp in ('INT', 'EXT') for c in ('Q', 'QF')))
+add('abstract, methods, results, conclusion', 'benefit criterion (Q-TR and Q-D, QF-TR and QF-D both lower after Holm) met in no setting', _ben, 'zero', _ben == 0)
+add('results', 'Holm-adjusted counts over 36: 16 higher, 0 lower, 20 inconclusive; unadjusted differs in two', f"{(hp.holm_inverted == 'higher').sum()}/{(hp.holm_inverted == 'lower').sum()}/{(hp.holm_inverted == 'inconclusive').sum()}; {(hp.holm_inverted != hp.protocol_rule).sum()}",
+    '16/0/20; 2', (hp.holm_inverted == 'higher').sum() == 16 and (hp.holm_inverted == 'lower').sum() == 0 and (hp.holm_inverted != hp.protocol_rule).sum() == 2)
+p20 = R6[R6.paths == 20]
+add('results', '20 paths: 6 higher after Holm, 2 more by interval alone', f"{(p20.holm_inverted == 'higher').sum()}, {((p20.protocol_rule == 'higher') & (p20.holm_inverted != 'higher')).sum()}", '6, 2',
+    (p20.holm_inverted == 'higher').sum() == 6 and ((p20.protocol_rule == 'higher') & (p20.holm_inverted != 'higher')).sum() == 2)
+r = hp[(hp.scenario == 'det') & (hp.split == 'EXT') & (hp.contrast == 'Q - Q0')].iloc[0]
+add('results', 'det EXT Q-Q0 0.180, Holm p 0.081, interval 0.008 to 0.327', f"{r['diff']:.4f}, {r.p_inv_holm:.4f}, {r.ci_lo:.4f} to {r.ci_hi:.4f}", 'round',
+    round(r['diff'], 3) == .180 and round(r.p_inv_holm, 3) == .081 and round(r.ci_lo, 3) == .008 and round(r.ci_hi, 3) == .327 and r.holm_inverted == 'inconclusive')
+RO = pd.read_csv('results_r7_readout.csv').set_index(['features', 'model', 'split'])
+g = lambda f, m, sp, c='test': RO.loc[(f, m, sp), c]
+rq, rd, rq0, rtr = (g('random, as initialized', m, 'EXT') for m in ('Q', 'D', 'Q0', 'TR'))
+add('abstract, discussion', 'random Q readout EXT mean 0.50 (median 0.33), tanh 0.007, Q0 and TR 0.12; rule: function class', f"{rq:.4f} ({g('random, as initialized','Q','EXT','test_median'):.4f}), {rd:.4f}, {rq0:.4f}, {rtr:.4f}",
+    'Q >= 0.3 and D < 0.05; rounding', rq >= .3 and rd < .05 and round(rq, 2) == .50 and round(g('random, as initialized','Q','EXT','test_median'), 2) == .33 and round(rd, 3) == .007 and round(rq0, 2) == .12 and round(rtr, 2) == .12)
+add('discussion', 'every readout train error <= 0.004; trained Q readout EXT 0.49 vs network 0.38; INT readouts <= 0.007 vs networks 0.008 to 0.043',
+    f"{RO.train.max():.4f}; {g('trained (main runs)','Q','EXT'):.4f} vs {g('trained (main runs)','Q','EXT','network_test'):.4f}; {RO.xs('INT', level='split').test.max():.4f}",
+    'round', RO.train.max() <= .0045 and round(g('trained (main runs)','Q','EXT'), 2) == .49 and round(g('trained (main runs)','Q','EXT','network_test'), 2) == .38
+    and RO.xs('INT', level='split').test.max() < .0075 and round(RO.xs('INT', level='split').network_test.min(), 3) == .008 and round(RO.xs('INT', level='split').network_test.max(), 3) == .043)
+TW = pd.read_csv('results_r7_trw.csv')
+t = lambda sp, c: TW[(TW.split == sp) & (TW.contrast == c)].iloc[0]
+add('abstract, results, discussion, conclusion', 'TRW: Q-TRW EXT 0.127 (0.067 to 0.183) higher after Holm; INT inconclusive', f"{t('EXT','Q - TRW')['diff']:.4f} ({t('EXT','Q - TRW').ci_lo:.4f}, {t('EXT','Q - TRW').ci_hi:.4f}) {t('EXT','Q - TRW').holm_verdict}; INT {t('INT','Q - TRW').holm_verdict}",
+    'round', round(t('EXT','Q - TRW')['diff'], 3) == .127 and round(t('EXT','Q - TRW').ci_lo, 3) == .067 and round(t('EXT','Q - TRW').ci_hi, 3) == .183 and t('EXT','Q - TRW').holm_verdict == 'higher' and t('INT','Q - TRW').holm_verdict == 'inconclusive')
+_O = pd.concat([A.load('runs_trw')]) if False else None
+import analysis as A
+OO = A.load('runs_trw')
+add('results', 'TRW mean EXT error 0.249', f"{OO[OO.kind == 'EXT'].test_macro_nrmse.mean():.4f}", 'round', round(OO[OO.kind == 'EXT'].test_macro_nrmse.mean(), 3) == .249)
+EXJ = json.load(open('results_r7_exact.json'))
+ok = all(r['nonzero'] and r['highest_power_half'] == r['bound'] for n in ('Q', 'Q0') for r in EXJ[n])
+add('Section 3', 'exact attainment: every leading coefficient nonzero, degree equals bound; smallest |c| for Q 3.9e-8', f"{ok}; {min(r['coef_abs'] for r in EXJ['Q']):.2e}", 'True; 3.9e-08',
+    ok and f"{min(r['coef_abs'] for r in EXJ['Q']):.1e}" == '3.9e-08')
+c = np.cos(0.7 * np.pi); kap = lambda s: (1 + c - 2 * np.cos(np.pi * s)) / (1 - c); Td = lambda d, x: np.cosh(d * np.arccosh(x))
+add('Section 6.1', 'kappa 1.28 at 0.8, 1.52 at 1; T15 1.2e6, T3 9.5; line 1.9', f"{kap(0.8):.4f}, {kap(1):.4f}, {Td(15, kap(1)):.3g}, {Td(3, kap(1)):.3g}, {(2 - 0.7) / 0.7:.3f}",
+    'round', round(kap(0.8), 2) == 1.28 and round(kap(1), 2) == 1.52 and round(Td(15, kap(1)) / 1e6, 1) == 1.2 and round(Td(3, kap(1)), 1) == 9.5 and round((2 - .7) / .7, 1) == 1.9)
+RM = pd.read_csv('results_r7_relmargin.csv')
+e5, e20 = RM[(RM.paths == 5)], RM[(RM.paths == 20)]
+add('limitations', 'relative margin: 0 of 36 five-path, 4 of 24 twenty-path, all s0.3 EXT', f"{e5.equivalent_rel.sum()} of {len(e5)}; {e20.equivalent_rel.sum()} of {len(e20)}; {set(zip(e20[e20.equivalent_rel].scenario, e20[e20.equivalent_rel].split))}",
+    'as stated', e5.equivalent_rel.sum() == 0 and len(e5) == 36 and e20.equivalent_rel.sum() == 4 and len(e20) == 24 and set(zip(e20[e20.equivalent_rel].scenario, e20[e20.equivalent_rel].split)) == {('s0.3', 'EXT')})
+
+CU = pd.read_csv('results_r7_curves.csv').set_index(['split', 'model'])
+qi, oth = CU.loc[('INT', 'Q'), 'final_loss'], CU.loc['INT'].drop('Q').final_loss
+add('discussion', 'curves: EXT final loss Q 1.8e-5, D 1.5e-5; all improving at cap; INT Q best epoch 1298 vs D 2617; Q INT loss about six times others',
+    f"{CU.loc[('EXT','Q'),'final_loss']:.2e}, {CU.loc[('EXT','D'),'final_loss']:.2e}; {CU.loc['EXT'].epoch_1pct.min()}; {CU.loc[('INT','Q'),'best_epoch']}, {CU.loc[('INT','D'),'best_epoch']}; ratio {qi / oth.max():.1f} to {qi / oth.min():.1f}",
+    'round', f"{CU.loc[('EXT','Q'),'final_loss']:.1e}" == '1.8e-05' and f"{CU.loc[('EXT','D'),'final_loss']:.1e}" == '1.5e-05' and CU.loc['EXT'].epoch_1pct.min() >= 4900
+    and CU.loc[('INT','Q'),'best_epoch'] == 1298 and CU.loc[('INT','D'),'best_epoch'] == 2617 and 5 <= qi / oth.max() and qi / oth.min() <= 7.5)
+
+AB = json.load(open('results_r8_abscissa.json'))['sigma=0.3']
+add('Section 2', 'Corollary 2.2: block abscissae -0.038 and -0.090 below 0.0388', f"{AB['abscissa_XBCR']:.4f}, {AB['abscissa_cross']:.4f}, {AB['E_block']:.4f}, full {AB['abscissa_full']:.4f}", 'round; full equals E block',
+    round(AB['abscissa_XBCR'], 3) == -.038 and round(AB['abscissa_cross'], 3) == -.090 and abs(AB['abscissa_full'] - AB['E_block']) < 1e-12 and AB['abscissa_XBCR'] < AB['E_block'])
+h5 = R6[R6.paths == 5]
+g5 = lambda sc, sp, c: h5[(h5.scenario == sc) & (h5.split == sp) & (h5.contrast == c)].iloc[0]
+r = g5('s0.3', 'EXT', 'QF - QF0')
+add('results', 'QF-QF0 s0.3 EXT -0.034 (-0.076, -0.005), interval lower, Holm p 0.071', f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f}) {r.protocol_rule}, {r.p_inv_holm:.4f}", 'round',
+    round(r['diff'], 3) == -.034 and round(r.ci_lo, 3) == -.076 and round(r.ci_hi, 3) == -.005 and r.protocol_rule == 'lower' and round(r.p_inv_holm, 3) == .071)
+p20 = R6[R6.paths == 20]
+add('results', '20 paths: 8 of 24 interval above zero, 6 also after Holm, none below', f"{(p20.protocol_rule == 'higher').sum()}, {(p20.holm_inverted == 'higher').sum()}, {(p20.protocol_rule == 'lower').sum()}", '8, 6, 0',
+    (p20.protocol_rule == 'higher').sum() == 8 and (p20.holm_inverted == 'higher').sum() == 6 and (p20.protocol_rule == 'lower').sum() == 0)
+add('results', 'det: Q higher than TR and Q0 on INT; QF higher than TR and QF0 in both splits (interval)', str([g5('det', sp, c).protocol_rule for sp, c in (('INT','Q - TR'),('INT','Q - Q0'),('INT','QF - TR'),('EXT','QF - TR'),('INT','QF - QF0'),('EXT','QF - QF0'))]),
+    'all higher', all(g5('det', sp, c).protocol_rule == 'higher' for sp, c in (('INT','Q - TR'),('INT','Q - Q0'),('INT','QF - TR'),('EXT','QF - TR'),('INT','QF - QF0'),('EXT','QF - QF0'))))
+add('results', 's0.1: QF higher than all on INT and than D on EXT; s0.3: all Q inconclusive, QF-TR INT higher',
+    str([g5('s0.1','INT',c).protocol_rule for c in ('QF - TR','QF - D','QF - QF0')] + [g5('s0.1','EXT','QF - D').protocol_rule] + [g5('s0.3',sp,c).protocol_rule for sp in ('INT','EXT') for c in ('Q - TR','Q - D','Q - Q0')] + [g5('s0.3','INT','QF - TR').protocol_rule]),
+    'as stated', all(g5('s0.1','INT',c).protocol_rule == 'higher' for c in ('QF - TR','QF - D','QF - QF0')) and g5('s0.1','EXT','QF - D').protocol_rule == 'higher'
+    and all(g5('s0.3',sp,c).protocol_rule == 'inconclusive' for sp in ('INT','EXT') for c in ('Q - TR','Q - D','Q - Q0')) and g5('s0.3','INT','QF - TR').protocol_rule == 'higher')
+
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

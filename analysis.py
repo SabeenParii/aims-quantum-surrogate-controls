@@ -32,6 +32,13 @@ def holm(p):
 
 
 def boot_p(draws, est):
+    """Two-sided bootstrap p obtained by inverting the percentile interval (sixth review): a 95% percentile interval
+    excludes zero exactly when p < 0.05. The earlier centred p is boot_p_centred."""
+    B = len(draws)
+    return float(min(1.0, 2 * min((np.sum(draws <= 0) + 1) / (B + 1), (np.sum(draws >= 0) + 1) / (B + 1))))
+
+
+def boot_p_centred(draws, est):
     """Two-sided bootstrap p for H0: difference = 0 (share of centred draws at least as extreme)."""
     c = draws - draws.mean()
     return float(max((np.sum(np.abs(c) >= abs(est)) + 1) / (len(draws) + 1), 1 / (len(draws) + 1)))

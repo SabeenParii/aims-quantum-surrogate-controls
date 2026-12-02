@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model: protocol, code and results"
+title: "Parameter-matched classical controls for a time-only hybrid quantum surrogate of a cardiotoxicity model: protocol, code and results"
 authors:
   - family-names: Parii
     given-names: Sabeen
     affiliation: "Wuhan University of Technology"
 license: MIT
-version: "1.0.0"
-date-released: 2026-12-02
+version: "1.1.0"
+date-released: 2026-12-03

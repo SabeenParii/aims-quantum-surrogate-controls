@@ -1,0 +1,36 @@
+POST HOC CHECKS: FEATURE READOUTS, TRAINING CURVES AND A WIDER INITIALIZATION OF TR (written 2 December 2026, before their runs)
+
+These checks are post hoc. They do not replace the prespecified analysis.
+
+1. Readouts of fixed features (no training of the feature map). Question: is the higher extrapolation error of the circuits a
+property of their function class, or of training the network? For 100 parameter draws (random numbers from
+SeedSequence(20261207), one generator per model), the 15 features of Q and Q0 are computed with angles drawn as at
+initialization (uniform on [0, 2 pi)), those of TR with its initialization (amplitude 1, frequencies uniform on [0, 3 pi),
+phases uniform on [0, 2 pi)) and those of D with its initialization (amplitude 1, slopes N(0, 9), offsets N(0, 1)). A constant
+column is added and a ridge regression is fitted to the scaled deterministic targets on the training points of each split,
+with the penalty chosen per compartment from 10^-10 to 10^2 on the validation window, as in analysis_review4_fit.py.
+Outcome: macro NRMSE on the training points and on the test window of each split, mean over draws. The same readout is also
+fitted to the trained features of the ten deterministic main runs of Q, Q0, TR and D (feature parameters stored with each run).
+Interpretation rule, fixed now: if the readouts of random circuit features extrapolate with a mean macro NRMSE of 0.3 or more on
+the extrapolation split, while those of random tanh features stay below 0.05, the gap is attributed to the function class; if
+the random circuit features extrapolate below 0.05, it is attributed to training. Otherwise the result is mixed.
+Script: analysis_r7_readout.py. Output: results_r7_readout.csv.
+
+2. Training curves. The 80 deterministic main runs of Q, Q0, TR and D (splits INT and EXT, seeds 0-9) are repeated with the
+code of experiment.train, unchanged except that the training loss and the validation loss are recorded every 10 epochs.
+Each repeated run must reproduce the stored test NRMSE to within 1e-8; otherwise the curves are not reported. Outcome:
+median curves per model and split, the final training loss, and the epoch at which the training loss first comes within
+1% of its final value. Script: exp_r7_curves.py. Output: runs_curves/, results_r7_curves.csv.
+
+3. Wider initialization of TR in the positive control. In the forced model the forcing frequency is 4 pi in s, outside the
+initial frequency range [0, 3 pi) of TR. TRW is TR with frequencies initialized uniformly on [0, 6 pi); everything else as in
+the positive control (posthoc_oscillation_plan.txt), seeds 0-9, splits INT and EXT: 20 runs (exp_r7_trw.py, folder runs_trw/).
+Analysis: contrast Q-TRW on each split, crossed bootstrap with 10,000 replicates (deterministic data: over seeds), random
+numbers from SeedSequence(20261208); verdict by the 95% interval; the Holm-adjusted p value over the two splits is reported
+beside it. TRW-TR is reported descriptively. No direction is predicted. If Q-TRW is inconclusive where Q-TR was lower, the
+earlier advantage over TR is attributed to the initialization of TR.
+
+4. Exact attainment of the degree bound of Q and Q0 (no runs). For one parameter vector whose half-angle cosines and sines are
+rational (from Pythagorean triples, chosen by SeedSequence(20261209)), the features are computed in exact rational
+arithmetic as Laurent polynomials in w = exp(i pi s / 2). The coefficient of the highest allowed frequency of each feature is
+reported as an exact rational number. Script: exact_attainment.py. Output: results_r7_exact.json.

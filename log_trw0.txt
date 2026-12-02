@@ -1,0 +1,10 @@
+0 runs_trw/osc_0_INT_TRW_0.json 0.0468 5000 2.2
+2 runs_trw/osc_0_INT_TRW_2.json 0.0354 5000 4.0
+4 runs_trw/osc_0_INT_TRW_4.json 0.061 1387 1.1
+6 runs_trw/osc_0_INT_TRW_6.json 0.1119 3153 2.1
+8 runs_trw/osc_0_INT_TRW_8.json 0.1579 5000 1.9
+10 runs_trw/osc_0_EXT_TRW_0.json 0.2837 3100 1.4
+12 runs_trw/osc_0_EXT_TRW_2.json 0.2438 1156 0.7
+14 runs_trw/osc_0_EXT_TRW_4.json 0.1661 5000 4.0
+16 runs_trw/osc_0_EXT_TRW_6.json 0.2461 5000 3.9
+18 runs_trw/osc_0_EXT_TRW_8.json 0.4006 5000 4.1

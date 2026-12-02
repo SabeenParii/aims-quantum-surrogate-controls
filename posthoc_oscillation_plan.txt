@@ -1,0 +1,24 @@
+POST HOC CHECK: POSITIVE CONTROL FOR THE SPECTRAL CHECK (written 2 December 2026, before its runs)
+
+Reason. The article proposes to compare the spectrum allowed by an encoding with the spectral content of the trajectories.
+In the model of the article every eigenvalue of A is real and negative, so the check has only been seen to predict failure.
+This check asks whether it also predicts success. It is post hoc and does not replace the prespecified analysis.
+
+System. The compartmental model of the article with seasonal forcing of the inflow into X: L1(t) = L1 (1 + 0.5 sin(2 pi t / 50)),
+all other parameters as in Table 1. The deterministic trajectory starts on the periodic orbit: the state at t = 0 is taken
+from a solution started at the equilibrium x* and integrated over 40 periods (2,000 time units, LSODA, rtol 1e-10), so the
+trajectory on [0, 100] is periodic with period 50 (two cycles). In s = t/100 the angular frequency is 4 pi = 8 (pi/2).
+
+Prediction of the spectral check (fixed before the runs). The features of Q are trigonometric polynomials in s whose
+frequencies are integer multiples of pi/2 up to degree 10 to 15 (Proposition 3.3); the frequency 8 (pi/2) lies inside this
+spectrum. The features of Q0 have degree 3 and do not contain it. D uses saturating tanh features and cannot continue a
+periodic signal beyond the training window. The check therefore predicts: P1, on the extrapolation split Q has a lower error
+than D; P2, on the extrapolation split Q has a lower error than Q0. No direction is predicted for Q-TR, because TR has
+trainable frequencies, or for the interpolation split. The positive control succeeds if P1 holds; P2 is secondary.
+
+Runs. Deterministic data only, splits INT and EXT, models Q, Q0, D and TR, seeds 0-9, training exactly as in
+experiment.train: 80 runs (exp_oscillation.py, folder runs_osc/).
+Analysis. Contrasts Q-D, Q-Q0 and Q-TR on each split (one Holm family of three per split), macro test NRMSE, crossed
+bootstrap with 10,000 replicates as in analysis.py, random numbers from SeedSequence(20261205), one generator per split in
+the order INT, EXT. Verdicts under the protocol rule (95% interval excludes zero), with the Holm-adjusted p value and the
+article rule reported beside it; equivalence if the 90% interval lies within +-0.01. Mean test NRMSE of every model and split.

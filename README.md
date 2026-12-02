@@ -1,60 +1,83 @@
 # Parameter-matched classical controls for a time-only hybrid quantum surrogate
 
-This repository holds the protocol, the dated amendment, the code and all results of the study
-"Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum
-surrogate of a breast cancer cardiotoxicity model". All data are simulated; no patient data are used.
+This repository holds the protocol, the dated amendment, the post hoc plans, the code, the run logs and all results of the study "Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a cardiotoxicity model". All data are simulated; no patient data are used.
 
 ## Order of events
 
-The commit history shows when each part was fixed.
+The commit history shows when each part was fixed. Commit times are set by the committer; the run logs list every run in order with its duration.
 
-| Commit | Content |
-|---|---|
-| 1524752 | Protocol and models, before any run |
-| 8307b3c | Experiment code as run |
-| 2ec4571 | Prespecified analysis results (480 runs) |
-| 77c1408 | Descriptive figures |
-| fe82975 | Amendment 1 (exact source circuit QF, QF0), before its runs |
-| 4679243 | Amendment 1 code, gradients checked |
-| 1300963 | Amendment 1 analysis code, before results |
-| later | Holm-consistent verdicts, post hoc checks and supplementary file |
+| Commit | Time (UTC+8) | Content |
+|---|---|---|
+| 1524752 | 1 Dec 2026, 00:07 | Protocol and models, before any run |
+| 2ec4571 | 1 Dec 2026, 01:34 | Prespecified analysis results (480 runs) |
+| fe82975 | 1 Dec 2026, 02:08 | Amendment 1 (exact published circuit QF, QF0), before its runs |
+| 8d4cc23 | 1 Dec 2026, 04:39 | Earlier conjunctive decision rule, fixed after the results (now a sensitivity analysis) |
+| ace0a98 | 2 Dec 2026, 02:51 | Plan: 20 sample paths per noise level, before its runs |
+| 47eaec3 | 2 Dec 2026, 15:31 | Plan: trainable input scaling, before its runs |
+| 95e705d | 2 Dec 2026, 21:13 | Plans: longer training and positive control, before their runs |
+| de8c5c1 | 2 Dec 2026, 23:05 | Plan: feature readouts, training curves, wider TR initialization, exact attainment, before these analyses and runs |
 
-SHA-256 checksums:
+The full development history, including these commits, is an ancestor of the current `main`. Version 1.0.0 on Zenodo holds the state of 2 December 2026, 02:15.
 
-- `protocol.txt`: `0718dcc5d6c880c181f094b7391e9ae3a9b3f02f51122436f72427120889e024`
-- `protocol_amendment1.txt`: `15a75b3accf464659934dd20e2a44d7a7411c2c1791955fea11c9103e414f403`
+## Protocol documents
 
-## Files
+| File | Content | Written |
+|---|---|---|
+| `protocol.txt` | Protocol of the main study | before any run (commit 1524752) |
+| `protocol_amendment1.txt` | Amendment: exact published circuit QF and QF0 | before its runs (commit fe82975) |
+| `posthoc_paths20_plan.txt` | 20 sample paths per noise level | before its runs |
+| `posthoc_scaling_plan.txt` | Trainable input scaling QS | before its runs |
+| `posthoc_longtrain_plan.txt` | Longer training | before its runs |
+| `posthoc_oscillation_plan.txt` | Positive control on the forced model | before its runs |
+| `posthoc_r7_plan.txt` | Feature readouts, training curves, TRW, exact attainment | before these analyses and runs |
+| `verdict_holm.py` | Earlier conjunctive decision rule, now a sensitivity analysis | after the main results (commit 8d4cc23) |
 
-| Path | Content |
-|---|---|
-| `protocol.txt`, `protocol_amendment1.txt` | Analysis plan and amendment |
-| `hqnn.py`, `fastq.py`, `fastqf.py`, `experiment.py` | Models, state-vector simulation and training |
-| `runs/` | Data (`data.npz`) and one JSON file per prespecified run |
-| `analysis.py`, `analysis_amend1.py`, `verdict_holm.py` | Prespecified analysis; `results/`, `results_amend1/` |
-| `exp_extra.py`, `analysis_extra.py`, `runs_extra/` | Post hoc: linear layer L and second initial state |
-| `exp_review2.py`, `analysis_review2*.py`, `runs_review2/` | Post hoc: learning rate, linear output, fixed-frequency layer TRF, scoring against the deterministic trajectory |
-| `analysis_review3.py` | Post hoc: exact sign-flip test and detectable differences |
-| `spectrum.py` | Frequency spectrum of the circuits |
-| `figures.py`, `figures/` | Figures of the manuscript |
-| `make_supp.py`, `make_tab_posthoc.py`, `supplementary/` | Supplementary file and post hoc table |
-| `claim_check.py`, `claim_table.csv` | Every numerical claim of the manuscript checked against the result files |
-| `log*.txt` | Run logs |
+The post hoc plans call the conjunctive rule "the rule of the article". The decision rules of the article are those of the protocol (Section 4.4 of the article).
+
+## Run logs
+
+`log*.txt` list every run in order with its error, number of epochs and duration. They are part of the archived version on Zenodo, so the order of the runs can be checked against the commit history.
+
+## Scripts and where their results appear in the article
+
+Script names with "review" and a number refer to rounds of internal checks made before submission, not to journal reviews.
+
+| Script | Purpose | Article |
+|---|---|---|
+| `experiment.py`, `hqnn.py`, `fastq.py`, `fastqf.py`, `fastqs.py` | Data, models and training | Sections 2 to 4 |
+| `analysis.py`, `analysis_amend1.py` | Prespecified and amendment contrasts | Tables 5 and 6, Figure 2 |
+| `spectrum.py`, `pauli_path_bound.py` | Light-cone and Pauli-path degree bounds | Corollary 3.2, Proposition 3.3 |
+| `exact_attainment.py` | Exact attainment of the Pauli-path bound | Proposition 3.3, Table S23 |
+| `analysis_review6_moments.py`, `analysis_r8_abscissa.py` | Moments of the stochastic model | Proposition 2.1, Corollary 2.2 |
+| `exp_extra.py`, `analysis_extra.py` | Linear layer L, second initial state | Table 7, Table S5 |
+| `exp_review2.py`, `analysis_review2.py`, `analysis_review2_runs.py` | TRF, linear output, learning rate per model, scoring target | Table 7, Tables S6 to S9 |
+| `analysis_review3.py`, `analysis_review4_stats.py`, `analysis_review5.py`, `analysis_review6.py` | Sign-flip test, detectable differences, statistical methods, inverted p-values | Section 4.4, Tables S4, S10, S11, S19 |
+| `analysis_review4_fit.py` | Ridge fits in fixed bases | Table 8, Table S13 |
+| `exp_paths20.py`, `analysis_paths20.py` | 20 sample paths per noise level | Section 5.3, Table S14 |
+| `exp_scaling.py`, `analysis_scaling.py` | Trainable input scaling QS | Table 7, Table S16 |
+| `exp_oscillation.py`, `exp_longtrain.py`, `analysis_r6_checks.py` | Positive control and longer training | Section 5.3, Tables S17 and S18 |
+| `analysis_r7_readout.py` | Ridge readouts of fixed features | Section 6.1, Table S20 |
+| `exp_r7_trw.py`, `analysis_r7_trw.py` | Positive control with wider TR initialization | Section 5.3, Table S21 |
+| `exp_r7_curves.py`, `analysis_r7_curves.py` | Training curves | Section 6.1, Table S22, Figure S1 |
+| `analysis_r7_secondary.py` | Secondary outcomes, relative margin | Tables S24 and S25 |
+| `fig_r8_posctrl.py`, `figures.py` | Figures | Figures 1 to 3 |
+| `make_tab_r8.py`, `make_tab_posthoc.py`, `make_supp.py` | Tables of the article and of Supplementary file 1 | Table 6, Supplementary file 1 |
+| `claim_check.py` | Recomputes every number of the abstract, the results and the conclusions | `claim_table.csv` |
 
 ## Reproducing
 
-Python 3 with numpy, pandas and matplotlib. Runs are CPU only.
+Python 3 with numpy, scipy, pandas and matplotlib. All runs are CPU only.
 
 ```
 python experiment.py 0 1            # prespecified runs (part 0 of 1)
 python experiment.py 0 1 amend1     # amendment runs
 python analysis.py
-python verdict_holm.py
 python analysis_amend1.py
 python figures.py
-python make_supp.py
-python claim_check.py     # prints ALL HOLD when every claim matches
+python claim_check.py               # prints ALL HOLD when every claim matches the result files
 ```
+
+The supplementary files of the article are in `supplementary/`.
 
 ## License
 

@@ -25,3 +25,50 @@ results,LR chosen: Q-D det EXT 0.341 higher,0.3406,"difference, rounds to 0.341"
 "results, conclusion",linear output: det EXT gap remained at 0.445,0.4448,"difference, rounds to 0.445",True
 results,sign-flip test reproduced every deterministic verdict,12,agreement in all 12 contrasts,True
 methods,noisy-data detectable difference 0.05 to 0.17,0.051 to 0.166,rounds to 0.05 and 0.17,True
+discussion,"fit check: trig degree 3 0.087, degree 15 0.94, tanh 0.007, linear 0.043","0.0869, 0.9408, 0.0067, 0.0430",round to stated values,True
+results,"without E: det EXT Q 0.334, D 0.009","0.3342, 0.0094",round to 0.334 and 0.009,True
+results,Monte Carlo SE of bootstrap p at most 0.005,0.005,<= 0.005,True
+"abstract, results, discussion, conclusion",20 paths: no contrast favored a circuit; every decided contrast had the circuit with the higher error,"6 differences, all positive: True",no difference with negative sign,True
+"results, limitations",20 paths: detectable 0.034 to 0.156; none equivalent; 18 inconclusive,0.0338 to 0.1560; equivalent 0; inconclusive 18,round to 0.034 and 0.156; 0 equivalent; 18 inconclusive,True
+results,20 paths: Q higher than D at s0.1 EXT by 0.157; QF higher than TR and D at s0.1 by 0.104 to 0.162; QF higher than QF0 on INT by 0.073,"0.1574 (difference); 0.1038 to 0.1615, all difference True; 0.0732 (difference)","round to stated values, each a difference",True
+"methods, abstract",the two rules differ in two of 36 contrasts: det EXT Q-Q0 and s0.3 EXT QF-QF0,det EXT Q - Q0 higher/inconclusive; s0.3 EXT QF - QF0 lower/inconclusive,exactly these two,True
+"abstract, results, conclusion","entanglement lowered the error of QF only under the protocol rule, in one noisy setting; not under the article rule or three other methods","protocol lower; others ['inconclusive', 'inconclusive', 'inconclusive']","protocol lower, other three inconclusive; no other lower verdict for an entanglement contrast",True
+results,29 of 36 same verdict under every method; article rule and Bonferroni agree in all 36,29; 36,29 and 36,True
+results,sign-flip agrees with the article rule in every deterministic contrast,12 of 12,all 12,True
+results,benefit criterion met under none of five methods,1,no circuit-vs-classical contrast lower under any method,True
+results,without E and on E alone: all 24 inconclusive at s0.3; every decided contrast at s0.1 higher error of the circuit,24 of 24; decided at 0.1: ['higher'],24 of 24; only higher,True
+Section 2,E(100): CV 2.8 and median/mean 0.46 at s0.3; 0.45 and 0.91 at s0.1; rate 0.0388,"2.819, 0.464; 0.452, 0.910; 0.0388",round to stated values,True
+Section 3,"Pauli-path bounds Q: X 12,10,11,11,12; Y 15,13,14,15,15; Z 14,12,13,14,15; Q0 3","{'X': [12, 10, 11, 11, 12], 'Y': [15, 13, 14, 15, 15], 'Z': [14, 12, 13, 14, 15]}; [3, 3, 3, 3, 3]",equal,True
+"abstract, results, discussion, conclusion",QS higher than D on INT 0.040 and EXT 0.375; higher than TR on INT 0.025; QS-Q inconclusive in both splits,"0.0397, 0.3747, 0.0252; QS-Q inconclusive/inconclusive","differences under the article rule, rounding to stated values",True
+"results, discussion","learned scales: 90% between 0.68 and 1.25, max 1.62","0.681 to 1.245, max 1.623",round to stated values,True
+results (stability table),protocol rule 17/1/18; Holm-inverted 16/0/20; conjunctive 16/0/20,"{'higher': 17, 'lower': 1, 'inconclusive': 18}; {'higher': 16, 'lower': 0, 'inconclusive': 20}; {'higher': 16, 'lower': 0, 'inconclusive': 20}",counts over 36 contrasts,True
+methods,Holm-inverted and conjunctive agree in all 36+24,60,all 60,True
+"methods, results, abstract",protocol rule differs in two of 36: det EXT Q-Q0 and s0.3 EXT QF-QF0,det EXT Q - Q0; s0.3 EXT QF - QF0,exactly these two,True
+"abstract, results, discussion, conclusion",entanglement lowered QF error only under protocol rule at s0.3 EXT (-0.034); inconclusive after Holm and with 20 paths,-0.0339 lower/inconclusive; 20 paths inconclusive,"protocol lower, Holm inconclusive, 20 paths inconclusive",True
+results,20 paths: 8 of 24 higher under protocol rule; 2 of them inconclusive after Holm; none lower,"8, 2, 0","8, 2, 0",True
+"results, discussion",no circuit-vs-classical contrast lower under any rule (36 + 24),0,zero,True
+"abstract, results, discussion","positive control: Q lower than D on INT by 0.433, lower than Q0 on EXT by 0.215, lower than TR INT 0.046 EXT 0.223","-0.4333, -0.2153, -0.0464, -0.2227","lower under all three rules, rounding to stated values",True
+"abstract, results, discussion","positive control: primary prediction Q < D on EXT not confirmed, -0.060 (-0.124 to 0.005)","-0.0597 (-0.1235, 0.0049) inconclusive",inconclusive,True
+results,"positive control EXT mean errors Q 0.376, D 0.436","0.3760, 0.4357",round,True
+Section 2,exact moments: CV of E(100) 4.70 at s0.3 and 0.46 at s0.1; late rate 0.0388,"4.697, 0.462, 0.0388",round to stated values,True
+discussion,"TRF-TR det: EXT -0.169, INT 0.028, both differences after Holm",-0.1695 difference; 0.0281 difference,"differences, rounding",True
+results,LR chosen: Q-D det INT 0.041 higher,0.0410 difference,difference,True
+"abstract, results, discussion, conclusion","longer training did not close the gap: Q-D EXT 0.315 (0.236 to 0.396) higher; INT Q-D 0.037, Q-TR 0.022 higher; Q-TR EXT inconclusive; QF higher than D and TR in both splits","0.3151 (0.2361, 0.3961); 0.0366, 0.0220; inconclusive",verdicts under all three rules and rounding,True
+"results, discussion, limitations","longer cap: Q EXT 0.380 to 0.344, D 0.037 to 0.029; Q train R2 0.977 and 0.978; half of Q and D EXT runs at cap","0.3802->0.3437; 0.0368->0.0286; R2 0.9774/0.9775; at cap 0.5, 0.5",round to stated values,True
+"abstract, methods, results, conclusion","benefit criterion (Q-TR and Q-D, QF-TR and QF-D both lower after Holm) met in no setting",0,zero,True
+results,"Holm-adjusted counts over 36: 16 higher, 0 lower, 20 inconclusive; unadjusted differs in two",16/0/20; 2,16/0/20; 2,True
+results,"20 paths: 6 higher after Holm, 2 more by interval alone","6, 2","6, 2",True
+results,"det EXT Q-Q0 0.180, Holm p 0.081, interval 0.008 to 0.327","0.1801, 0.0812, 0.0083 to 0.3265",round,True
+"abstract, discussion","random Q readout EXT mean 0.50 (median 0.33), tanh 0.007, Q0 and TR 0.12; rule: function class","0.5005 (0.3258), 0.0072, 0.1211, 0.1202",Q >= 0.3 and D < 0.05; rounding,True
+discussion,every readout train error <= 0.004; trained Q readout EXT 0.49 vs network 0.38; INT readouts <= 0.007 vs networks 0.008 to 0.043,0.0041; 0.4895 vs 0.3802; 0.0072,round,True
+"abstract, results, discussion, conclusion",TRW: Q-TRW EXT 0.127 (0.067 to 0.183) higher after Holm; INT inconclusive,"0.1271 (0.0668, 0.1834) higher; INT inconclusive",round,True
+results,TRW mean EXT error 0.249,0.2490,round,True
+Section 3,"exact attainment: every leading coefficient nonzero, degree equals bound; smallest |c| for Q 3.9e-8",True; 3.92e-08,True; 3.9e-08,True
+Section 6.1,"kappa 1.28 at 0.8, 1.52 at 1; T15 1.2e6, T3 9.5; line 1.9","1.2787, 1.5192, 1.2e+06, 9.47, 1.857",round,True
+limitations,"relative margin: 0 of 36 five-path, 4 of 24 twenty-path, all s0.3 EXT","0 of 36; 4 of 24; {('s0.3', 'EXT')}",as stated,True
+discussion,"curves: EXT final loss Q 1.8e-5, D 1.5e-5; all improving at cap; INT Q best epoch 1298 vs D 2617; Q INT loss about six times others","1.77e-05, 1.48e-05; 4985.0; 1298.0, 2617.0; ratio 5.8 to 6.9",round,True
+Section 2,Corollary 2.2: block abscissae -0.038 and -0.090 below 0.0388,"-0.0380, -0.0896, 0.0388, full 0.0388",round; full equals E block,True
+results,"QF-QF0 s0.3 EXT -0.034 (-0.076, -0.005), interval lower, Holm p 0.071","-0.0339 (-0.0758, -0.0045) lower, 0.0714",round,True
+results,"20 paths: 8 of 24 interval above zero, 6 also after Holm, none below","8, 6, 0","8, 6, 0",True
+results,det: Q higher than TR and Q0 on INT; QF higher than TR and QF0 in both splits (interval),"['higher', 'higher', 'higher', 'higher', 'higher', 'higher']",all higher,True
+results,"s0.1: QF higher than all on INT and than D on EXT; s0.3: all Q inconclusive, QF-TR INT higher","['higher', 'higher', 'higher', 'higher', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'higher']",as stated,True

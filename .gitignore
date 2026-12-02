@@ -1,4 +1,2 @@
 __pycache__/
-*.pyc
-*.aux
-*.log
+log_p20_*.txt
