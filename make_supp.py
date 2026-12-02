@@ -6,7 +6,9 @@ f3 = lambda x: (f"{x:.3f}").replace('-', '$-$')
 pp = lambda x: '--' if pd.isna(x) else ('$<$0.001' if x < 0.001 else f"{x:.3f}")
 def vv(r):
     v = r['verdict']
-    if v == 'difference': v = 'Higher error' if r['diff'] > 0 else 'Lower error'
+    if v == 'difference':
+        v = 'Higher error' if r['diff'] > 0 else 'Lower error'
+        if 'ci90_lo' in r and pd.notna(r.get('ci90_lo')) and r['ci90_lo'] > -0.01 and r['ci90_hi'] < 0.01: v += ', within the margin'
     return v[0].upper() + v[1:]
 def ctab(D, cap, label, extra=None):
     L = [r"\begin{longtable}{@{}lllrcrl@{}}", f"\\caption{{{cap}}}\\label{{{label}}}\\\\", r"\toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead"]
@@ -19,7 +21,7 @@ df = df[df.dataset.isin(['det', 's0.1', 's0.3'])].drop_duplicates(subset=['datas
 out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath,graphicx}",
        r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file 1) /Author (Sabeen Parii)}", r"\begin{document}",
        r"\noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a cardiotoxicity model}\\[6pt]",
-       r"All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast rule of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone; the benefit criterion of the protocol uses the Holm-adjusted test (Section 4.4 of the main text). Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S25 are post hoc.\par\medskip\footnotesize"]
+       r"All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast rule of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone; the benefit criterion of the protocol uses the Holm-adjusted test (Section 4.4 of the main text). Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S29 are post hoc.\par\medskip\footnotesize"]
 out.append(r"\section*{S1. Tables}")
 # S1 R2
 g = df.groupby(['dataset', 'kind', 'model']).agg(train=('train_macro_r2', 'mean'), test=('test_macro_r2', 'mean'), test_med=('test_macro_r2', 'median'),
@@ -46,7 +48,7 @@ for m in ['Q', 'Q0', 'TR', 'D']:
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 # S4 statistics
 S = pd.read_csv('results_review4_stats.csv')
-L = [r"\begin{longtable}{@{}lllrrccc@{}}", r"\caption{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Tables 2 and 3 (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}\label{s:stats}\\", r"\toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead"]
+L = [r"\begin{longtable}{@{}lllrrccc@{}}", r"\caption{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Table 6 of the main text (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}\label{s:stats}\\", r"\toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead"]
 for _, r in S.iterrows():
     L.append(f"{SC[r.scenario]} & {r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {pp(r.p_unadj)} & {f3(r.sim_lo)} to {f3(r.sim_hi)} & {f3(r.re_lo)} to {f3(r.re_hi)} & {pp(r.get('re_p_holm', np.nan))}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
@@ -120,7 +122,17 @@ for fn, lab, cap in (
         L.append(f"{r.kind} & {r.model} & {f3(r.test_nrmse)} & \\multicolumn{{4}}{{l}}{{({r.train_r2:.3f}; {r.at_cap:.1f}; {int(r.best_epoch)}{extra})}}\\\\")
     L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 exec(open('supp_r7_block.py').read())
-out.append(open('supp_r8_text.tex').read())
+exec(open('supp_r9_block.py').read())
+_m = open('supp_r9_methods.tex').read()
+for a, b in ((r"Table~\ref{tab:checks}", "Table 4 of the main text"), (r"Proposition~\ref{prop:spectrum}", "Proposition 3.1 of the main text"),
+             (r"Corollary~\ref{cor:degree}", "Corollary 3.2 of the main text"), (r"Proposition~\ref{prop:pauli}", "Proposition 3.3 of the main text")):
+    _m = _m.replace(a, b)
+assert '\\ref' not in _m
+_s2 = open('supp_r8_text.tex').read()
+_h = r"\section*{S2. Details of the post hoc checks}"
+assert _s2.startswith(_h)
+out.append(_h + "\n\\paragraph{Models and settings}" + _m + _s2[len(_h):])
+if os.path.exists('supp_r9_text.tex'): out.append(open('supp_r9_text.tex').read())
 import re
 def cont(t):
     m = re.search(r"(\\caption\{.*?\}\\label\{[^}]*\}\\\\)\n(\\toprule .*?\\\\)\\midrule\\endhead", t, re.S)

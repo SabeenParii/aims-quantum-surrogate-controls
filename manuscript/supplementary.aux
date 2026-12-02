@@ -37,7 +37,7 @@
 \newlabel{s:share}{{S2}{2}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S3}{Test NRMSE per compartment on deterministic extrapolation. Floor: the smallest error that any model with the sigmoid output can reach, because scaled targets above 1 cannot be predicted. Linear output: post hoc runs without the sigmoid. Scaled test targets outside $(0,1)$, which no model with the sigmoid can reach, made up 20\% of the deterministic extrapolation targets, all in compartment $E$, and on average 15\% at $\sigma =0.1$ and 14\% at $\sigma =0.3$ over the five paths.}}{2}{}\protected@file@percent }
 \newlabel{s:comp}{{S3}{2}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S4}{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Tables 2 and 3 (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min (P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}}{2}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S4}{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Table 6 of the main text (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min (P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}}{2}{}\protected@file@percent }
 \newlabel{s:stats}{{S4}{2}{}{}{}}
 \gdef \LT@v {\LT@entry 
     {5}{106.61119pt}\LT@entry 
@@ -46,7 +46,7 @@
     {1}{48.95471pt}\LT@entry 
     {5}{77.16762pt}\LT@entry 
     {1}{39.17355pt}\LT@entry 
-    {5}{51.58955pt}}
+    {5}{121.3725pt}}
 \gdef \LT@vi {\LT@entry 
     {5}{55.98824pt}\LT@entry 
     {5}{30.28639pt}\LT@entry 
@@ -245,10 +245,52 @@
 \newlabel{s:secondary}{{S24}{11}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S25}{Descriptive equivalence with a relative margin (post hoc): a contrast is called equivalent when its 90\% interval lies within $\pm 10\%$ of the mean test NRMSE of the comparator. The prespecified margin of $\pm 0.01$ is unchanged; this table only helps to read the inconclusive contrasts.}}{11}{}\protected@file@percent }
 \newlabel{s:relmargin}{{S25}{11}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Linear layer and second initial state}{12}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Fairness checks}{12}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Trainable input scaling}{13}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Longer training}{13}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Inferential sensitivity}{13}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{More sample paths}{13}{}\protected@file@percent }
-\gdef \@abspage@last{13}
+\gdef \LT@xxv {\LT@entry 
+    {5}{41.77414pt}\LT@entry 
+    {5}{104.34161pt}\LT@entry 
+    {1}{52.86702pt}\LT@entry 
+    {1}{52.86702pt}\LT@entry 
+    {1}{56.53363pt}\LT@entry 
+    {1}{59.47823pt}\LT@entry 
+    {1}{49.35039pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S26}{Amplification constant $A(s)$ of the feature spans on the extrapolation split, deterministic data (post hoc, plan written before the analysis). $A(s)$ is the largest value at $s$ of a combination of the features and a constant that stays within $\pm 1$ at every training point, computed by linear programming after the span was reduced to its numerical rank by a singular value decomposition with relative tolerance $10^{-6}$, $10^{-9}$ or $10^{-12}$. Random: 100 draws as at initialization; trained: the ten main runs. Medians over draws or runs. The reduction was added after a first run, because the linear program failed for nearly collinear spans. The span of Q0 equals that of the trigonometric polynomials of degree three, so its values do not depend on the draw.}}{12}{}\protected@file@percent }
+\newlabel{s:amplify}{{S26}{12}{}{}{}}
+\gdef \LT@xxvi {\LT@entry 
+    {5}{24.28639pt}\LT@entry 
+    {1}{35.1309pt}\LT@entry 
+    {1}{67.93416pt}\LT@entry 
+    {1}{75.0176pt}\LT@entry 
+    {1}{47.64622pt}\LT@entry 
+    {1}{54.72966pt}\LT@entry 
+    {1}{67.07867pt}}
+\gdef \LT@xxvii {\LT@entry 
+    {1}{37.33519pt}\LT@entry 
+    {5}{77.98705pt}\LT@entry 
+    {5}{30.28639pt}\LT@entry 
+    {1}{43.41019pt}\LT@entry 
+    {5}{35.61147pt}\LT@entry 
+    {1}{59.74098pt}\LT@entry 
+    {1}{82.7357pt}}
+\gdef \LT@xxviii {\LT@entry 
+    {5}{24.28639pt}\LT@entry 
+    {5}{45.39772pt}\LT@entry 
+    {1}{48.95471pt}\LT@entry 
+    {5}{77.16762pt}\LT@entry 
+    {1}{39.17355pt}\LT@entry 
+    {5}{51.58955pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S27}{Training fit of the deterministic main runs (post hoc, plan written before the analysis; no new runs). Training macro NRMSE and $R^2$ over ten seeds, and the number of runs with a training $R^2$ below 0.99.}}{13}{}\protected@file@percent }
+\newlabel{s:trainfit}{{S27}{13}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S28}{Ridge readouts in the positive control (post hoc, plan written before the analysis; no new runs). Random: 100 draws as at initialization, TRW initialized as in Table S21; trained: the feature parameters of the ten forced runs. Oracle: the columns 1, $\cos 4\pi s$ and $\sin 4\pi s$ at the forcing frequency. Errors are macro NRMSE, means over draws or runs. Network: mean test NRMSE and mean training $R^2$ of the trained forced runs.}}{13}{}\protected@file@percent }
+\newlabel{s:oscread}{{S28}{13}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S29}{Positive control with the weights, the learning-rate halving and the early stopping driven by the training loss instead of the validation loss (post hoc, plan written before the runs; ten seeds per model and split, 100 runs). Verdict by the 95\% interval; Holm $p$ adjusted over the four contrasts of a split.}}{13}{}\protected@file@percent }
+\newlabel{s:trainsel}{{S29}{13}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Models and settings}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Linear layer and second initial state}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Fairness checks}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Trainable input scaling}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Longer training}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Inferential sensitivity}{15}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{More sample paths}{15}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Checks of the last plan}{15}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Readouts and model selection in the positive control}{15}{}\protected@file@percent }
+\gdef \@abspage@last{15}

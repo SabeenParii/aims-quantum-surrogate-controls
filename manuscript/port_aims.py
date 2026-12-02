@@ -79,6 +79,7 @@ tex = r"""\documentclass{aims}
 \numberwithin{equation}{section}
 \makeatletter\@ifundefined{proposition}{\newtheorem{proposition}{Proposition}[section]}{}\makeatother
 \makeatletter\@ifundefined{corollary}{\newtheorem{corollary}[proposition]{Corollary}}{}\makeatother
+\makeatletter\@ifundefined{remark}{\newtheorem{remark}[proposition]{Remark}}{}\makeatother
 \makeatletter\def\@biblabel#1{\@ifnotempty{#1}{#1\hspace{0.4em}}}\makeatother
 \begin{document}
 
@@ -125,7 +126,7 @@ All authors declare no conflicts of interest in this paper.
 This study used simulated data only and involved no human or animal subjects.
 
 \section*{Data and code availability}
-The protocol, the amendment, the code, the split indices, the per-run results and the post hoc runs are available at \url{https://github.com/SabeenParii/aims-quantum-surrogate-controls} and archived on Zenodo (all versions: \url{https://doi.org/10.5281/zenodo.24728092}; version 1.0.0: \url{https://doi.org/10.5281/zenodo.24728093}). The protocol, its amendment and the plan of the 20-path extension are also provided as Supplementary file 2. The protocol file was committed in commit 1524752 and the amendment in commit fe82975; their SHA-256 checksums are {\small\texttt{0718dcc5d6c880c181f094b7391e9ae3\allowbreak a9b3f02f51122436f72427120889e024}} and {\small\texttt{15a75b3accf464659934dd20e2a44d7a\allowbreak 7411c2c1791955fea11c9103e414f403}}.
+The protocol, the amendment, the code, the split indices, the per-run results and the post hoc runs are available at \url{https://github.com/SabeenParii/aims-quantum-surrogate-controls} and archived on Zenodo (all versions: \url{https://doi.org/10.5281/zenodo.24728092}; version 1.0.0: \url{https://doi.org/10.5281/zenodo.24728093}; version 1.1.0: \url{https://doi.org/10.5281/zenodo.24758848}). The protocol, its amendment, the plans of the post hoc checks and the script of the earlier decision rule are also provided as Supplementary file 2. The protocol file was committed in commit 1524752 and the amendment in commit fe82975; their SHA-256 checksums are {\small\texttt{0718dcc5d6c880c181f094b7391e9ae3\allowbreak a9b3f02f51122436f72427120889e024}} and {\small\texttt{15a75b3accf464659934dd20e2a44d7a\allowbreak 7411c2c1791955fea11c9103e414f403}}.
 
 \begin{thebibliography}{99}\raggedright
 
@@ -135,6 +136,6 @@ The protocol, the amendment, the code, the split indices, the per-run results an
 
 \end{document}
 """
-tex = tex.replace('\\section{Discussion}', '\\FloatBarrier\n\\section{Discussion}', 1).replace('\\section{Conclusions}', '\\FloatBarrier\n\\section{Conclusions}', 1)
+tex = tex.replace('\\section{Results}', '\\FloatBarrier\n\\section{Results}', 1).replace('\\section{Discussion}', '\\FloatBarrier\n\\section{Discussion}', 1).replace('\\section{Conclusions}', '\\FloatBarrier\n\\section{Conclusions}', 1)
 open('aims/aims_main.tex', 'w').write(tex)
 print(len(order), 'references in citation order:', order)

@@ -12,12 +12,16 @@ Deterministic target & Does the circuit remove noise better? & Q$-$D, $\sigma=0.
 Without $E$, $E$ alone & Does $E$ drive the noisy results? & All 24 contrasts at $\sigma=0.3$ inconclusive & Unchanged\\
 Trainable scaling QS & Does a trainable encoding help? & QS$-$D, det.\ EXT: 0.375 (0.265, 0.479) & Unchanged\\
 Longer training & Is the gap a matter of training time? & Q$-$D, det.\ EXT, 20,000 epochs: 0.315 (0.236, 0.396) & Unchanged\\
+Training-fit statistics & Did Q fit its training points as well as D? & Median training $R^2$, det.\ EXT: Q 0.9997, D 0.9998; one of ten Q runs lower & Unchanged\\
 Training curves & Did the circuits train? & Final training loss, det.\ EXT: Q $1.8\times10^{-5}$, D $1.5\times10^{-5}$ & Unchanged\\
 Readouts of fixed features & Function class or training? & Ridge readout, det.\ EXT: random Q features 0.50, random tanh features 0.007 & Function class\\
 20 paths per noise level & Do five paths hide an effect? & Q$-$D, $\sigma=0.1$ EXT: 0.157 (0.089, 0.240) & Unchanged\\
 Statistical methods & Do the verdicts depend on the method? & Benefit criterion met under none of six methods & Unchanged\\
 Positive control & Does the spectral check predict success? & Q$-$Q0, forced EXT: $-0.215$ ($-0.272$, $-0.158$); Q$-$D, forced EXT: $-0.060$ ($-0.124$, $0.005$) & Partly confirmed\\
 Wider initialization of TR & Was TR handicapped in the positive control? & Q$-$TRW, forced EXT: 0.127 (0.067, 0.183) & Spectrum, not circuit\\
+Readouts, forced model & Can fixed features continue the forcing? & Ridge readout, forced EXT: oracle 0, random TRW 0.061, random Q 0.37, random D 1.62 & Spectrum limits\\
+Selection by training loss & Did validation selection handicap D? & Q$-$D, forced EXT: $-0.263$ ($-0.339$, $-0.187$); Q$-$TRW: 0.149 (0.077, 0.215) & Q better than D, TRW best\\
+Amplification of spans & Is amplification specific to the circuit? & $A(1)$, trained features: Q $3.9\times10^4$, D $6.6\times10^2$ to $1.2\times10^5$ & Not specific\\
 Exact attainment & Are the degree bounds attained? & All 30 leading coefficients of Q and Q0 nonzero & Bounds sharp\\\bottomrule
 \end{tabular}
 \end{table}

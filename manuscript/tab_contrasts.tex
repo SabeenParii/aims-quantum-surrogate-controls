@@ -1,27 +1,27 @@
 \begin{table}[t]\centering\footnotesize
-\caption{Prespecified contrasts of the circuit Q and amendment contrasts of the published circuit QF in macro test NRMSE, five paths per noise level. A positive difference means that the circuit had the larger error. Interval: 95\% bootstrap interval. Holm $p$: inverted bootstrap $p$-value, Holm-adjusted over the three contrasts of each setting and circuit. Verdict: the per-contrast rule of the protocol, a difference when the interval excludes zero; $^{\ast}$ inconclusive after Holm adjustment. The benefit criterion needs the contrasts with TR and D both below zero after Holm adjustment. No contrast was equivalent within $\pm0.01$.}\label{tab:contrasts}
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lllrcrlrcrl}\toprule
- & & & \multicolumn{4}{c}{Q, prespecified} & \multicolumn{4}{c}{QF, amendment}\\\cmidrule(lr){4-7}\cmidrule(lr){8-11}
-Setting & Split & Against & Diff. & Interval & Holm $p$ & Verdict & Diff. & Interval & Holm $p$ & Verdict\\\midrule
-Deterministic & INT & TR & 0.021 & 0.004, 0.041 & 0.010 & Higher & 0.242 & 0.126, 0.363 & $<$0.001 & Higher\\
- &  & D & 0.035 & 0.020, 0.057 & $<$0.001 & Higher & 0.256 & 0.144, 0.379 & $<$0.001 & Higher\\
- &  & no CNOT & 0.032 & 0.017, 0.051 & $<$0.001 & Higher & 0.204 & 0.081, 0.329 & $<$0.001 & Higher\\
- & EXT & TR & 0.061 & $-$0.134, 0.233 & 0.506 & Inconcl. & 0.258 & 0.057, 0.423 & 0.014 & Higher\\
- &  & D & 0.343 & 0.246, 0.442 & $<$0.001 & Higher & 0.540 & 0.428, 0.668 & $<$0.001 & Higher\\
- &  & no CNOT & 0.180 & 0.008, 0.327 & 0.081 & Higher$^{\ast}$ & 0.224 & 0.077, 0.363 & 0.006 & Higher\\
+\caption{Prespecified contrasts of the circuit Q and amendment contrasts of the published circuit QF in macro test NRMSE, five paths per noise level. A positive difference means that the circuit had the larger error. Interval: 95\% bootstrap interval. Verdict: the per-contrast rule of the protocol, a difference when the interval excludes zero; $^{\ast}$ inconclusive after Holm adjustment over the three contrasts of the setting. Supplementary Table S4 gives the Holm-adjusted $p$-values. The benefit criterion needs the contrasts with TR and D both below zero after Holm adjustment. No contrast was equivalent within $\pm0.01$.}\label{tab:contrasts}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrclrcl}\toprule
+ & & & \multicolumn{3}{c}{Q, prespecified} & \multicolumn{3}{c}{QF, amendment}\\\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Setting & Split & Against & Diff. & Interval & Verdict & Diff. & Interval & Verdict\\\midrule
+Deterministic & INT & TR & 0.021 & 0.004, 0.041 & Higher & 0.242 & 0.126, 0.363 & Higher\\
+ &  & D & 0.035 & 0.020, 0.057 & Higher & 0.256 & 0.144, 0.379 & Higher\\
+ &  & no CNOT & 0.032 & 0.017, 0.051 & Higher & 0.204 & 0.081, 0.329 & Higher\\
+ & EXT & TR & 0.061 & $-$0.134, 0.233 & Inconcl. & 0.258 & 0.057, 0.423 & Higher\\
+ &  & D & 0.343 & 0.246, 0.442 & Higher & 0.540 & 0.428, 0.668 & Higher\\
+ &  & no CNOT & 0.180 & 0.008, 0.327 & Higher$^{\ast}$ & 0.224 & 0.077, 0.363 & Higher\\
 \addlinespace
-$\sigma=0.1$ & INT & TR & 0.018 & $-$0.029, 0.076 & 0.506 & Inconcl. & 0.106 & 0.028, 0.185 & 0.014 & Higher\\
- &  & D & 0.036 & $-$0.001, 0.083 & 0.182 & Inconcl. & 0.124 & 0.043, 0.214 & 0.005 & Higher\\
- &  & no CNOT & 0.037 & $-$0.002, 0.093 & 0.182 & Inconcl. & 0.087 & 0.017, 0.167 & 0.014 & Higher\\
- & EXT & TR & 0.066 & $-$0.023, 0.164 & 0.278 & Inconcl. & 0.068 & $-$0.012, 0.141 & 0.186 & Inconcl.\\
- &  & D & 0.157 & 0.098, 0.225 & $<$0.001 & Higher & 0.160 & 0.118, 0.215 & $<$0.001 & Higher\\
- &  & no CNOT & 0.075 & $-$0.056, 0.176 & 0.278 & Inconcl. & $-$0.038 & $-$0.144, 0.065 & 0.486 & Inconcl.\\
+$\sigma=0.1$ & INT & TR & 0.018 & $-$0.029, 0.076 & Inconcl. & 0.106 & 0.028, 0.185 & Higher\\
+ &  & D & 0.036 & $-$0.001, 0.083 & Inconcl. & 0.124 & 0.043, 0.214 & Higher\\
+ &  & no CNOT & 0.037 & $-$0.002, 0.093 & Inconcl. & 0.087 & 0.017, 0.167 & Higher\\
+ & EXT & TR & 0.066 & $-$0.023, 0.164 & Inconcl. & 0.068 & $-$0.012, 0.141 & Inconcl.\\
+ &  & D & 0.157 & 0.098, 0.225 & Higher & 0.160 & 0.118, 0.215 & Higher\\
+ &  & no CNOT & 0.075 & $-$0.056, 0.176 & Inconcl. & $-$0.038 & $-$0.144, 0.065 & Inconcl.\\
 \addlinespace
-$\sigma=0.3$ & INT & TR & 0.048 & $-$0.004, 0.119 & 0.224 & Inconcl. & 0.056 & 0.014, 0.096 & 0.035 & Higher\\
- &  & D & 0.018 & $-$0.042, 0.074 & 0.456 & Inconcl. & 0.026 & $-$0.044, 0.078 & 0.676 & Inconcl.\\
- &  & no CNOT & 0.043 & $-$0.015, 0.118 & 0.316 & Inconcl. & $-$0.000 & $-$0.084, 0.069 & 0.975 & Inconcl.\\
- & EXT & TR & $-$0.007 & $-$0.067, 0.050 & 1.000 & Inconcl. & 0.016 & $-$0.023, 0.065 & 0.425 & Inconcl.\\
- &  & D & 0.034 & $-$0.007, 0.079 & 0.308 & Inconcl. & 0.056 & $-$0.011, 0.126 & 0.212 & Inconcl.\\
- &  & no CNOT & $-$0.016 & $-$0.078, 0.037 & 1.000 & Inconcl. & $-$0.034 & $-$0.076, $-$0.005 & 0.071 & Lower$^{\ast}$\\
+$\sigma=0.3$ & INT & TR & 0.048 & $-$0.004, 0.119 & Inconcl. & 0.056 & 0.014, 0.096 & Higher\\
+ &  & D & 0.018 & $-$0.042, 0.074 & Inconcl. & 0.026 & $-$0.044, 0.078 & Inconcl.\\
+ &  & no CNOT & 0.043 & $-$0.015, 0.118 & Inconcl. & $-$0.000 & $-$0.084, 0.069 & Inconcl.\\
+ & EXT & TR & $-$0.007 & $-$0.067, 0.050 & Inconcl. & 0.016 & $-$0.023, 0.065 & Inconcl.\\
+ &  & D & 0.034 & $-$0.007, 0.079 & Inconcl. & 0.056 & $-$0.011, 0.126 & Inconcl.\\
+ &  & no CNOT & $-$0.016 & $-$0.078, 0.037 & Inconcl. & $-$0.034 & $-$0.076, $-$0.005 & Lower$^{\ast}$\\
 \bottomrule\end{tabular}\end{table}

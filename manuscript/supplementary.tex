@@ -12,7 +12,7 @@
 
 \noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a cardiotoxicity model}\\[6pt]
 
-All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast rule of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone; the benefit criterion of the protocol uses the Holm-adjusted test (Section 4.4 of the main text). Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S25 are post hoc.\par\medskip\footnotesize
+All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast rule of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone; the benefit criterion of the protocol uses the Holm-adjusted test (Section 4.4 of the main text). Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S29 are post hoc.\par\medskip\footnotesize
 
 \section*{S1. Tables}
 
@@ -100,7 +100,7 @@ Linear & D & 0.026 & 0.016 & 0.025 & 0.018 & 0.029\\
 \end{longtable}
 
 \begin{longtable}{@{}lllrrccc@{}}
-\caption{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Tables 2 and 3 (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}\label{s:stats}\\
+\caption{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Table 6 of the main text (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}\label{s:stats}\\
 \toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endfirsthead
 \caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead
@@ -169,7 +169,7 @@ $\sigma=0.3$ & EXT & QF0$-$D & 0.090 & 0.007 & 0.010 to 0.159 & 0.023 to 0.158 &
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 Deterministic & INT & L$-$D & $-$0.002 & $-$0.004 to 0.001 & 0.267 & Equivalent\\
 Deterministic & INT & L$-$TR & $-$0.016 & $-$0.023 to $-$0.009 & $<$0.001 & Lower error\\
-Deterministic & EXT & L$-$D & $-$0.002 & $-$0.004 to $-$0.001 & $<$0.001 & Lower error\\
+Deterministic & EXT & L$-$D & $-$0.002 & $-$0.004 to $-$0.001 & $<$0.001 & Lower error, within the margin\\
 Deterministic & EXT & L$-$TR & $-$0.285 & $-$0.439 to $-$0.159 & $<$0.001 & Lower error\\
 $\sigma=0.1$ & INT & L$-$D & $-$0.001 & $-$0.010 to 0.009 & 0.695 & Equivalent\\
 $\sigma=0.1$ & INT & L$-$TR & $-$0.019 & $-$0.053 to 0.005 & 0.287 & Inconclusive\\
@@ -756,7 +756,102 @@ $\sigma=0.3$ & INT & TR & 0.131 & 0.218 & 0.321 & 0.195 & 0.192 & 0.197 & 0.183\
 20 & $\sigma=0.3$ & EXT & QF$-$QF0 & $-$0.027 & $-$0.060 to 0.002 & 0.054 & No\\
 \end{longtable}
 
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Amplification constant $A(s)$ of the feature spans on the extrapolation split, deterministic data (post hoc, plan written before the analysis). $A(s)$ is the largest value at $s$ of a combination of the features and a constant that stays within $\pm1$ at every training point, computed by linear programming after the span was reduced to its numerical rank by a singular value decomposition with relative tolerance $10^{-6}$, $10^{-9}$ or $10^{-12}$. Random: 100 draws as at initialization; trained: the ten main runs. Medians over draws or runs. The reduction was added after a first run, because the linear program failed for nearly collinear spans. The span of Q0 equals that of the trigonometric polynomials of degree three, so its values do not depend on the draw.}\label{s:amplify}\\
+\toprule Features & Model & $A(1)$, $10^{-6}$ & $A(1)$, $10^{-9}$ & $A(1)$, $10^{-12}$ & $A(0.8)$, $10^{-9}$ & Rank, $10^{-9}$\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Features & Model & $A(1)$, $10^{-6}$ & $A(1)$, $10^{-9}$ & $A(1)$, $10^{-12}$ & $A(0.8)$, $10^{-9}$ & Rank, $10^{-9}$\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+Random & D & 372 & $8.5\times10^{3}$ & $1.0\times10^{5}$ & 249 & 12\\
+Random & Q & $2.5\times10^{4}$ & $7.2\times10^{4}$ & $7.2\times10^{4}$ & $3.2\times10^{3}$ & 16\\
+Random & Q0 & 314 & 314 & 314 & 30.8 & 7\\
+Random & TR & $4.3\times10^{3}$ & $7.9\times10^{4}$ & $1.1\times10^{6}$ & 757 & 11\\
+Reference & Line in $s$ & 1.9 & 1.9 & 1.9 & 1.3 & 2\\
+Reference & Trigonometric, degree 15 & $2.2\times10^{5}$ & $1.4\times10^{8}$ & $6.0\times10^{10}$ & $8.8\times10^{5}$ & 24\\
+Reference & Trigonometric, degree 3 & 314 & 314 & 314 & 30.8 & 7\\
+Trained & D & 662 & $1.6\times10^{4}$ & $1.2\times10^{5}$ & 350 & 13\\
+Trained & Q & $2.8\times10^{4}$ & $3.9\times10^{4}$ & $3.9\times10^{4}$ & $3.1\times10^{3}$ & 16\\
+Trained & Q0 & 314 & 314 & 314 & 30.8 & 7\\
+Trained & TR & $5.0\times10^{3}$ & $7.9\times10^{4}$ & $1.0\times10^{6}$ & 755 & 11\\
+\end{longtable}
+
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Training fit of the deterministic main runs (post hoc, plan written before the analysis; no new runs). Training macro NRMSE and $R^2$ over ten seeds, and the number of runs with a training $R^2$ below 0.99.}\label{s:trainfit}\\
+\toprule Split & Model & NRMSE, mean & NRMSE, median & $R^2$, mean & $R^2$, median & Runs below 0.99\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Split & Model & NRMSE, mean & NRMSE, median & $R^2$, mean & $R^2$, median & Runs below 0.99\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+EXT & D & 0.0042 & 0.0041 & 0.9997 & 0.9998 & 0\\
+EXT & Q & 0.0200 & 0.0045 & 0.9774 & 0.9997 & 1\\
+EXT & Q0 & 0.0029 & 0.0030 & 0.9999 & 0.9999 & 0\\
+EXT & TR & 0.0030 & 0.0027 & 0.9999 & 0.9999 & 0\\
+INT & D & 0.0077 & 0.0073 & 0.9992 & 0.9993 & 0\\
+INT & Q & 0.0235 & 0.0186 & 0.9903 & 0.9953 & 4\\
+INT & Q0 & 0.0097 & 0.0078 & 0.9981 & 0.9991 & 0\\
+INT & TR & 0.0083 & 0.0076 & 0.9986 & 0.9992 & 0\\
+\end{longtable}
+
+\begin{longtable}{@{}lllrrrr@{}}
+\caption{Ridge readouts in the positive control (post hoc, plan written before the analysis; no new runs). Random: 100 draws as at initialization, TRW initialized as in Table S21; trained: the feature parameters of the ten forced runs. Oracle: the columns 1, $\cos 4\pi s$ and $\sin 4\pi s$ at the forcing frequency. Errors are macro NRMSE, means over draws or runs. Network: mean test NRMSE and mean training $R^2$ of the trained forced runs.}\label{s:oscread}\\
+\toprule Features & Model & Split & Training & Test & Network test & Network training $R^2$\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Features & Model & Split & Training & Test & Network test & Network training $R^2$\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+Random & Q & INT & 0.0005 & 0.0078 & -- & --\\
+Random & Q & EXT & 0.0001 & 0.3684 & -- & --\\
+Random & Q0 & INT & 0.0306 & 0.0837 & -- & --\\
+Random & Q0 & EXT & 0.0242 & 1.8729 & -- & --\\
+Random & TR & INT & 0.0013 & 0.0060 & -- & --\\
+Random & TR & EXT & 0.0016 & 1.8359 & -- & --\\
+Random & TRW & INT & 0.0000 & 0.0000 & -- & --\\
+Random & TRW & EXT & 0.0000 & 0.0608 & -- & --\\
+Random & D & INT & 0.0141 & 0.0486 & -- & --\\
+Random & D & EXT & 0.0094 & 1.6214 & -- & --\\
+Trained & Q & INT & 0.0005 & 0.0073 & 0.0638 & 0.9988\\
+Trained & Q & EXT & 0.0001 & 0.2450 & 0.3760 & 0.9499\\
+Trained & Q0 & INT & 0.0308 & 0.0837 & 0.0754 & 0.9980\\
+Trained & Q0 & EXT & 0.0257 & 1.7873 & 0.5914 & 0.7597\\
+Trained & TR & INT & 0.0007 & 0.0036 & 0.1102 & 0.9988\\
+Trained & TR & EXT & 0.0018 & 1.1484 & 0.5987 & 0.8642\\
+Trained & TRW & INT & 0.0000 & 0.0000 & 0.0762 & 0.9992\\
+Trained & TRW & EXT & 0.0000 & 0.0491 & 0.2490 & 0.9993\\
+Trained & D & INT & 0.0095 & 0.0380 & 0.4971 & 0.6743\\
+Trained & D & EXT & 0.0119 & 1.7398 & 0.4357 & $-$0.3261\\
+Oracle & 1, $\cos 4\pi s$, $\sin 4\pi s$ & INT & 0.0000 & 0.0000 & -- & --\\
+Oracle & 1, $\cos 4\pi s$, $\sin 4\pi s$ & EXT & 0.0000 & 0.0000 & -- & --\\
+\end{longtable}
+
+\begin{longtable}{@{}llrcrl@{}}
+\caption{Positive control with the weights, the learning-rate halving and the early stopping driven by the training loss instead of the validation loss (post hoc, plan written before the runs; ten seeds per model and split, 100 runs). Verdict by the 95\% interval; Holm $p$ adjusted over the four contrasts of a split.}\label{s:trainsel}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+INT & Q$-$D & $-$0.069 & $-$0.101 to $-$0.038 & $<$0.001 & Lower error\\
+INT & Q$-$Q0 & $-$0.016 & $-$0.033 to $-$0.000 & 0.085 & Lower error\\
+INT & Q$-$TR & $-$0.053 & $-$0.090 to $-$0.019 & 0.004 & Lower error\\
+INT & Q$-$TRW & $-$0.019 & $-$0.054 to 0.015 & 0.265 & Inconclusive\\
+EXT & Q$-$D & $-$0.263 & $-$0.339 to $-$0.187 & $<$0.001 & Lower error\\
+EXT & Q$-$Q0 & $-$0.239 & $-$0.309 to $-$0.171 & $<$0.001 & Lower error\\
+EXT & Q$-$TR & $-$0.251 & $-$0.319 to $-$0.182 & $<$0.001 & Lower error\\
+EXT & Q$-$TRW & 0.149 & 0.077 to 0.215 & $<$0.001 & Higher error\\
+\midrule\multicolumn{6}{@{}l}{Mean test NRMSE (mean training $R^2$; median best epoch)}\\
+EXT & D & 0.651 & \multicolumn{3}{l}{(0.999; 5000)}\\
+EXT & Q & 0.388 & \multicolumn{3}{l}{(1.000; 5000)}\\
+EXT & Q0 & 0.627 & \multicolumn{3}{l}{(1.000; 5000)}\\
+EXT & TR & 0.639 & \multicolumn{3}{l}{(1.000; 5000)}\\
+EXT & TRW & 0.239 & \multicolumn{3}{l}{(1.000; 5000)}\\
+INT & D & 0.120 & \multicolumn{3}{l}{(0.999; 5000)}\\
+INT & Q & 0.051 & \multicolumn{3}{l}{(1.000; 5000)}\\
+INT & Q0 & 0.067 & \multicolumn{3}{l}{(1.000; 5000)}\\
+INT & TR & 0.104 & \multicolumn{3}{l}{(1.000; 5000)}\\
+INT & TRW & 0.070 & \multicolumn{3}{l}{(1.000; 5000)}\\
+\end{longtable}
+
 \section*{S2. Details of the post hoc checks}
+\paragraph{Models and settings}All further checks are post hoc and are listed in Table 4 of the main text. They enter no Holm family of the protocol, but each uses the same bootstrap and Holm correction within its own family. A linear feature layer L with $f_j(s)=w_js+b_j$ has 30 parameters, so its model has 1,139 and is not parameter-matched; because the first layer of the head is affine, L is equivalent to feeding $s$ directly into the head. A trigonometric layer TRF with the fixed frequencies $\pi$, $2\pi$ and $3\pi$, $f_j(s)=a_j\cos(k_j\pi s+p_j)+c_j$ with $k_j$ cycling through 1, 2 and 3, spans the spectrum of Q0 (Proposition 3.1 of the main text) with 45 parameters. The four main models and L were also trained from a second initial state, $(30000,\,6000,\,3000,\,2000,\,1000)$. Further checks used a linear output head without the sigmoid, initial learning rates of $10^{-3}$ and $10^{-2}$ chosen per model by the validation error, and a rescoring of the noisy runs against the deterministic trajectory and the mean of the five paths. The statistical sensitivity analyses are the earlier conjunctive rule, simultaneous Bonferroni intervals at level $1-0.05/3$, a random-effects analysis that decomposes the paired differences into path, seed and residual components with a $t$ interval on $\min(P,S)-1$ degrees of freedom on noisy data and $S-1=9$ on deterministic data, where $P=1$, and the exact sign-flip test.
+
+Eight checks had their analysis written down before they started. The extension to 20 sample paths per noise level added 15 paths per level (1,800 runs). The circuit QS replaces every encoding $R_X(\pi s)$ of Q by $R_X(w_{lq}\pi s)$ with 15 trainable scales that start at one, so it has 1,169 parameters, which favors it. A longer-training check retrained Q, QF, D and TR on deterministic data with a cap of 20,000 epochs instead of 5,000 and an unchanged stopping rule (80 runs). A positive control asks whether the spectral argument also predicts success. In it, the inflow into $X$ is forced seasonally, $\Lambda_1(t)=\Lambda_1\big(1+0.5\sin(2\pi t/50)\big)$, and the trajectory starts on the periodic orbit, which was reached by integrating from $x^*$ over 40 periods. Every compartment is then a sinusoid of period 50, whose angular frequency in $s$ is $4\pi$, that is, degree four in the units of Corollary 3.2 of the main text. This exceeds the degree three of Q0 and lies within the bound of every feature of Q (Proposition 3.3 of the main text), and tanh features cannot continue a periodic signal. The plan therefore predicted that Q would have a lower extrapolation error than D and, as a secondary prediction, than Q0 (80 runs of Q, Q0, D and TR on deterministic data). Four further checks followed one later plan. Ridge readouts of fixed features, either random as initialized or trained, separate the function class from training. A repetition of the 80 deterministic main runs records the training and validation losses. In the positive control, TRW is TR with initial frequencies on $[0,6\pi)$, which covers the forcing frequency (20 runs). Finally, the highest Fourier coefficients of Q and Q0 are computed in exact rational arithmetic.
 \paragraph{Linear layer and second initial state} The linear feature layer L, which passes the time directly to the head, differed from the dense layer by less than the margin of $\pm0.01$: equivalent to D on deterministic interpolation and lower by 0.002 on deterministic extrapolation. A nonlinear feature layer was therefore not needed for this head and these data. With the second initial state, Q again had a higher error than D in both splits, by 0.032 and 0.319, and D or L gave the lowest error in 19 of the 20 combinations of split and seed.
 
 \paragraph{Fairness checks} The fairness checks did not reverse any result. With the learning rate chosen per model, Q still had a higher error than D on extrapolation, by 0.341, and on interpolation, by 0.041. With a linear output head, which removes the ceiling of the scaled targets, the extrapolation gap remained at 0.445, so the main deterministic extrapolation result does not depend on the ceiling. With the sigmoid head, the floor set by the ceiling on deterministic extrapolation was 0.113 in compartment $E$ and zero in the other four (Table S3). With fixed frequencies, TRF had a lower error than Q on deterministic extrapolation, by 0.230. Scored against the deterministic trajectory, Q had a higher error than D at $\sigma=0.1$ on extrapolation, by 0.184, and the other three contrasts with D were inconclusive. Scoring against the mean of the five paths gave the same verdicts. This mean estimates the deterministic trajectory only in expectation, and for $E$ at $\sigma=0.3$ it is very noisy (Proposition 2.1 of the main text). We therefore also scored the 20-path runs without $E$ and on $E$ alone (Table S15). At $\sigma=0.3$ all 24 of these contrasts were inconclusive, and at $\sigma=0.1$ every decided contrast showed a higher error of the circuit.
@@ -769,6 +864,11 @@ $\sigma=0.3$ & INT & TR & 0.131 & 0.218 & 0.321 & 0.195 & 0.192 & 0.197 & 0.183\
 
 \paragraph{More sample paths} The extension to 20 sample paths per noise level is a precision check whose plan was fixed before its runs. With four times as many paths, the bootstrap standard error should halve. Its median ratio to the five-path value was 0.68, and it grew in 4 of the 24 contrasts; the detectable difference of Q$-$D at $\sigma=0.1$ on extrapolation, for example, rose from 0.091 to 0.108. Five paths therefore underestimated the variation between paths in some settings. With 20 paths, the contrasts could detect differences of 0.034 to 0.156 (Table S14). No contrast favored a circuit under any rule. After Holm adjustment, six of the 24 contrasts showed a higher error of the circuit. Q had a higher error than D at $\sigma=0.1$ on extrapolation, by 0.157. QF had a higher error than TR and D at $\sigma=0.1$ in both splits, by 0.104 to 0.162, and than QF0 on interpolation at this level, by 0.073. The unadjusted intervals of two more contrasts excluded zero, Q$-$TR at $\sigma=0.1$, by 0.100, and QF$-$D at $\sigma=0.3$, by 0.033, both on extrapolation. The other 16 contrasts were inconclusive under both rules, and none was equivalent. The only pro-entanglement result of the five-path analysis, QF$-$QF0 at $\sigma=0.3$ on extrapolation, was inconclusive with 20 paths.
 
+
+
+\paragraph{Checks of the last plan} Four checks followed a plan written on 3 December 2026 before these analyses and runs (Supplementary file 2, Section 9). The amplification constant of each feature span was computed by linear programming (Table S26). It was large for every rich span, between $6.6\times10^2$ and $1.0\times10^6$ at $s=1$ for the trained features of D and TR depending on the tolerance, and $3.9\times10^4$ for Q, so it does not separate the circuit from the dense layer. The training fit of the deterministic main runs is summarized by its mean, its median and the number of runs with a training $R^2$ below 0.99 (Table S27). On extrapolation, a single run of Q fitted less well, which explains why the mean training $R^2$ of Q in Table S1 lies below its median.
+
+\paragraph{Readouts and model selection in the positive control} In the forced runs, D had a mean training $R^2$ of $-0.33$ on extrapolation, because the validation window selected early, nearly constant fits. Ridge readouts of fixed features fitted the training points of every feature map (Table S28). On extrapolation, the oracle readout at the forcing frequency was exact, random TRW features gave 0.061 and random Q features 0.37, and random Q0, TR and D features gave 1.6 to 1.9. When the weights, the learning-rate halving and the early stopping used the training loss instead of the validation loss, every model reached a mean training $R^2$ of at least 0.998 (Table S29). Q then had a lower extrapolation error than D, Q0 and TR, by 0.26, 0.24 and 0.25, and a higher one than TRW, by 0.15. Under this selection every run ran to the cap of 5,000 epochs, and its lowest training loss came after epoch 4,932, because the loss was still falling.
 
 
 \end{document}

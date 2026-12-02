@@ -8,12 +8,12 @@ def num(x): return ('$-$' if x < 0 else '') + f'{abs(x):.3f}'
 def pv(x): return '$<$0.001' if x < 0.001 else f'{x:.3f}'
 def cell(r):
     v = V[r.protocol_rule] + ('$^{\\ast}$' if r.protocol_rule != r.holm_inverted else '')
-    return f"{num(r['diff'])} & {num(r.ci_lo)}, {num(r.ci_hi)} & {pv(r.p_inv_holm)} & {v}"
+    return f"{num(r['diff'])} & {num(r.ci_lo)}, {num(r.ci_hi)} & {v}"
 L = [r'\begin{table}[t]\centering\footnotesize',
-     r'\caption{Prespecified contrasts of the circuit Q and amendment contrasts of the published circuit QF in macro test NRMSE, five paths per noise level. A positive difference means that the circuit had the larger error. Interval: 95\% bootstrap interval. Holm $p$: inverted bootstrap $p$-value, Holm-adjusted over the three contrasts of each setting and circuit. Verdict: the per-contrast rule of the protocol, a difference when the interval excludes zero; $^{\ast}$ inconclusive after Holm adjustment. The benefit criterion needs the contrasts with TR and D both below zero after Holm adjustment. No contrast was equivalent within $\pm0.01$.}\label{tab:contrasts}',
-     r'\setlength{\tabcolsep}{2.5pt}', r'\begin{tabular}{lllrcrlrcrl}\toprule',
-     r' & & & \multicolumn{4}{c}{Q, prespecified} & \multicolumn{4}{c}{QF, amendment}\\\cmidrule(lr){4-7}\cmidrule(lr){8-11}',
-     r'Setting & Split & Against & Diff. & Interval & Holm $p$ & Verdict & Diff. & Interval & Holm $p$ & Verdict\\\midrule']
+     r'\caption{Prespecified contrasts of the circuit Q and amendment contrasts of the published circuit QF in macro test NRMSE, five paths per noise level. A positive difference means that the circuit had the larger error. Interval: 95\% bootstrap interval. Verdict: the per-contrast rule of the protocol, a difference when the interval excludes zero; $^{\ast}$ inconclusive after Holm adjustment over the three contrasts of the setting. Supplementary Table S4 gives the Holm-adjusted $p$-values. The benefit criterion needs the contrasts with TR and D both below zero after Holm adjustment. No contrast was equivalent within $\pm0.01$.}\label{tab:contrasts}',
+     r'\setlength{\tabcolsep}{4pt}', r'\begin{tabular}{lllrclrcl}\toprule',
+     r' & & & \multicolumn{3}{c}{Q, prespecified} & \multicolumn{3}{c}{QF, amendment}\\\cmidrule(lr){4-6}\cmidrule(lr){7-9}',
+     r'Setting & Split & Against & Diff. & Interval & Verdict & Diff. & Interval & Verdict\\\midrule']
 first_set = True
 for sc in ('det', 's0.1', 's0.3'):
     if not first_set: L.append(r'\addlinespace')

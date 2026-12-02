@@ -13,6 +13,7 @@ Code, protocol, run logs and results of the article "Does the quantum feature ma
 | `posthoc_longtrain_plan.txt` | Longer training | before its runs |
 | `posthoc_oscillation_plan.txt` | Positive control on the forced model | before its runs |
 | `posthoc_r7_plan.txt` | Feature readouts, training curves, TRW, exact attainment | before these analyses and runs |
+| `posthoc_r9_plan.txt` | Amplification of feature spans, readouts and selection by training loss in the positive control, training-fit statistics | before these analyses and runs (commit bdb9e21) |
 | `verdict_holm.py` | Earlier conjunctive decision rule, now a sensitivity analysis | after the main results (commit 8d4cc23) |
 
 The post hoc plans call the conjunctive rule "the rule of the article". The decision rules of the article are those of the protocol (Section 4.4 of the article).
@@ -43,6 +44,10 @@ Script names with "review" and a number refer to rounds of internal checks made 
 | `exp_r7_trw.py`, `analysis_r7_trw.py` | Positive control with wider TR initialization | Section 5.3, Table S21 |
 | `exp_r7_curves.py`, `analysis_r7_curves.py` | Training curves | Section 6.1, Table S22, Figure S1 |
 | `analysis_r7_secondary.py` | Secondary outcomes, relative margin | Tables S24 and S25 |
+| `analysis_r9_amplify.py` | Amplification constants of the feature spans | Section 3.4, Table S26 |
+| `analysis_r9_trainfit.py` | Training-fit statistics of the main runs | Section 6.1, Table S27 |
+| `analysis_r9_osc_readout.py` | Readouts and oracle on the forced model | Section 5.3, Table S28 |
+| `exp_r9_trainsel.py`, `analysis_r9_trainsel.py` | Positive control with selection by training loss | Section 5.3, Table S29 |
 | `fig_r8_posctrl.py`, `figures.py` | Figures | Figures 1 to 3 |
-| `make_tab_r8.py`, `make_tab_posthoc.py`, `make_supp.py` | Tables of the article and of Supplementary file 1 | Table 6, Supplementary file 1 |
+| `make_tab_r8.py`, `make_tab_posthoc.py`, `make_supp.py`, `supp_r7_block.py`, `supp_r9_block.py` | Tables of the article and of Supplementary file 1 | Table 6, Supplementary file 1 |
 | `claim_check.py` | Recomputes every number of the abstract, the results and the conclusions | `claim_table.csv` |
