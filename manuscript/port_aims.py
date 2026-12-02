@@ -81,12 +81,15 @@ tex = r"""\documentclass{aims}
 \title{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}
 
 \author{%
-  Sabeen Parii\affil{1,}\corrauth
+  Sabeen Parii\affil{1,}\corrauth, Aasma Iqbal\affil{2,3} and Rehan Ashraf\affil{4}
 }
 \shortauthors{the Author(s)}
 \address{%
-  \addr{\affilnum{1}}{School of Computer Science and Artificial Intelligence, Wuhan University of Technology, Wuhan 430070, China}}
-\corraddr{Email: sabeenparii@whut.edu.cn; Tel: \todo{telephone}. \todo{co-authors and affiliations}}
+  \addr{\affilnum{1}}{School of Computer Science and Artificial Intelligence, Wuhan University of Technology, Wuhan 430070, China}
+  \addr{\affilnum{2}}{Faculty of Science and Technology, University of Canberra, Bruce, ACT 2617, Australia}
+  \addr{\affilnum{3}}{School of Computer Science and Artificial Intelligence, Wuhan Textile University, Wuhan 430200, China}
+  \addr{\affilnum{4}}{Department of Computer Science, National Textile University, Faisalabad 37610, Pakistan}}
+\corraddr{Email: sabeenparii@whut.edu.cn.}
 
 \begin{abstract}
 """ + abstract + r"""
@@ -100,7 +103,7 @@ hybrid quantum neural network; variational quantum circuit; surrogate model; sto
 \maketitle
 
 """ + abbr + body + r"""\section*{Author contributions}
-\todo{CRediT roles of each author}
+Sabeen Parii: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft. Aasma Iqbal: Writing -- original draft, Writing -- review \& editing. Rehan Ashraf: Validation, Software, Writing -- review \& editing. All authors have read and approved the final version of the manuscript for publication.
 
 \section*{Use of Generative-AI tools declaration}
 The authors declare they have used Artificial Intelligence (AI) tools in the creation of this article.

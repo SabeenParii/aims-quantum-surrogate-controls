@@ -7,7 +7,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \title{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}
-\author{Sabeen Parii\thanks{School of Computer Science and Artificial Intelligence, Wuhan University of Technology, Wuhan, China. \todo{co-authors and affiliations}}}
+\author{Sabeen Parii$^{1}$, Aasma Iqbal$^{2,3}$ and Rehan Ashraf$^{4}$\\[2pt]\small $^1$School of Computer Science and Artificial Intelligence, Wuhan University of Technology, Wuhan 430070, China\\\small $^2$Faculty of Science and Technology, University of Canberra, Bruce, ACT 2617, Australia\\\small $^3$School of Computer Science and Artificial Intelligence, Wuhan Textile University, Wuhan 430200, China\\\small $^4$Department of Computer Science, National Textile University, Faisalabad 37610, Pakistan}
 \date{}
 \begin{document}
 \maketitle
@@ -284,7 +284,7 @@ For the modeling question of \citep{alrajhi2026}, the results suggest that a sma
 
 \section{Conclusions}
 
-Time-only hybrid quantum surrogates should be evaluated on held-out windows, with several seeds and sample paths, against classical controls of the same size, and on noisy data also against the underlying trajectory. Applied to a breast cancer cardiotoxicity model, this evaluation found no benefit of the quantum feature map. Neither the published circuit, tested in the amendment, nor our simplified version had a significantly lower error than both classical layers in any of the six settings. Both had a higher error than the dense layer on deterministic interpolation and extrapolation, and on noisy data most comparisons were inconclusive, with none significantly favoring a circuit over TR or D, also with 20 paths per noise level in a post hoc extension. In post hoc checks, the main circuit never had a significantly lower error than the dense layer, and its extrapolation gap remained with a tuned learning rate and with a linear output. The closed form of the model offers a qualitative explanation of this gap: its trajectories are sums of decaying exponentials, which saturating features follow and periodic features do not. Our main circuit simplified the published one, and we studied one model, one head and one training schedule, so other designs may behave differently. Three next tests could change the conclusion: circuits with trainable input scaling, physics-informed losses, and tasks with a known quantum structure.
+Time-only hybrid quantum surrogates should be evaluated on held-out windows, with several seeds and sample paths, against classical controls of the same size, and on noisy data also against the underlying trajectory. Applied to a breast cancer cardiotoxicity model, this evaluation did not show a benefit of the quantum feature map. Neither the published circuit, tested in the amendment, nor our simplified version had a significantly lower error than both classical layers in any of the six settings. Both had a higher error than the dense layer on deterministic interpolation and extrapolation, and on noisy data most comparisons were inconclusive, with none significantly favoring a circuit over TR or D, also with 20 paths per noise level in a post hoc extension. In post hoc checks, the main circuit never had a significantly lower error than the dense layer, and its extrapolation gap remained with a tuned learning rate and with a linear output. The closed form of the model offers a qualitative explanation of this gap: its trajectories are sums of decaying exponentials, which saturating features follow and periodic features do not. Our main circuit simplified the published one, and we studied one model, one head and one training schedule, so other designs may behave differently. Three next tests could change the conclusion: circuits with trainable input scaling, physics-informed losses, and tasks with a known quantum structure.
 
 \appendix
 \section{Model parameters}
@@ -307,10 +307,10 @@ $\phi_3$ & 0.01 & $\mu_3$ & 0.0256\\\bottomrule
 Claude (Anthropic) helped with writing and reviewing the article. The authors checked all content and take full responsibility for it.
 
 \section*{Author contributions}
-\todo{CRediT}
+Sabeen Parii: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft. Aasma Iqbal: Writing -- original draft, Writing -- review \& editing. Rehan Ashraf: Validation, Software, Writing -- review \& editing. All authors have read and approved the final version of the manuscript for publication.
 
 \section*{Acknowledgments}
-\todo{}
+This research received no external funding.
 
 \section*{Conflict of interest}
 The authors declare no conflict of interest.

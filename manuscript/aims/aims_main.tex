@@ -29,12 +29,15 @@
 \title{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}
 
 \author{%
-  Sabeen Parii\affil{1,}\corrauth
+  Sabeen Parii\affil{1,}\corrauth, Aasma Iqbal\affil{2,3} and Rehan Ashraf\affil{4}
 }
 \shortauthors{the Author(s)}
 \address{%
-  \addr{\affilnum{1}}{School of Computer Science and Artificial Intelligence, Wuhan University of Technology, Wuhan 430070, China}}
-\corraddr{Email: sabeenparii@whut.edu.cn; Tel: \todo{telephone}. \todo{co-authors and affiliations}}
+  \addr{\affilnum{1}}{School of Computer Science and Artificial Intelligence, Wuhan University of Technology, Wuhan 430070, China}
+  \addr{\affilnum{2}}{Faculty of Science and Technology, University of Canberra, Bruce, ACT 2617, Australia}
+  \addr{\affilnum{3}}{School of Computer Science and Artificial Intelligence, Wuhan Textile University, Wuhan 430200, China}
+  \addr{\affilnum{4}}{Department of Computer Science, National Textile University, Faisalabad 37610, Pakistan}}
+\corraddr{Email: sabeenparii@whut.edu.cn.}
 
 \begin{abstract}
 Hybrid quantum neural networks have been proposed as time-only surrogates for compartmental models of disease, but their accuracy is rarely compared with that of classical networks of the same size. We revisit a published five-compartment model of breast cancer stages and chemotherapy-induced cardiotoxicity, with deterministic trajectories and stochastic sample paths at two noise levels. Our main circuit is a five-qubit data re-uploading circuit with a simplified version of the published encoding; the exact published circuit was added in a protocol amendment before its runs. Each circuit feeds the published classical head. Three controls replace the circuit by other feature layers with the same 1,154 trainable parameters: the circuit without entangling gates, a classical layer of cosine features and a dense classical layer of saturating tanh features. We prove that each feature of the main circuit is a trigonometric polynomial whose degree is bounded by the number of encoding gates in its light cone, the gates that can influence the measured qubit; the bound is at most 15 with entanglement and three without it. A protocol written before the experiments fixed held-out interpolation and extrapolation windows and a bootstrap analysis with Holm correction. In this confirmatory test, the prespecified criterion for a benefit, a lower error than both classical layers, was not met in any of the six settings. On deterministic data, the main circuit and, in the amendment, the published circuit had a higher normalized error than the dense layer, with gaps of 0.343 and 0.540 on extrapolation. On noisy data most contrasts were inconclusive. In post hoc checks, including 20 sample paths per noise level, the main circuit was never significantly more accurate than the dense layer. Time-only quantum surrogates of this kind should therefore be reported together with classical controls of the same size.
@@ -314,7 +317,7 @@ For the modeling question of \cite{alrajhi2026}, the results suggest that a smal
 
 \section{Conclusions}
 
-Time-only hybrid quantum surrogates should be evaluated on held-out windows, with several seeds and sample paths, against classical controls of the same size, and on noisy data also against the underlying trajectory. Applied to a breast cancer cardiotoxicity model, this evaluation found no benefit of the quantum feature map. Neither the published circuit, tested in the amendment, nor our simplified version had a significantly lower error than both classical layers in any of the six settings. Both had a higher error than the dense layer on deterministic interpolation and extrapolation, and on noisy data most comparisons were inconclusive, with none significantly favoring a circuit over TR or D, also with 20 paths per noise level in a post hoc extension. In post hoc checks, the main circuit never had a significantly lower error than the dense layer, and its extrapolation gap remained with a tuned learning rate and with a linear output. The closed form of the model offers a qualitative explanation of this gap: its trajectories are sums of decaying exponentials, which saturating features follow and periodic features do not. Our main circuit simplified the published one, and we studied one model, one head and one training schedule, so other designs may behave differently. Three next tests could change the conclusion: circuits with trainable input scaling, physics-informed losses, and tasks with a known quantum structure.
+Time-only hybrid quantum surrogates should be evaluated on held-out windows, with several seeds and sample paths, against classical controls of the same size, and on noisy data also against the underlying trajectory. Applied to a breast cancer cardiotoxicity model, this evaluation did not show a benefit of the quantum feature map. Neither the published circuit, tested in the amendment, nor our simplified version had a significantly lower error than both classical layers in any of the six settings. Both had a higher error than the dense layer on deterministic interpolation and extrapolation, and on noisy data most comparisons were inconclusive, with none significantly favoring a circuit over TR or D, also with 20 paths per noise level in a post hoc extension. In post hoc checks, the main circuit never had a significantly lower error than the dense layer, and its extrapolation gap remained with a tuned learning rate and with a linear output. The closed form of the model offers a qualitative explanation of this gap: its trajectories are sums of decaying exponentials, which saturating features follow and periodic features do not. Our main circuit simplified the published one, and we studied one model, one head and one training schedule, so other designs may behave differently. Three next tests could change the conclusion: circuits with trainable input scaling, physics-informed losses, and tasks with a known quantum structure.
 
 \appendix
 \section{Model parameters}
@@ -334,7 +337,7 @@ $\phi_3$ & 0.01 & $\mu_3$ & 0.0256\\\bottomrule
 \end{table}
 
 \section*{Author contributions}
-\todo{CRediT roles of each author}
+Sabeen Parii: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft. Aasma Iqbal: Writing -- original draft, Writing -- review \& editing. Rehan Ashraf: Validation, Software, Writing -- review \& editing. All authors have read and approved the final version of the manuscript for publication.
 
 \section*{Use of Generative-AI tools declaration}
 The authors declare they have used Artificial Intelligence (AI) tools in the creation of this article.
