@@ -3,14 +3,18 @@
     {5}{55.98824pt}\LT@entry 
     {5}{30.28639pt}\LT@entry 
     {1}{35.1309pt}\LT@entry 
-    {1}{50.86163pt}}
+    {1}{56.86163pt}\LT@entry 
+    {5}{52.61171pt}\LT@entry 
+    {1}{69.64377pt}\LT@entry 
+    {1}{39.25874pt}\LT@entry 
+    {1}{35.32544pt}}
 \gdef \LT@ii {\LT@entry 
     {5}{55.98824pt}\LT@entry 
     {5}{30.28639pt}\LT@entry 
     {1}{43.28102pt}\LT@entry 
     {1}{37.37816pt}\LT@entry 
     {1}{35.75044pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {S1}{Mean coefficient of determination over runs on the training points. Test $R^2$ is not reported: the test windows lie on plateaus of most compartments, so its denominators are tiny and its values carry little information; the test error is given as NRMSE in Table 1 of the main text.}}{1}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 4 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}}{1}{}\protected@file@percent }
 \newlabel{s:r2}{{S1}{1}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S2}{Proportion of runs, matched by path and seed, in which Q had a lower test error than each control.}}{1}{}\protected@file@percent }
 \newlabel{s:share}{{S2}{1}{}{}{}}
@@ -71,6 +75,10 @@
     {5}{70.55641pt}\LT@entry 
     {1}{39.17355pt}\LT@entry 
     {5}{51.58955pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S7}{Linear output head without the sigmoid, deterministic data (post hoc).}}{4}{}\protected@file@percent }
+\newlabel{s:lin}{{S7}{4}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S8}{Noisy-data models scored against the deterministic trajectory or the mean of the five paths (post hoc). L$-$D is descriptive.}}{4}{}\protected@file@percent }
+\newlabel{s:pred}{{S8}{4}{}{}{}}
 \gdef \LT@ix {\LT@entry 
     {5}{55.98824pt}\LT@entry 
     {5}{30.28639pt}\LT@entry 
@@ -79,12 +87,6 @@
     {5}{70.55641pt}\LT@entry 
     {1}{39.17355pt}\LT@entry 
     {5}{51.58955pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {S7}{Linear output head without the sigmoid, deterministic data (post hoc).}}{4}{}\protected@file@percent }
-\newlabel{s:lin}{{S7}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S8}{Noisy-data models scored against the deterministic trajectory or the mean of the five paths (post hoc). L$-$D is descriptive.}}{4}{}\protected@file@percent }
-\newlabel{s:pred}{{S8}{4}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S9}{Main contrasts with the learning rate of each model and split chosen on the validation window (post hoc).}}{4}{}\protected@file@percent }
-\newlabel{s:lr}{{S9}{4}{}{}{}}
 \gdef \LT@x {\LT@entry 
     {5}{24.28639pt}\LT@entry 
     {5}{57.32567pt}\LT@entry 
@@ -100,6 +102,8 @@
     {1}{48.95471pt}\LT@entry 
     {1}{66.80635pt}\LT@entry 
     {1}{83.5664pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S9}{Main contrasts with the learning rate of each model and split chosen on the validation window (post hoc).}}{5}{}\protected@file@percent }
+\newlabel{s:lr}{{S9}{5}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S10}{Exact paired sign-flip permutation test over the ten seeds, deterministic data, with all $2^{10}=1{,}024$ sign patterns (post hoc). Holm correction within each family of three contrasts; the verdict column repeats the verdict of the prespecified bootstrap rule.}}{5}{}\protected@file@percent }
 \newlabel{s:signflip}{{S10}{5}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S11}{Difference detectable with 80\% power at a two-sided level of 0.05, computed as 2.8 bootstrap standard errors of each contrast (post hoc). Inconclusive contrasts rule out only differences larger than this value.}}{5}{}\protected@file@percent }
@@ -135,4 +139,26 @@
 \newlabel{s:fit}{{S13}{6}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S14}{Noisy data with 20 sample paths per noise level (post hoc; posthoc\_paths20\_plan.txt, written before its runs): the five prespecified paths and 15 new paths, five model seeds each. Crossed bootstrap over paths and seeds; Holm correction within each family of three contrasts and setting. Detectable: difference detectable with 80\% power, 2.8 bootstrap standard errors.}}{6}{}\protected@file@percent }
 \newlabel{s:paths20}{{S14}{6}{}{}{}}
-\gdef \@abspage@last{6}
+\gdef \LT@xv {\LT@entry 
+    {5}{44.40614pt}\LT@entry 
+    {5}{34.3393pt}\LT@entry 
+    {5}{25.28639pt}\LT@entry 
+    {5}{52.32567pt}\LT@entry 
+    {5}{42.17274pt}\LT@entry 
+    {1}{43.95471pt}\LT@entry 
+    {5}{65.55641pt}\LT@entry 
+    {1}{34.17355pt}\LT@entry 
+    {5}{49.08955pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S15}{Noisy data with 20 paths per noise level, scored without $E$ (mean NRMSE of $X$, $B$, $C$ and $R$) and on $E$ alone (post hoc). Crossed bootstrap over paths and seeds, Holm correction within each family of three contrasts, setting and target.}}{7}{}\protected@file@percent }
+\newlabel{s:noE}{{S15}{7}{}{}{}}
+\gdef \LT@xvi {\LT@entry 
+    {5}{24.28639pt}\LT@entry 
+    {1}{44.40187pt}\LT@entry 
+    {1}{48.95471pt}\LT@entry 
+    {5}{70.55641pt}\LT@entry 
+    {1}{39.17355pt}\LT@entry 
+    {5}{57.58955pt}\LT@entry 
+    {1}{54.53127pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S16}{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: rule of Section 4.4 of the main text; protocol rule: 95\% interval alone.}}{8}{}\protected@file@percent }
+\newlabel{s:qs}{{S16}{8}{}{}{}}
+\gdef \@abspage@last{8}

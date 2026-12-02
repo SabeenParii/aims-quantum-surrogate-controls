@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  1 DEC 2026 19:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  2 DEC 2026 15:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -351,24 +351,24 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -434,104 +434,158 @@ G,.JBIG2,.JB2,.eps]
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 11.
+Package hyperref Info: Link coloring OFF on input line 12.
 
 (./main.out) (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 13.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 14.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 13.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 14.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1
-
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2]
-<../figures/fig1_data_splits.pdf, id=191, 794.97pt x 303.534pt>
-File: ../figures/fig1_data_splits.pdf Graphic file (type pdf)
-<use ../figures/fig1_data_splits.pdf>
-Package pdftex.def Info: ../figures/fig1_data_splits.pdf  used on input line 78
-.
-(pdftex.def)             Requested size: 455.24411pt x 173.82669pt.
- [3] [4 <../figures/fig1_data_splits.pdf>] [5] [6]
-Overfull \hbox (29.11821pt too wide) in paragraph at lines 173--182
+)
+Overfull \hbox (48.60408pt too wide) in paragraph at lines 14--14
  [][] 
  []
 
-[7] (./tab_contrasts.tex) [8]
-<../figures/fig2_contrasts.pdf, id=331, 650.43pt x 260.17201pt>
+[1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4]
+<../figures/fig1_data_splits.pdf, id=238, 867.24pt x 375.804pt>
+File: ../figures/fig1_data_splits.pdf Graphic file (type pdf)
+<use ../figures/fig1_data_splits.pdf>
+Package pdftex.def Info: ../figures/fig1_data_splits.pdf  used on input line 11
+1.
+(pdftex.def)             Requested size: 455.24411pt x 197.27138pt.
+ [5 <../figures/fig1_data_splits.pdf>] [6]
+Overfull \hbox (21.41801pt too wide) in paragraph at lines 167--168
+[]\OT1/cmr/m/n/10.95 For Q, a dynamic-programming search over the $4[]$ Pauli s
+trings gives the bounds $(12\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 10\OML/cmm
+/m/it/10.95 ; \OT1/cmr/m/n/10.95 11\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 11\
+OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 12)$
+ []
+
+[7] [8] [9] [10]
+Underfull \hbox (badness 10000) in paragraph at lines 246--246
+[]\OT1/cmr/m/n/10 Exact cir-cuit QF,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 249--249
+[]\OT1/cmr/m/n/10 Fixed fre-quen-cies
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
+[]\OT1/cmr/m/n/10 Learning rate per
+ []
+
+
+Underfull \hbox (badness 2205) in paragraph at lines 254--254
+[]\OT1/cmr/m/n/10 20 paths per noise
+ []
+
+
+Overfull \hbox (29.11821pt too wide) in paragraph at lines 266--275
+ [][] 
+ []
+
+<../figures/fig2_contrasts.pdf, id=373, 650.43pt x 462.52798pt>
 File: ../figures/fig2_contrasts.pdf Graphic file (type pdf)
 <use ../figures/fig2_contrasts.pdf>
-Package pdftex.def Info: ../figures/fig2_contrasts.pdf  used on input line 200.
+Package pdftex.def Info: ../figures/fig2_contrasts.pdf  used on input line 278.
 
-(pdftex.def)             Requested size: 455.24411pt x 182.10327pt.
- (./tab_amend.tex) [9 <../figures/fig2_contrasts.pdf>] (./tab_posthoc.tex) [10]
- [11] [12] [13] [14]
-Underfull \hbox (badness 6592) in paragraph at lines 285--286
+(pdftex.def)             Requested size: 400.61703pt x 284.88705pt.
+(./tab_contrasts.tex) [11] [12 <../figures/fig2_contrasts.pdf>] [13]
+(./tab_amend.tex) [14] (./tab_posthoc.tex) [15] [16] (./tab_ridge.tex) [17]
+[18]
+Overfull \hbox (7.4548pt too wide) in paragraph at lines 363--364
+\OT1/cmr/m/n/10.95 Applied to a pub-lished sur-ro-gate of a breast can-cer car-
+diotox-i-c-ity model, a pre-spec-i-fied, parameter-
+ []
+
+[19]
+Overfull \hbox (19.03033pt too wide) in paragraph at lines 381--382
+\OT1/cmr/m/n/10.95 the amend-ment in com-mit fe82975; their SHA-256 check-sums 
+are \OT1/cmtt/m/n/10 0718dcc5d6c880c181f094b7391e9ae3
+ []
+
+
+Overfull \hbox (74.30153pt too wide) in paragraph at lines 381--382
+\OT1/cmtt/m/n/10 a9b3f02f51122436f72427120889e024 \OT1/cmr/m/n/10.95 and \OT1/c
+mtt/m/n/10 15a75b3accf464659934dd20e2a44d7a7411c2c1791955fea11c9103e414f403\OT1
+/cmr/m/n/10.95 . 
+ []
+
+[20]
+Underfull \hbox (badness 6592) in paragraph at lines 388--389
 []\OT1/cmr/m/n/10.95 O. Kyri-ienko, A.E. Paine, V.E. Elfv-ing, Solv-ing non-lin
 -ear dif-fer-en-tial equa-
  []
 
 
-Underfull \hbox (badness 5288) in paragraph at lines 285--286
+Underfull \hbox (badness 5288) in paragraph at lines 388--389
 \OT1/cmr/m/n/10.95 tions with dif-fer-en-tiable quan-tum cir-cuits, Phys. Rev. 
 A 103 (2021) 052416.
  []
 
 
-Underfull \hbox (badness 1087) in paragraph at lines 287--288
+Underfull \hbox (badness 1087) in paragraph at lines 393--394
 \OT1/cmr/m/n/10.95 of vari-a-tional quantum-machine-learning mod-els, Phys. Rev
 . A 103 (2021) 032430.
  []
 
-[15] [16] (./main.aux)
+[21] [22] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: A509DD2106AAEF9A556BA1C5AB0404BB;6219.
+(rerunfilecheck)             Checksum: 09F6716F1F699787E007A5C6CA09A5CF;6109.
  ) 
 Here is how much of TeX's memory you used:
- 11316 strings out of 476106
- 170286 string characters out of 5793933
- 1951975 words of memory out of 5000000
- 33079 multiletter control sequences out of 15000+600000
- 570697 words of font info for 84 fonts, out of 8000000 for 9000
+ 11386 strings out of 476106
+ 171312 string characters out of 5793933
+ 1953975 words of memory out of 5000000
+ 33124 multiletter control sequences out of 15000+600000
+ 570356 words of font info for 84 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,12n,79p,1894b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </root/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk> </
-root/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0600.600pk> </root/
-.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm0800.600pk></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf
--dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
-12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb>
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/sh
-are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/symbols/msbm10.pfb>
-Output written on main.pdf (16 pages, 847833 bytes).
+ 75i,12n,79p,2639b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </root/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
+mti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.p
+fb>
+Output written on main.pdf (22 pages, 1013197 bytes).
 PDF statistics:
- 570 PDF objects out of 1000 (max. 8388607)
- 408 compressed objects within 5 object streams
- 95 named destinations out of 1000 (max. 500000)
- 283 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 684 PDF objects out of 1000 (max. 8388607)
+ 507 compressed objects within 6 object streams
+ 118 named destinations out of 1000 (max. 500000)
+ 275 words of extra memory for PDF output out of 10000 (max. 10000000)
 

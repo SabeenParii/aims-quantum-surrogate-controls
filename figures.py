@@ -45,32 +45,41 @@ fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig('figures/fig1_data_splits.pdf')
 fig.savefig('figures/fig1_data_splits.png', dpi=300)
 
-# Figure 2: prespecified contrasts
-C = pd.read_csv('results/contrasts.csv')
+# Figure 2: prespecified contrasts of Q and amendment contrasts of QF
+C = pd.concat([pd.read_csv('results/contrasts.csv'), pd.read_csv('results_amend1/contrasts.csv')], ignore_index=True)
 lab = {'det': 'deterministic', 's0.1': '$\\sigma$ = 0.1', 's0.3': '$\\sigma$ = 0.3'}
-fig, axs = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
-cols = {'Q - TR': '#1b6ca8', 'Q - D': '#c0392b', 'Q - Q0': '#7d7d7d'}
-mk = {'Q - TR': 'o', 'Q - D': 's', 'Q - Q0': '^'}
+CONS = ('Q - TR', 'Q - D', 'Q - Q0', 'QF - TR', 'QF - D', 'QF - QF0')
+cols = {'TR': '#1b6ca8', 'D': '#c0392b', 'Q0': '#7d7d7d', 'QF0': '#7d7d7d'}
+mk = {'Q': 'o', 'QF': 's'}
+fig, axs = plt.subplots(1, 2, figsize=(9, 6.4), sharey=True)
 for a, kind in zip(axs, ('INT', 'EXT')):
     sub = C[C.split == kind]
     y = 0
     ticks, tl = [], []
     for scen in ('det', 's0.1', 's0.3'):
-        for con in ('Q - TR', 'Q - D', 'Q - Q0'):
+        for con in CONS:
             r = sub[(sub.scenario == scen) & (sub.contrast == con)].iloc[0]
-            a.plot([r.ci_lo, r.ci_hi], [y, y], color=cols[con], lw=1.6)
-            a.plot(r['diff'], y, mk[con], color=cols[con], ms=5)
+            m, ref = con.split(' - ')
+            c = cols[ref]
+            decided = (r.ci_lo > 0 or r.ci_hi < 0) and r.p_holm < 0.05
+            a.plot([r.ci_lo, r.ci_hi], [y, y], color=c, lw=1.4)
+            a.plot(r['diff'], y, mk[m], ms=5, mec=c, mew=1.2, mfc=c if decided else 'white')
             ticks.append(y)
-            tl.append(f'{lab[scen]}: {con}')
+            tl.append(f'{lab[scen]}: {m} \u2212 {ref}' + (' (amend.)' if m == 'QF' else ''))
             y -= 1
-        y -= 0.6
+        y -= 0.8
     a.axvline(0, color='k', lw=0.7)
-    a.axvspan(-0.01, 0.01, color='#cccccc', lw=0)
+    a.axvspan(-0.01, 0.01, color='#dddddd', lw=0)
     a.set_title('interpolation (INT)' if kind == 'INT' else 'extrapolation (EXT)')
-    a.set_xlabel('difference in macro test NRMSE (positive: Q higher error)')
+    a.set_xlabel('difference in macro test NRMSE\n(positive: circuit has higher error)')
     a.set_yticks(ticks)
     a.set_yticklabels(tl, fontsize=7)
-fig.tight_layout()
+h = [Line2D([], [], marker='o', ls='', color='k', mfc='k', label='Q, difference'),
+     Line2D([], [], marker='o', ls='', color='k', mfc='white', label='Q, inconclusive'),
+     Line2D([], [], marker='s', ls='', color='k', mfc='k', label='QF, difference'),
+     Line2D([], [], marker='s', ls='', color='k', mfc='white', label='QF, inconclusive')]
+fig.legend(handles=h, loc='lower center', ncol=4, frameon=False, fontsize=8)
+fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig('figures/fig2_contrasts.pdf')
 fig.savefig('figures/fig2_contrasts.png', dpi=300)
 

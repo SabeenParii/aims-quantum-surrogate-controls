@@ -31,3 +31,13 @@ results,Monte Carlo SE of bootstrap p at most 0.005,0.005,<= 0.005,True
 "abstract, results, discussion, conclusion",20 paths: no contrast favored a circuit; every decided contrast had the circuit with the higher error,"6 differences, all positive: True",no difference with negative sign,True
 "results, limitations",20 paths: detectable 0.034 to 0.156; none equivalent; 18 inconclusive,0.0338 to 0.1560; equivalent 0; inconclusive 18,round to 0.034 and 0.156; 0 equivalent; 18 inconclusive,True
 results,20 paths: Q higher than D at s0.1 EXT by 0.157; QF higher than TR and D at s0.1 by 0.104 to 0.162; QF higher than QF0 on INT by 0.073,"0.1574 (difference); 0.1038 to 0.1615, all difference True; 0.0732 (difference)","round to stated values, each a difference",True
+"methods, abstract",the two rules differ in two of 36 contrasts: det EXT Q-Q0 and s0.3 EXT QF-QF0,det EXT Q - Q0 higher/inconclusive; s0.3 EXT QF - QF0 lower/inconclusive,exactly these two,True
+"abstract, results, conclusion","entanglement lowered the error of QF only under the protocol rule, in one noisy setting; not under the article rule or three other methods","protocol lower; others ['inconclusive', 'inconclusive', 'inconclusive']","protocol lower, other three inconclusive; no other lower verdict for an entanglement contrast",True
+results,29 of 36 same verdict under every method; article rule and Bonferroni agree in all 36,29; 36,29 and 36,True
+results,sign-flip agrees with the article rule in every deterministic contrast,12 of 12,all 12,True
+results,benefit criterion met under none of five methods,1,no circuit-vs-classical contrast lower under any method,True
+results,without E and on E alone: all 24 inconclusive at s0.3; every decided contrast at s0.1 higher error of the circuit,24 of 24; decided at 0.1: ['higher'],24 of 24; only higher,True
+Section 2,E(100): CV 2.8 and median/mean 0.46 at s0.3; 0.45 and 0.91 at s0.1; rate 0.0388,"2.819, 0.464; 0.452, 0.910; 0.0388",round to stated values,True
+Section 3,"Pauli-path bounds Q: X 12,10,11,11,12; Y 15,13,14,15,15; Z 14,12,13,14,15; Q0 3","{'X': [12, 10, 11, 11, 12], 'Y': [15, 13, 14, 15, 15], 'Z': [14, 12, 13, 14, 15]}; [3, 3, 3, 3, 3]",equal,True
+"abstract, results, discussion, conclusion",QS higher than D on INT 0.040 and EXT 0.375; higher than TR on INT 0.025; QS-Q inconclusive in both splits,"0.0397, 0.3747, 0.0252; QS-Q inconclusive/inconclusive","differences under the article rule, rounding to stated values",True
+"results, discussion","learned scales: 90% between 0.68 and 1.25, max 1.62","0.681 to 1.245, max 1.623",round to stated values,True

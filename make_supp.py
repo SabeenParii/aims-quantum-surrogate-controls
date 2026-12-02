@@ -17,14 +17,16 @@ def ctab(D, cap, label, extra=None):
 df = pd.concat([A.load('runs'), A.load('runs_extra')], ignore_index=True)
 df = df[df.dataset.isin(['det', 's0.1', 's0.3'])].drop_duplicates(subset=['dataset', 'path', 'kind', 'model', 'seed'])
 out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath}",
-       r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file) /Author (Sabeen Parii)}", r"\begin{document}",
-       r"\noindent{\large\bfseries Supplementary file}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]",
-       r"All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S14 are post hoc.\par\medskip\footnotesize"]
+       r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file 1) /Author (Sabeen Parii)}", r"\begin{document}",
+       r"\noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]",
+       r"All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S16 are post hoc.\par\medskip\footnotesize"]
 # S1 R2
-g = df.groupby(['dataset', 'kind', 'model'])[['train_macro_r2', 'test_macro_r2']].mean().reset_index()
-L = [r"\begin{longtable}{@{}lllr@{}}", r"\caption{Mean coefficient of determination over runs on the training points. Test $R^2$ is not reported: the test windows lie on plateaus of most compartments, so its denominators are tiny and its values carry little information; the test error is given as NRMSE in Table 1 of the main text.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$\\\midrule\endhead"]
+g = df.groupby(['dataset', 'kind', 'model']).agg(train=('train_macro_r2', 'mean'), test=('test_macro_r2', 'mean'), test_med=('test_macro_r2', 'median'),
+    nr=('test_macro_nrmse', 'mean'), nr_sd=('test_macro_nrmse', 'std'), n=('test_macro_nrmse', 'size'), sec=('seconds', 'mean')).reset_index()
+fr = lambda x: f"{x:.2f}".replace('-', '$-$') if abs(x) < 1000 else f"{x:.2e}".replace('-', '$-$')
+L = [r"\begin{longtable}{@{}lllrrrrr@{}}", r"\caption{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 4 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$ & Test $R^2$ & Median test $R^2$ & MC SE & Seconds\\\midrule\endhead"]
 for _, r in g.iterrows():
-    L.append(f"{SC[r.dataset]} & {r.kind} & {r.model} & {f3(r.train_macro_r2)}\\\\")
+    L.append(f"{SC[r.dataset]} & {r.kind} & {r.model} & {f3(r.train)} & {fr(r.test)} & {fr(r.test_med)} & {r.nr_sd / r.n ** 0.5:.3f} & {r.sec:.1f}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 # S2 proportions
 m4 = df[df.model.isin(['Q', 'Q0', 'TR', 'D'])]
@@ -85,6 +87,22 @@ for _, r in P20.iterrows():
     fam = 'Protocol' if r.family == 'main' else 'Amendment'
     L.append(f"{SC[r.scenario]} & {r.split} & {fam} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {f3(r.detectable_80)} & {vv(r)}\\\\")
 L.append(r"\bottomrule\end{longtable}\endgroup"); out.append('\n'.join(L))
+NE = pd.read_csv('results_review5_noE.csv')
+L = [r"\begingroup\setlength{\tabcolsep}{3.5pt}\begin{longtable}{@{}lllllrccl@{}}", r"\caption{Noisy data with 20 paths per noise level, scored without $E$ (mean NRMSE of $X$, $B$, $C$ and $R$) and on $E$ alone (post hoc). Crossed bootstrap over paths and seeds, Holm correction within each family of three contrasts, setting and target.}\label{s:noE}\\", r"\toprule Target & Setting & Split & Family & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead"]
+for _, r in NE.iterrows():
+    fam = 'Protocol' if r.family == 'main' else 'Amendment'
+    tg = 'Without $E$' if r.target == 'noE' else '$E$ alone'
+    v = {'higher': 'Higher error', 'lower': 'Lower error', 'inconclusive': 'Inconclusive'}[r.article_rule]
+    L.append(f"{tg} & {SC[r.scenario]} & {r.split} & {fam} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {v}\\\\")
+L.append(r"\bottomrule\end{longtable}\endgroup"); out.append('\n'.join(L))
+import os
+if os.path.exists('results_scaling_contrasts.csv'):
+    QS = pd.read_csv('results_scaling_contrasts.csv')
+    L = [r"\begin{longtable}{@{}llrcrll@{}}", r"\caption{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: rule of Section 4.4 of the main text; protocol rule: 95\% interval alone.}\label{s:qs}\\", r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead"]
+    for _, r in QS.iterrows():
+        v = {'higher': 'Higher error', 'lower': 'Lower error', 'inconclusive': 'Inconclusive'}
+        L.append(f"{r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {v[r.article_rule]} & {v[r.protocol_rule]}\\\\")
+    L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 import re
 def cont(t):
     m = re.search(r"(\\caption\{.*?\}\\label\{[^}]*\}\\\\)\n(\\toprule .*?\\\\)\\midrule\\endhead", t, re.S)

@@ -29,6 +29,11 @@ P20 = pd.read_csv('results_paths20_contrasts.csv')
 for sc in ('s0.1', 's0.3'):
     for sp in ('INT', 'EXT'):
         rows.append(row('20 paths per noise level', P20[(P20.family == 'main') & (P20.scenario == sc) & (P20.split == sp) & (P20.contrast == 'Q - D')].iloc[0]))
+QS = pd.read_csv('results_scaling_contrasts.csv').assign(scenario='det')
+QS['verdict'] = QS.article_rule.map({'higher': 'difference', 'lower': 'difference', 'inconclusive': 'inconclusive'})
+for con in ('QS - D', 'QS - Q'):
+    for sp in ('INT', 'EXT'):
+        rows.append(row('Trainable scaling QS', QS[(QS.split == sp) & (QS.contrast == con)].iloc[0]))
 out = [r"\begin{table}[t]\centering\footnotesize",
        r"\caption{Selected post hoc checks, read as in Table~\ref{tab:contrasts}; each check has its own Holm family. A positive difference means that the first model had the larger error. The supplementary file gives every contrast of every check.}\label{tab:posthoc}",
        r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llllrcrl}\toprule",
