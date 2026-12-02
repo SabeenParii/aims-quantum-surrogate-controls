@@ -19,7 +19,7 @@ df = df[df.dataset.isin(['det', 's0.1', 's0.3'])].drop_duplicates(subset=['datas
 out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath}",
        r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file) /Author (Sabeen Parii)}", r"\begin{document}",
        r"\noindent{\large\bfseries Supplementary file}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]",
-       r"All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S13 are post hoc.\par\medskip\footnotesize"]
+       r"All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S14 are post hoc.\par\medskip\footnotesize"]
 # S1 R2
 g = df.groupby(['dataset', 'kind', 'model'])[['train_macro_r2', 'test_macro_r2']].mean().reset_index()
 L = [r"\begin{longtable}{@{}lllr@{}}", r"\caption{Mean coefficient of determination over runs on the training points. Test $R^2$ is not reported: the test windows lie on plateaus of most compartments, so its denominators are tiny and its values carry little information; the test error is given as NRMSE in Table 1 of the main text.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$\\\midrule\endhead"]
@@ -79,6 +79,12 @@ L = [r"\begin{longtable}{@{}lrrrr@{}}", r"\caption{Least-squares fits of the det
 for _, r in FT.iterrows():
     L.append(f"{r.basis} & {r.n_features} & {f3(r.train)} & {f3(r.extrap)} & {f3(r.extrap_E)}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
+P20 = pd.read_csv('results_paths20_contrasts.csv')
+L = [r"\begingroup\setlength{\tabcolsep}{3.5pt}\begin{longtable}{@{}llllrcccl@{}}", r"\caption{Noisy data with 20 sample paths per noise level (post hoc; posthoc\_paths20\_plan.txt, written before its runs): the five prespecified paths and 15 new paths, five model seeds each. Crossed bootstrap over paths and seeds; Holm correction within each family of three contrasts and setting. Detectable: difference detectable with 80\% power, 2.8 bootstrap standard errors.}\label{s:paths20}\\", r"\toprule Setting & Split & Family & Contrast & Difference & 95\% interval & Holm $p$ & Detectable & Verdict\\\midrule\endhead"]
+for _, r in P20.iterrows():
+    fam = 'Protocol' if r.family == 'main' else 'Amendment'
+    L.append(f"{SC[r.scenario]} & {r.split} & {fam} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {f3(r.detectable_80)} & {vv(r)}\\\\")
+L.append(r"\bottomrule\end{longtable}\endgroup"); out.append('\n'.join(L))
 import re
 def cont(t):
     m = re.search(r"(\\caption\{.*?\}\\label\{[^}]*\}\\\\)\n(\\toprule .*?\\\\)\\midrule\\endhead", t, re.S)

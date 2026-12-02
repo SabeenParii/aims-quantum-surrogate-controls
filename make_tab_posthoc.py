@@ -25,6 +25,10 @@ for con in ('TRF - D', 'Q - TRF', 'Q0 - TRF'):
 for sc in ('s0.1', 's0.3'):
     for sp in ('INT', 'EXT'):
         rows.append(row('Deterministic target', R[(R.family == 'PRED vs deterministic') & (R.scenario == sc) & (R.split == sp) & (R.contrast == 'Q - D')].iloc[0]))
+P20 = pd.read_csv('results_paths20_contrasts.csv')
+for sc in ('s0.1', 's0.3'):
+    for sp in ('INT', 'EXT'):
+        rows.append(row('20 paths per noise level', P20[(P20.family == 'main') & (P20.scenario == sc) & (P20.split == sp) & (P20.contrast == 'Q - D')].iloc[0]))
 out = [r"\begin{table}[t]\centering\footnotesize",
        r"\caption{Selected post hoc checks, read as in Table~\ref{tab:contrasts}; each check has its own Holm family. A positive difference means that the first model had the larger error. The supplementary file gives every contrast of every check.}\label{tab:posthoc}",
        r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llllrcrl}\toprule",

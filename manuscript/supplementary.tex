@@ -12,7 +12,7 @@
 
 \noindent{\large\bfseries Supplementary file}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]
 
-All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S13 are post hoc.\par\medskip\footnotesize
+All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S14 are post hoc.\par\medskip\footnotesize
 
 \begin{longtable}{@{}lllr@{}}
 \caption{Mean coefficient of determination over runs on the training points. Test $R^2$ is not reported: the test windows lie on plateaus of most compartments, so its denominators are tiny and its values carry little information; the test error is given as NRMSE in Table 1 of the main text.}\label{s:r2}\\
@@ -387,5 +387,37 @@ trigonometric, degree 15 & 31 & 0.000 & 0.941 & 0.772\\
 linear in s & 2 & 0.163 & 0.043 & 0.075\\
 15 tanh features (random, as initialized) & 16 & 0.002 & 0.007 & 0.002\\
 \end{longtable}
+
+\begingroup\setlength{\tabcolsep}{3.5pt}\begin{longtable}{@{}llllrcccl@{}}
+\caption{Noisy data with 20 sample paths per noise level (post hoc; posthoc\_paths20\_plan.txt, written before its runs): the five prespecified paths and 15 new paths, five model seeds each. Crossed bootstrap over paths and seeds; Holm correction within each family of three contrasts and setting. Detectable: difference detectable with 80\% power, 2.8 bootstrap standard errors.}\label{s:paths20}\\
+\toprule Setting & Split & Family & Contrast & Difference & 95\% interval & Holm $p$ & Detectable & Verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Setting & Split & Family & Contrast & Difference & 95\% interval & Holm $p$ & Detectable & Verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+$\sigma=0.1$ & INT & Protocol & Q$-$TR & 0.011 & $-$0.026 to 0.048 & 1.000 & 0.053 & Inconclusive\\
+$\sigma=0.1$ & INT & Protocol & Q$-$D & 0.006 & $-$0.027 to 0.037 & 1.000 & 0.046 & Inconclusive\\
+$\sigma=0.1$ & INT & Protocol & Q$-$Q0 & 0.011 & $-$0.025 to 0.048 & 1.000 & 0.052 & Inconclusive\\
+$\sigma=0.1$ & INT & Amendment & QF$-$TR & 0.122 & 0.071 to 0.171 & $<$0.001 & 0.072 & Higher error\\
+$\sigma=0.1$ & INT & Amendment & QF$-$D & 0.117 & 0.067 to 0.165 & $<$0.001 & 0.070 & Higher error\\
+$\sigma=0.1$ & INT & Amendment & QF$-$QF0 & 0.073 & 0.015 to 0.136 & 0.017 & 0.086 & Higher error\\
+$\sigma=0.1$ & EXT & Protocol & Q$-$TR & 0.100 & 0.006 to 0.203 & 0.097 & 0.141 & Inconclusive\\
+$\sigma=0.1$ & EXT & Protocol & Q$-$D & 0.157 & 0.089 to 0.240 & $<$0.001 & 0.108 & Higher error\\
+$\sigma=0.1$ & EXT & Protocol & Q$-$Q0 & 0.105 & $-$0.012 to 0.206 & 0.097 & 0.156 & Inconclusive\\
+$\sigma=0.1$ & EXT & Amendment & QF$-$TR & 0.104 & 0.040 to 0.171 & 0.006 & 0.094 & Higher error\\
+$\sigma=0.1$ & EXT & Amendment & QF$-$D & 0.162 & 0.093 to 0.231 & $<$0.001 & 0.099 & Higher error\\
+$\sigma=0.1$ & EXT & Amendment & QF$-$QF0 & $-$0.005 & $-$0.098 to 0.083 & 0.906 & 0.129 & Inconclusive\\
+$\sigma=0.3$ & INT & Protocol & Q$-$TR & 0.017 & $-$0.010 to 0.047 & 0.473 & 0.041 & Inconclusive\\
+$\sigma=0.3$ & INT & Protocol & Q$-$D & 0.006 & $-$0.025 to 0.037 & 0.670 & 0.044 & Inconclusive\\
+$\sigma=0.3$ & INT & Protocol & Q$-$Q0 & 0.028 & $-$0.002 to 0.059 & 0.208 & 0.043 & Inconclusive\\
+$\sigma=0.3$ & INT & Amendment & QF$-$TR & 0.018 & $-$0.009 to 0.045 & 0.556 & 0.038 & Inconclusive\\
+$\sigma=0.3$ & INT & Amendment & QF$-$D & 0.007 & $-$0.025 to 0.039 & 1.000 & 0.045 & Inconclusive\\
+$\sigma=0.3$ & INT & Amendment & QF$-$QF0 & $-$0.017 & $-$0.082 to 0.031 & 1.000 & 0.081 & Inconclusive\\
+$\sigma=0.3$ & EXT & Protocol & Q$-$TR & $-$0.010 & $-$0.038 to 0.016 & 0.872 & 0.039 & Inconclusive\\
+$\sigma=0.3$ & EXT & Protocol & Q$-$D & 0.005 & $-$0.018 to 0.029 & 0.872 & 0.034 & Inconclusive\\
+$\sigma=0.3$ & EXT & Protocol & Q$-$Q0 & $-$0.023 & $-$0.059 to 0.005 & 0.376 & 0.045 & Inconclusive\\
+$\sigma=0.3$ & EXT & Amendment & QF$-$TR & 0.017 & $-$0.008 to 0.041 & 0.286 & 0.034 & Inconclusive\\
+$\sigma=0.3$ & EXT & Amendment & QF$-$D & 0.033 & 0.002 to 0.063 & 0.110 & 0.043 & Inconclusive\\
+$\sigma=0.3$ & EXT & Amendment & QF$-$QF0 & $-$0.027 & $-$0.068 to 0.007 & 0.286 & 0.054 & Inconclusive\\
+\end{longtable}\endgroup
 
 \end{document}

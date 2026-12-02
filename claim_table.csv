@@ -28,3 +28,6 @@ methods,noisy-data detectable difference 0.05 to 0.17,0.051 to 0.166,rounds to 0
 discussion,"fit check: trig degree 3 0.087, degree 15 0.94, tanh 0.007, linear 0.043","0.0869, 0.9408, 0.0067, 0.0430",round to stated values,True
 results,"without E: det EXT Q 0.334, D 0.009","0.3342, 0.0094",round to 0.334 and 0.009,True
 results,Monte Carlo SE of bootstrap p at most 0.005,0.005,<= 0.005,True
+"abstract, results, discussion, conclusion",20 paths: no contrast favored a circuit; every decided contrast had the circuit with the higher error,"6 differences, all positive: True",no difference with negative sign,True
+"results, limitations",20 paths: detectable 0.034 to 0.156; none equivalent; 18 inconclusive,0.0338 to 0.1560; equivalent 0; inconclusive 18,round to 0.034 and 0.156; 0 equivalent; 18 inconclusive,True
+results,20 paths: Q higher than D at s0.1 EXT by 0.157; QF higher than TR and D at s0.1 by 0.104 to 0.162; QF higher than QF0 on INT by 0.073,"0.1574 (difference); 0.1038 to 0.1615, all difference True; 0.0732 (difference)","round to stated values, each a difference",True

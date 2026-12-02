@@ -53,4 +53,20 @@ add('results', 'without E: det EXT Q 0.334, D 0.009', f"{M4.loc[('det','EXT'),'Q
     round(M4.loc[('det','EXT'),'Q'], 3) == .334 and round(M4.loc[('det','EXT'),'D'], 3) == .009)
 ST = pd.read_csv('results_review4_stats.csv')
 add('results', 'Monte Carlo SE of bootstrap p at most 0.005', round(ST.mc_se.max(), 4), '<= 0.005', ST.mc_se.max() <= 0.005)
+P20 = pd.read_csv('results_paths20_contrasts.csv')
+dif = P20[P20.verdict.str.contains('difference')]
+add('abstract, results, discussion, conclusion', '20 paths: no contrast favored a circuit; every decided contrast had the circuit with the higher error',
+    f'{len(dif)} differences, all positive: {(dif["diff"] > 0).all()}', 'no difference with negative sign', (dif['diff'] > 0).all())
+add('results, limitations', '20 paths: detectable 0.034 to 0.156; none equivalent; 18 inconclusive',
+    f"{P20.detectable_80.min():.4f} to {P20.detectable_80.max():.4f}; equivalent {P20.verdict.str.contains('equivalent').sum()}; inconclusive {(P20.verdict == 'inconclusive').sum()}",
+    'round to 0.034 and 0.156; 0 equivalent; 18 inconclusive',
+    round(P20.detectable_80.min(), 3) == .034 and round(P20.detectable_80.max(), 3) == .156 and not P20.verdict.str.contains('equivalent').any() and (P20.verdict == 'inconclusive').sum() == 18)
+g = lambda sc, sp, c: P20[(P20.scenario == sc) & (P20.split == sp) & (P20.contrast == c)].iloc[0]
+qd = g('s0.1', 'EXT', 'Q - D'); qq = g('s0.1', 'INT', 'QF - QF0')
+qf = P20[(P20.scenario == 's0.1') & P20.contrast.isin(['QF - TR', 'QF - D'])]
+add('results', '20 paths: Q higher than D at s0.1 EXT by 0.157; QF higher than TR and D at s0.1 by 0.104 to 0.162; QF higher than QF0 on INT by 0.073',
+    f"{qd['diff']:.4f} ({qd.verdict}); {qf['diff'].min():.4f} to {qf['diff'].max():.4f}, all difference {qf.verdict.eq('difference').all()}; {qq['diff']:.4f} ({qq.verdict})",
+    'round to stated values, each a difference',
+    round(qd['diff'], 3) == .157 and qd.verdict == 'difference' and round(qf['diff'].min(), 3) == .104 and round(qf['diff'].max(), 3) == .162
+    and qf.verdict.eq('difference').all() and len(qf) == 4 and round(qq['diff'], 3) == .073 and qq.verdict == 'difference')
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')
