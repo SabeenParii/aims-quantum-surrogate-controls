@@ -34,6 +34,13 @@ QS['verdict'] = QS.article_rule.map({'higher': 'difference', 'lower': 'differenc
 for con in ('QS - D', 'QS - Q'):
     for sp in ('INT', 'EXT'):
         rows.append(row('Trainable scaling QS', QS[(QS.split == sp) & (QS.contrast == con)].iloc[0]))
+SC['osc'] = 'Forced model'
+for f, lab, sc, cons in (('results_long_contrasts.csv', 'Longer training', 'det', ('Q - D',)), ('results_osc_contrasts.csv', 'Positive control', 'osc', ('Q - D', 'Q - Q0'))):
+    T = pd.read_csv(f); T['scenario'] = sc; T['p_holm'] = T.p_inv_holm
+    T['verdict'] = T.holm_inverted.map({'higher': 'difference', 'lower': 'difference', 'inconclusive': 'inconclusive'})
+    for con in cons:
+        for sp in ('INT', 'EXT'):
+            rows.append(row(lab, T[(T.split == sp) & (T.contrast == con)].iloc[0]))
 out = [r"\begin{table}[t]\centering\footnotesize",
        r"\caption{Selected post hoc checks, read as in Table~\ref{tab:contrasts}; each check has its own Holm family. A positive difference means that the first model had the larger error. The supplementary file gives every contrast of every check.}\label{tab:posthoc}",
        r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llllrcrl}\toprule",

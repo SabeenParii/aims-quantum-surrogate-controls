@@ -12,7 +12,7 @@
 
 \noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]
 
-All errors are macro test NRMSE in original units unless stated. Verdicts follow Section 4.4 of the main text: a difference needs a 95\% interval that excludes zero and a Holm-adjusted $p$-value below 0.05; equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S16 are post hoc.\par\medskip\footnotesize
+All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero; the protocol rule, a 95\% interval that excludes zero, can be read from the interval column. Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S18 are post hoc.\par\medskip\footnotesize
 
 \begin{longtable}{@{}lllrrrrr@{}}
 \caption{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 4 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}\label{s:r2}\\
@@ -103,60 +103,60 @@ Linear & D & 0.026 & 0.016 & 0.025 & 0.018 & 0.029\\
 \caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
-Deterministic & INT & Q$-$TR & 0.021 & 0.029 & 0.001 to 0.046 & $-$0.003 to 0.044 & 0.075\\
-Deterministic & INT & Q$-$D & 0.035 & 0.001 & 0.018 to 0.062 & 0.012 to 0.058 & 0.021\\
-Deterministic & INT & Q$-$Q0 & 0.032 & 0.002 & 0.014 to 0.056 & 0.011 to 0.053 & 0.021\\
+Deterministic & INT & Q$-$TR & 0.021 & 0.010 & 0.001 to 0.046 & $-$0.003 to 0.044 & 0.075\\
+Deterministic & INT & Q$-$D & 0.035 & $<$0.001 & 0.018 to 0.062 & 0.012 to 0.058 & 0.021\\
+Deterministic & INT & Q$-$Q0 & 0.032 & $<$0.001 & 0.014 to 0.056 & 0.011 to 0.053 & 0.021\\
 Deterministic & INT & QF$-$TR & 0.242 & $<$0.001 & 0.102 to 0.389 & 0.098 to 0.385 & 0.009\\
 Deterministic & INT & QF$-$D & 0.256 & $<$0.001 & 0.120 to 0.403 & 0.111 to 0.401 & 0.009\\
 Deterministic & INT & QF$-$QF0 & 0.204 & $<$0.001 & 0.058 to 0.354 & 0.054 to 0.354 & 0.013\\
 Deterministic & INT & QF$-$Q & 0.221 & $<$0.001 & 0.074 to 0.374 & 0.068 to 0.374 & --\\
-Deterministic & INT & Q0$-$D & 0.003 & 0.178 & $-$0.002 to 0.010 & $-$0.003 to 0.010 & --\\
+Deterministic & INT & Q0$-$D & 0.003 & 0.165 & $-$0.002 to 0.010 & $-$0.003 to 0.010 & --\\
 Deterministic & INT & QF0$-$D & 0.052 & $<$0.001 & 0.034 to 0.068 & 0.035 to 0.070 & --\\
-Deterministic & EXT & Q$-$TR & 0.061 & 0.518 & $-$0.173 to 0.270 & $-$0.163 to 0.285 & 0.554\\
+Deterministic & EXT & Q$-$TR & 0.061 & 0.506 & $-$0.173 to 0.270 & $-$0.163 to 0.285 & 0.554\\
 Deterministic & EXT & Q$-$D & 0.343 & $<$0.001 & 0.228 to 0.463 & 0.226 to 0.461 & $<$0.001\\
-Deterministic & EXT & Q$-$Q0 & 0.180 & 0.027 & $-$0.034 to 0.355 & $-$0.013 to 0.373 & 0.127\\
-Deterministic & EXT & QF$-$TR & 0.258 & 0.007 & 0.006 to 0.453 & 0.031 to 0.484 & 0.035\\
+Deterministic & EXT & Q$-$Q0 & 0.180 & 0.041 & $-$0.034 to 0.355 & $-$0.013 to 0.373 & 0.127\\
+Deterministic & EXT & QF$-$TR & 0.258 & 0.014 & 0.006 to 0.453 & 0.031 to 0.484 & 0.035\\
 Deterministic & EXT & QF$-$D & 0.540 & $<$0.001 & 0.406 to 0.699 & 0.392 to 0.688 & $<$0.001\\
-Deterministic & EXT & QF$-$QF0 & 0.224 & 0.002 & 0.044 to 0.390 & 0.049 to 0.398 & 0.035\\
-Deterministic & EXT & QF$-$Q & 0.197 & 0.034 & $-$0.016 to 0.421 & $-$0.026 to 0.420 & --\\
-Deterministic & EXT & Q0$-$D & 0.163 & 0.005 & 0.051 to 0.313 & 0.033 to 0.294 & --\\
+Deterministic & EXT & QF$-$QF0 & 0.224 & 0.003 & 0.044 to 0.390 & 0.049 to 0.398 & 0.035\\
+Deterministic & EXT & QF$-$Q & 0.197 & 0.028 & $-$0.016 to 0.421 & $-$0.026 to 0.420 & --\\
+Deterministic & EXT & Q0$-$D & 0.163 & $<$0.001 & 0.051 to 0.313 & 0.033 to 0.294 & --\\
 Deterministic & EXT & QF0$-$D & 0.316 & $<$0.001 & 0.200 to 0.429 & 0.200 to 0.433 & --\\
-$\sigma=0.1$ & INT & Q$-$TR & 0.018 & 0.469 & $-$0.042 to 0.091 & $-$0.047 to 0.083 & 0.481\\
-$\sigma=0.1$ & INT & Q$-$D & 0.036 & 0.090 & $-$0.007 to 0.099 & $-$0.020 to 0.092 & 0.442\\
-$\sigma=0.1$ & INT & Q$-$Q0 & 0.037 & 0.112 & $-$0.011 to 0.109 & $-$0.027 to 0.101 & 0.442\\
-$\sigma=0.1$ & INT & QF$-$TR & 0.106 & 0.009 & 0.011 to 0.204 & $-$0.007 to 0.218 & 0.165\\
-$\sigma=0.1$ & INT & QF$-$D & 0.124 & 0.005 & 0.028 to 0.235 & $-$0.004 to 0.251 & 0.165\\
-$\sigma=0.1$ & INT & QF$-$QF0 & 0.087 & 0.021 & 0.003 to 0.185 & $-$0.023 to 0.197 & 0.165\\
-$\sigma=0.1$ & INT & QF$-$Q & 0.087 & 0.027 & 0.002 to 0.188 & $-$0.015 to 0.190 & --\\
-$\sigma=0.1$ & INT & Q0$-$D & $-$0.001 & 0.897 & $-$0.025 to 0.031 & $-$0.026 to 0.024 & --\\
-$\sigma=0.1$ & INT & QF0$-$D & 0.036 & 0.050 & $-$0.010 to 0.078 & $-$0.015 to 0.087 & --\\
-$\sigma=0.1$ & EXT & Q$-$TR & 0.066 & 0.152 & $-$0.040 to 0.189 & $-$0.061 to 0.192 & 0.446\\
+$\sigma=0.1$ & INT & Q$-$TR & 0.018 & 0.506 & $-$0.042 to 0.091 & $-$0.047 to 0.083 & 0.481\\
+$\sigma=0.1$ & INT & Q$-$D & 0.036 & 0.061 & $-$0.007 to 0.099 & $-$0.020 to 0.092 & 0.442\\
+$\sigma=0.1$ & INT & Q$-$Q0 & 0.037 & 0.068 & $-$0.011 to 0.109 & $-$0.027 to 0.101 & 0.442\\
+$\sigma=0.1$ & INT & QF$-$TR & 0.106 & 0.007 & 0.011 to 0.204 & $-$0.007 to 0.218 & 0.165\\
+$\sigma=0.1$ & INT & QF$-$D & 0.124 & 0.002 & 0.028 to 0.235 & $-$0.004 to 0.251 & 0.165\\
+$\sigma=0.1$ & INT & QF$-$QF0 & 0.087 & 0.011 & 0.003 to 0.185 & $-$0.023 to 0.197 & 0.165\\
+$\sigma=0.1$ & INT & QF$-$Q & 0.087 & 0.015 & 0.002 to 0.188 & $-$0.015 to 0.190 & --\\
+$\sigma=0.1$ & INT & Q0$-$D & $-$0.001 & 0.835 & $-$0.025 to 0.031 & $-$0.026 to 0.024 & --\\
+$\sigma=0.1$ & INT & QF0$-$D & 0.036 & 0.062 & $-$0.010 to 0.078 & $-$0.015 to 0.087 & --\\
+$\sigma=0.1$ & EXT & Q$-$TR & 0.066 & 0.139 & $-$0.040 to 0.189 & $-$0.061 to 0.192 & 0.446\\
 $\sigma=0.1$ & EXT & Q$-$D & 0.157 & $<$0.001 & 0.084 to 0.243 & 0.073 to 0.242 & 0.020\\
-$\sigma=0.1$ & EXT & Q$-$Q0 & 0.075 & 0.205 & $-$0.087 to 0.194 & $-$0.101 to 0.251 & 0.446\\
-$\sigma=0.1$ & EXT & QF$-$TR & 0.068 & 0.081 & $-$0.033 to 0.159 & $-$0.026 to 0.163 & 0.228\\
+$\sigma=0.1$ & EXT & Q$-$Q0 & 0.075 & 0.219 & $-$0.087 to 0.194 & $-$0.101 to 0.251 & 0.446\\
+$\sigma=0.1$ & EXT & QF$-$TR & 0.068 & 0.093 & $-$0.033 to 0.159 & $-$0.026 to 0.163 & 0.228\\
 $\sigma=0.1$ & EXT & QF$-$D & 0.160 & $<$0.001 & 0.110 to 0.227 & 0.112 to 0.208 & 0.002\\
-$\sigma=0.1$ & EXT & QF$-$QF0 & $-$0.038 & 0.470 & $-$0.174 to 0.083 & $-$0.187 to 0.111 & 0.515\\
-$\sigma=0.1$ & EXT & QF$-$Q & 0.003 & 0.944 & $-$0.108 to 0.109 & $-$0.093 to 0.098 & --\\
-$\sigma=0.1$ & EXT & Q0$-$D & 0.082 & 0.038 & 0.009 to 0.193 & $-$0.039 to 0.204 & --\\
+$\sigma=0.1$ & EXT & QF$-$QF0 & $-$0.038 & 0.486 & $-$0.174 to 0.083 & $-$0.187 to 0.111 & 0.515\\
+$\sigma=0.1$ & EXT & QF$-$Q & 0.003 & 0.933 & $-$0.108 to 0.109 & $-$0.093 to 0.098 & --\\
+$\sigma=0.1$ & EXT & Q0$-$D & 0.082 & 0.004 & 0.009 to 0.193 & $-$0.039 to 0.204 & --\\
 $\sigma=0.1$ & EXT & QF0$-$D & 0.199 & $<$0.001 & 0.076 to 0.345 & 0.024 to 0.373 & --\\
-$\sigma=0.3$ & INT & Q$-$TR & 0.048 & 0.106 & $-$0.014 to 0.141 & $-$0.026 to 0.122 & 0.434\\
-$\sigma=0.3$ & INT & Q$-$D & 0.018 & 0.483 & $-$0.062 to 0.087 & $-$0.037 to 0.073 & 0.522\\
-$\sigma=0.3$ & INT & Q$-$Q0 & 0.043 & 0.185 & $-$0.027 to 0.143 & $-$0.048 to 0.134 & 0.522\\
+$\sigma=0.3$ & INT & Q$-$TR & 0.048 & 0.075 & $-$0.014 to 0.141 & $-$0.026 to 0.122 & 0.434\\
+$\sigma=0.3$ & INT & Q$-$D & 0.018 & 0.456 & $-$0.062 to 0.087 & $-$0.037 to 0.073 & 0.522\\
+$\sigma=0.3$ & INT & Q$-$Q0 & 0.043 & 0.158 & $-$0.027 to 0.143 & $-$0.048 to 0.134 & 0.522\\
 $\sigma=0.3$ & INT & QF$-$TR & 0.056 & 0.012 & 0.003 to 0.107 & $-$0.003 to 0.115 & 0.172\\
-$\sigma=0.3$ & INT & QF$-$D & 0.026 & 0.361 & $-$0.074 to 0.094 & $-$0.040 to 0.092 & 0.675\\
-$\sigma=0.3$ & INT & QF$-$QF0 & $-$0.000 & 0.991 & $-$0.113 to 0.085 & $-$0.098 to 0.097 & 0.995\\
-$\sigma=0.3$ & INT & QF$-$Q & 0.008 & 0.797 & $-$0.089 to 0.087 & $-$0.060 to 0.076 & --\\
-$\sigma=0.3$ & INT & Q0$-$D & $-$0.025 & 0.455 & $-$0.130 to 0.042 & $-$0.121 to 0.072 & --\\
-$\sigma=0.3$ & INT & QF0$-$D & 0.026 & 0.483 & $-$0.087 to 0.123 & $-$0.076 to 0.129 & --\\
-$\sigma=0.3$ & EXT & Q$-$TR & $-$0.007 & 0.815 & $-$0.081 to 0.063 & $-$0.086 to 0.072 & 1.000\\
-$\sigma=0.3$ & EXT & Q$-$D & 0.034 & 0.113 & $-$0.018 to 0.091 & $-$0.021 to 0.088 & 0.482\\
-$\sigma=0.3$ & EXT & Q$-$Q0 & $-$0.016 & 0.538 & $-$0.094 to 0.055 & $-$0.091 to 0.059 & 1.000\\
-$\sigma=0.3$ & EXT & QF$-$TR & 0.016 & 0.403 & $-$0.033 to 0.082 & $-$0.035 to 0.066 & 0.442\\
-$\sigma=0.3$ & EXT & QF$-$D & 0.056 & 0.110 & $-$0.028 to 0.143 & $-$0.034 to 0.147 & 0.319\\
-$\sigma=0.3$ & EXT & QF$-$QF0 & $-$0.034 & 0.056 & $-$0.089 to 0.003 & $-$0.072 to 0.004 & 0.209\\
-$\sigma=0.3$ & EXT & QF$-$Q & 0.023 & 0.388 & $-$0.037 to 0.097 & $-$0.035 to 0.080 & --\\
-$\sigma=0.3$ & EXT & Q0$-$D & 0.050 & 0.065 & $-$0.007 to 0.128 & $-$0.021 to 0.121 & --\\
-$\sigma=0.3$ & EXT & QF0$-$D & 0.090 & 0.005 & 0.010 to 0.159 & 0.023 to 0.158 & --\\
+$\sigma=0.3$ & INT & QF$-$D & 0.026 & 0.338 & $-$0.074 to 0.094 & $-$0.040 to 0.092 & 0.675\\
+$\sigma=0.3$ & INT & QF$-$QF0 & $-$0.000 & 0.975 & $-$0.113 to 0.085 & $-$0.098 to 0.097 & 0.995\\
+$\sigma=0.3$ & INT & QF$-$Q & 0.008 & 0.742 & $-$0.089 to 0.087 & $-$0.060 to 0.076 & --\\
+$\sigma=0.3$ & INT & Q0$-$D & $-$0.025 & 0.506 & $-$0.130 to 0.042 & $-$0.121 to 0.072 & --\\
+$\sigma=0.3$ & INT & QF0$-$D & 0.026 & 0.454 & $-$0.087 to 0.123 & $-$0.076 to 0.129 & --\\
+$\sigma=0.3$ & EXT & Q$-$TR & $-$0.007 & 0.832 & $-$0.081 to 0.063 & $-$0.086 to 0.072 & 1.000\\
+$\sigma=0.3$ & EXT & Q$-$D & 0.034 & 0.103 & $-$0.018 to 0.091 & $-$0.021 to 0.088 & 0.482\\
+$\sigma=0.3$ & EXT & Q$-$Q0 & $-$0.016 & 0.568 & $-$0.094 to 0.055 & $-$0.091 to 0.059 & 1.000\\
+$\sigma=0.3$ & EXT & QF$-$TR & 0.016 & 0.425 & $-$0.033 to 0.082 & $-$0.035 to 0.066 & 0.442\\
+$\sigma=0.3$ & EXT & QF$-$D & 0.056 & 0.106 & $-$0.028 to 0.143 & $-$0.034 to 0.147 & 0.319\\
+$\sigma=0.3$ & EXT & QF$-$QF0 & $-$0.034 & 0.024 & $-$0.089 to 0.003 & $-$0.072 to 0.004 & 0.209\\
+$\sigma=0.3$ & EXT & QF$-$Q & 0.023 & 0.399 & $-$0.037 to 0.097 & $-$0.035 to 0.080 & --\\
+$\sigma=0.3$ & EXT & Q0$-$D & 0.050 & 0.038 & $-$0.007 to 0.128 & $-$0.021 to 0.121 & --\\
+$\sigma=0.3$ & EXT & QF0$-$D & 0.090 & 0.007 & 0.010 to 0.159 & 0.023 to 0.158 & --\\
 \end{longtable}
 
 \begin{longtable}{@{}lllrcrl@{}}
@@ -165,26 +165,26 @@ $\sigma=0.3$ & EXT & QF0$-$D & 0.090 & 0.005 & 0.010 to 0.159 & 0.023 to 0.158 &
 \caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
-Deterministic & INT & L$-$D & $-$0.002 & $-$0.004 to 0.001 & 0.274 & Equivalent\\
+Deterministic & INT & L$-$D & $-$0.002 & $-$0.004 to 0.001 & 0.267 & Equivalent\\
 Deterministic & INT & L$-$TR & $-$0.016 & $-$0.023 to $-$0.009 & $<$0.001 & Lower error\\
-Deterministic & EXT & L$-$D & $-$0.002 & $-$0.004 to $-$0.001 & 0.003 & Lower error\\
-Deterministic & EXT & L$-$TR & $-$0.285 & $-$0.439 to $-$0.159 & 0.001 & Lower error\\
-$\sigma=0.1$ & INT & L$-$D & $-$0.001 & $-$0.010 to 0.009 & 0.765 & Equivalent\\
-$\sigma=0.1$ & INT & L$-$TR & $-$0.019 & $-$0.053 to 0.005 & 0.337 & Inconclusive\\
-$\sigma=0.1$ & EXT & L$-$D & $-$0.002 & $-$0.009 to 0.005 & 0.462 & Equivalent\\
-$\sigma=0.1$ & EXT & L$-$TR & $-$0.094 & $-$0.163 to $-$0.042 & 0.011 & Lower error\\
-$\sigma=0.3$ & INT & L$-$D & 0.008 & $-$0.010 to 0.038 & 0.583 & Inconclusive\\
-$\sigma=0.3$ & INT & L$-$TR & 0.038 & $-$0.019 to 0.117 & 0.583 & Inconclusive\\
-$\sigma=0.3$ & EXT & L$-$D & $-$0.002 & $-$0.014 to 0.011 & 0.720 & Inconclusive\\
-$\sigma=0.3$ & EXT & L$-$TR & $-$0.043 & $-$0.111 to 0.030 & 0.443 & Inconclusive\\
-Deterministic, second state & INT & Q$-$TR & 0.015 & $-$0.004 to 0.036 & 0.272 & Inconclusive\\
-Deterministic, second state & INT & Q$-$D & 0.032 & 0.019 to 0.052 & 0.007 & Higher error\\
-Deterministic, second state & INT & Q$-$Q0 & 0.028 & 0.014 to 0.047 & 0.012 & Higher error\\
-Deterministic, second state & INT & L$-$D & 0.000 & $-$0.003 to 0.003 & 0.970 & Equivalent\\
-Deterministic, second state & EXT & Q$-$TR & 0.054 & $-$0.113 to 0.208 & 0.750 & Inconclusive\\
+Deterministic & EXT & L$-$D & $-$0.002 & $-$0.004 to $-$0.001 & $<$0.001 & Lower error\\
+Deterministic & EXT & L$-$TR & $-$0.285 & $-$0.439 to $-$0.159 & $<$0.001 & Lower error\\
+$\sigma=0.1$ & INT & L$-$D & $-$0.001 & $-$0.010 to 0.009 & 0.695 & Equivalent\\
+$\sigma=0.1$ & INT & L$-$TR & $-$0.019 & $-$0.053 to 0.005 & 0.287 & Inconclusive\\
+$\sigma=0.1$ & EXT & L$-$D & $-$0.002 & $-$0.009 to 0.005 & 0.459 & Equivalent\\
+$\sigma=0.1$ & EXT & L$-$TR & $-$0.094 & $-$0.163 to $-$0.042 & 0.001 & Lower error\\
+$\sigma=0.3$ & INT & L$-$D & 0.008 & $-$0.010 to 0.038 & 0.586 & Inconclusive\\
+$\sigma=0.3$ & INT & L$-$TR & 0.038 & $-$0.019 to 0.117 & 0.586 & Inconclusive\\
+$\sigma=0.3$ & EXT & L$-$D & $-$0.002 & $-$0.014 to 0.011 & 0.690 & Inconclusive\\
+$\sigma=0.3$ & EXT & L$-$TR & $-$0.043 & $-$0.111 to 0.030 & 0.452 & Inconclusive\\
+Deterministic, second state & INT & Q$-$TR & 0.015 & $-$0.004 to 0.036 & 0.242 & Inconclusive\\
+Deterministic, second state & INT & Q$-$D & 0.032 & 0.019 to 0.052 & $<$0.001 & Higher error\\
+Deterministic, second state & INT & Q$-$Q0 & 0.028 & 0.014 to 0.047 & $<$0.001 & Higher error\\
+Deterministic, second state & INT & L$-$D & 0.000 & $-$0.003 to 0.003 & 0.982 & Equivalent\\
+Deterministic, second state & EXT & Q$-$TR & 0.054 & $-$0.113 to 0.208 & 0.780 & Inconclusive\\
 Deterministic, second state & EXT & Q$-$D & 0.319 & 0.231 to 0.410 & $<$0.001 & Higher error\\
-Deterministic, second state & EXT & Q$-$Q0 & 0.164 & 0.027 to 0.298 & 0.051 & Inconclusive\\
-Deterministic, second state & EXT & L$-$D & $-$0.004 & $-$0.014 to 0.001 & 0.750 & Inconclusive\\
+Deterministic, second state & EXT & Q$-$Q0 & 0.164 & 0.027 to 0.298 & 0.052 & Inconclusive\\
+Deterministic, second state & EXT & L$-$D & $-$0.004 & $-$0.014 to 0.001 & 0.780 & Inconclusive\\
 \end{longtable}
 
 \begin{longtable}{@{}lllrcrl@{}}
@@ -193,30 +193,30 @@ Deterministic, second state & EXT & L$-$D & $-$0.004 & $-$0.014 to 0.001 & 0.750
 \caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
-Deterministic & INT & Q$-$TRF & $-$0.008 & $-$0.038 to 0.024 & 0.636 & Inconclusive\\
-Deterministic & INT & Q0$-$TRF & $-$0.039 & $-$0.065 to $-$0.016 & 0.009 & Lower error\\
-Deterministic & INT & TRF$-$TR & 0.028 & 0.003 to 0.058 & 0.084 & Inconclusive\\
-Deterministic & INT & TRF$-$D & 0.043 & 0.020 to 0.071 & 0.009 & Higher error\\
+Deterministic & INT & Q$-$TRF & $-$0.008 & $-$0.038 to 0.024 & 0.628 & Inconclusive\\
+Deterministic & INT & Q0$-$TRF & $-$0.039 & $-$0.065 to $-$0.016 & $<$0.001 & Lower error\\
+Deterministic & INT & TRF$-$TR & 0.028 & 0.003 to 0.058 & 0.040 & Higher error\\
+Deterministic & INT & TRF$-$D & 0.043 & 0.020 to 0.071 & $<$0.001 & Higher error\\
 Deterministic & EXT & Q$-$TRF & 0.230 & 0.130 to 0.324 & $<$0.001 & Higher error\\
-Deterministic & EXT & Q0$-$TRF & 0.050 & $-$0.052 to 0.175 & 0.400 & Inconclusive\\
-Deterministic & EXT & TRF$-$TR & $-$0.169 & $-$0.341 to $-$0.040 & 0.060 & Inconclusive\\
+Deterministic & EXT & Q0$-$TRF & 0.050 & $-$0.052 to 0.175 & 0.418 & Inconclusive\\
+Deterministic & EXT & TRF$-$TR & $-$0.169 & $-$0.341 to $-$0.040 & 0.010 & Lower error\\
 Deterministic & EXT & TRF$-$D & 0.113 & 0.074 to 0.158 & $<$0.001 & Higher error\\
-$\sigma=0.1$ & INT & Q$-$TRF & 0.021 & $-$0.029 to 0.080 & 1.000 & Inconclusive\\
-$\sigma=0.1$ & INT & Q0$-$TRF & $-$0.016 & $-$0.050 to 0.016 & 1.000 & Inconclusive\\
-$\sigma=0.1$ & INT & TRF$-$TR & $-$0.003 & $-$0.045 to 0.036 & 1.000 & Inconclusive\\
-$\sigma=0.1$ & INT & TRF$-$D & 0.015 & $-$0.008 to 0.046 & 1.000 & Inconclusive\\
-$\sigma=0.1$ & EXT & Q$-$TRF & 0.112 & 0.039 to 0.178 & 0.009 & Higher error\\
-$\sigma=0.1$ & EXT & Q0$-$TRF & 0.037 & $-$0.021 to 0.122 & 0.415 & Inconclusive\\
-$\sigma=0.1$ & EXT & TRF$-$TR & $-$0.046 & $-$0.135 to 0.013 & 0.415 & Inconclusive\\
-$\sigma=0.1$ & EXT & TRF$-$D & 0.045 & 0.011 to 0.075 & 0.030 & Higher error\\
-$\sigma=0.3$ & INT & Q$-$TRF & 0.039 & $-$0.000 to 0.078 & 0.204 & Inconclusive\\
+$\sigma=0.1$ & INT & Q$-$TRF & 0.021 & $-$0.029 to 0.080 & 0.958 & Inconclusive\\
+$\sigma=0.1$ & INT & Q0$-$TRF & $-$0.016 & $-$0.050 to 0.016 & 0.958 & Inconclusive\\
+$\sigma=0.1$ & INT & TRF$-$TR & $-$0.003 & $-$0.045 to 0.036 & 0.958 & Inconclusive\\
+$\sigma=0.1$ & INT & TRF$-$D & 0.015 & $-$0.008 to 0.046 & 0.958 & Inconclusive\\
+$\sigma=0.1$ & EXT & Q$-$TRF & 0.112 & 0.039 to 0.178 & 0.013 & Higher error\\
+$\sigma=0.1$ & EXT & Q0$-$TRF & 0.037 & $-$0.021 to 0.122 & 0.399 & Inconclusive\\
+$\sigma=0.1$ & EXT & TRF$-$TR & $-$0.046 & $-$0.135 to 0.013 & 0.366 & Inconclusive\\
+$\sigma=0.1$ & EXT & TRF$-$D & 0.045 & 0.011 to 0.075 & 0.049 & Higher error\\
+$\sigma=0.3$ & INT & Q$-$TRF & 0.039 & $-$0.000 to 0.078 & 0.203 & Inconclusive\\
 $\sigma=0.3$ & INT & Q0$-$TRF & $-$0.004 & $-$0.063 to 0.047 & 1.000 & Inconclusive\\
 $\sigma=0.3$ & INT & TRF$-$TR & 0.009 & $-$0.036 to 0.065 & 1.000 & Inconclusive\\
-$\sigma=0.3$ & INT & TRF$-$D & $-$0.020 & $-$0.076 to 0.020 & 0.992 & Inconclusive\\
-$\sigma=0.3$ & EXT & Q$-$TRF & $-$0.088 & $-$0.194 to 0.016 & 0.094 & Inconclusive\\
-$\sigma=0.3$ & EXT & Q0$-$TRF & $-$0.072 & $-$0.140 to $-$0.010 & 0.091 & Inconclusive\\
-$\sigma=0.3$ & EXT & TRF$-$TR & 0.081 & 0.005 to 0.164 & 0.092 & Inconclusive\\
-$\sigma=0.3$ & EXT & TRF$-$D & 0.122 & 0.032 to 0.221 & 0.037 & Higher error\\
+$\sigma=0.3$ & INT & TRF$-$D & $-$0.020 & $-$0.076 to 0.020 & 1.000 & Inconclusive\\
+$\sigma=0.3$ & EXT & Q$-$TRF & $-$0.088 & $-$0.194 to 0.016 & 0.088 & Inconclusive\\
+$\sigma=0.3$ & EXT & Q0$-$TRF & $-$0.072 & $-$0.140 to $-$0.010 & 0.058 & Inconclusive\\
+$\sigma=0.3$ & EXT & TRF$-$TR & 0.081 & 0.005 to 0.164 & 0.066 & Inconclusive\\
+$\sigma=0.3$ & EXT & TRF$-$D & 0.122 & 0.032 to 0.221 & 0.015 & Higher error\\
 \end{longtable}
 
 \begin{longtable}{@{}lllrcrl@{}}
@@ -225,9 +225,9 @@ $\sigma=0.3$ & EXT & TRF$-$D & 0.122 & 0.032 to 0.221 & 0.037 & Higher error\\
 \caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
-Deterministic & INT & Q$-$TR & 0.021 & 0.004 to 0.045 & 0.043 & Higher error\\
-Deterministic & INT & Q$-$D & 0.035 & 0.017 to 0.060 & 0.020 & Higher error\\
-Deterministic & INT & Q$-$Q0 & 0.026 & 0.008 to 0.050 & 0.042 & Higher error\\
+Deterministic & INT & Q$-$TR & 0.021 & 0.004 to 0.045 & 0.003 & Higher error\\
+Deterministic & INT & Q$-$D & 0.035 & 0.017 to 0.060 & $<$0.001 & Higher error\\
+Deterministic & INT & Q$-$Q0 & 0.026 & 0.008 to 0.050 & $<$0.001 & Higher error\\
 Deterministic & EXT & Q$-$TR & $-$0.023 & $-$0.151 to 0.099 & 1.000 & Inconclusive\\
 Deterministic & EXT & Q$-$D & 0.445 & 0.338 to 0.549 & $<$0.001 & Higher error\\
 Deterministic & EXT & Q$-$Q0 & 0.043 & $-$0.100 to 0.188 & 1.000 & Inconclusive\\
@@ -239,28 +239,28 @@ Deterministic & EXT & Q$-$Q0 & 0.043 & $-$0.100 to 0.188 & 1.000 & Inconclusive\
 \caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
-$\sigma=0.1$ & INT & vs deterministic: Q$-$TR & 0.024 & $-$0.046 to 0.123 & 0.546 & Inconclusive\\
-$\sigma=0.1$ & INT & vs deterministic: Q$-$D & 0.086 & $-$0.001 to 0.167 & 0.139 & Inconclusive\\
-$\sigma=0.1$ & INT & vs deterministic: Q$-$Q0 & 0.044 & $-$0.033 to 0.119 & 0.463 & Inconclusive\\
+$\sigma=0.1$ & INT & vs deterministic: Q$-$TR & 0.024 & $-$0.046 to 0.123 & 0.596 & Inconclusive\\
+$\sigma=0.1$ & INT & vs deterministic: Q$-$D & 0.086 & $-$0.001 to 0.167 & 0.158 & Inconclusive\\
+$\sigma=0.1$ & INT & vs deterministic: Q$-$Q0 & 0.044 & $-$0.033 to 0.119 & 0.465 & Inconclusive\\
 $\sigma=0.1$ & INT & vs deterministic: L$-$D & 0.002 & $-$0.023 to 0.032 & -- & Descriptive\\
-$\sigma=0.1$ & INT & vs path mean: Q$-$TR & 0.027 & $-$0.037 to 0.117 & 0.456 & Inconclusive\\
-$\sigma=0.1$ & INT & vs path mean: Q$-$D & 0.075 & $-$0.001 to 0.150 & 0.162 & Inconclusive\\
-$\sigma=0.1$ & INT & vs path mean: Q$-$Q0 & 0.046 & $-$0.027 to 0.124 & 0.430 & Inconclusive\\
+$\sigma=0.1$ & INT & vs path mean: Q$-$TR & 0.027 & $-$0.037 to 0.117 & 0.482 & Inconclusive\\
+$\sigma=0.1$ & INT & vs path mean: Q$-$D & 0.075 & $-$0.001 to 0.150 & 0.163 & Inconclusive\\
+$\sigma=0.1$ & INT & vs path mean: Q$-$Q0 & 0.046 & $-$0.027 to 0.124 & 0.411 & Inconclusive\\
 $\sigma=0.1$ & INT & vs path mean: L$-$D & 0.001 & $-$0.022 to 0.027 & -- & Descriptive\\
-$\sigma=0.1$ & EXT & vs deterministic: Q$-$TR & 0.061 & $-$0.060 to 0.188 & 0.662 & Inconclusive\\
-$\sigma=0.1$ & EXT & vs deterministic: Q$-$D & 0.184 & 0.075 to 0.286 & 0.006 & Higher error\\
-$\sigma=0.1$ & EXT & vs deterministic: Q$-$Q0 & 0.052 & $-$0.133 to 0.200 & 0.662 & Inconclusive\\
+$\sigma=0.1$ & EXT & vs deterministic: Q$-$TR & 0.061 & $-$0.060 to 0.188 & 0.637 & Inconclusive\\
+$\sigma=0.1$ & EXT & vs deterministic: Q$-$D & 0.184 & 0.075 to 0.286 & 0.007 & Higher error\\
+$\sigma=0.1$ & EXT & vs deterministic: Q$-$Q0 & 0.052 & $-$0.133 to 0.200 & 0.637 & Inconclusive\\
 $\sigma=0.1$ & EXT & vs deterministic: L$-$D & $-$0.010 & $-$0.033 to 0.008 & -- & Descriptive\\
-$\sigma=0.1$ & EXT & vs path mean: Q$-$TR & 0.061 & $-$0.054 to 0.177 & 0.610 & Inconclusive\\
-$\sigma=0.1$ & EXT & vs path mean: Q$-$D & 0.181 & 0.077 to 0.280 & 0.002 & Higher error\\
-$\sigma=0.1$ & EXT & vs path mean: Q$-$Q0 & 0.050 & $-$0.126 to 0.192 & 0.610 & Inconclusive\\
+$\sigma=0.1$ & EXT & vs path mean: Q$-$TR & 0.061 & $-$0.054 to 0.177 & 0.616 & Inconclusive\\
+$\sigma=0.1$ & EXT & vs path mean: Q$-$D & 0.181 & 0.077 to 0.280 & 0.004 & Higher error\\
+$\sigma=0.1$ & EXT & vs path mean: Q$-$Q0 & 0.050 & $-$0.126 to 0.192 & 0.616 & Inconclusive\\
 $\sigma=0.1$ & EXT & vs path mean: L$-$D & $-$0.008 & $-$0.026 to 0.008 & -- & Descriptive\\
 $\sigma=0.3$ & INT & vs deterministic: Q$-$TR & $-$0.000 & $-$0.155 to 0.132 & 1.000 & Inconclusive\\
-$\sigma=0.3$ & INT & vs deterministic: Q$-$D & 0.167 & $-$0.039 to 0.364 & 0.304 & Inconclusive\\
+$\sigma=0.3$ & INT & vs deterministic: Q$-$D & 0.167 & $-$0.039 to 0.364 & 0.322 & Inconclusive\\
 $\sigma=0.3$ & INT & vs deterministic: Q$-$Q0 & 0.016 & $-$0.111 to 0.142 & 1.000 & Inconclusive\\
 $\sigma=0.3$ & INT & vs deterministic: L$-$D & $-$0.007 & $-$0.103 to 0.055 & -- & Descriptive\\
 $\sigma=0.3$ & INT & vs path mean: Q$-$TR & 0.024 & $-$0.100 to 0.139 & 1.000 & Inconclusive\\
-$\sigma=0.3$ & INT & vs path mean: Q$-$D & 0.148 & $-$0.022 to 0.346 & 0.312 & Inconclusive\\
+$\sigma=0.3$ & INT & vs path mean: Q$-$D & 0.148 & $-$0.022 to 0.346 & 0.261 & Inconclusive\\
 $\sigma=0.3$ & INT & vs path mean: Q$-$Q0 & 0.024 & $-$0.066 to 0.144 & 1.000 & Inconclusive\\
 $\sigma=0.3$ & INT & vs path mean: L$-$D & $-$0.013 & $-$0.081 to 0.022 & -- & Descriptive\\
 $\sigma=0.3$ & EXT & vs deterministic: Q$-$TR & $-$0.031 & $-$0.134 to 0.106 & 1.000 & Inconclusive\\
@@ -281,12 +281,12 @@ $\sigma=0.3$ & EXT & vs path mean: L$-$D & 0.001 & $-$0.055 to 0.054 & -- & Desc
 \caption*{Table \thetable\ (continued)}\\
 \toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
-Deterministic & INT & Q$-$TR & 0.026 & $-$0.009 to 0.085 & 0.418 & Inconclusive\\
-Deterministic & INT & Q$-$D & 0.041 & 0.008 to 0.100 & 0.214 & Inconclusive\\
-Deterministic & INT & Q$-$Q0 & 0.041 & 0.008 to 0.099 & 0.214 & Inconclusive\\
-Deterministic & EXT & Q$-$TR & 0.058 & $-$0.104 to 0.213 & 0.482 & Inconclusive\\
+Deterministic & INT & Q$-$TR & 0.026 & $-$0.009 to 0.085 & 0.429 & Inconclusive\\
+Deterministic & INT & Q$-$D & 0.041 & 0.008 to 0.100 & $<$0.001 & Higher error\\
+Deterministic & INT & Q$-$Q0 & 0.041 & 0.008 to 0.099 & $<$0.001 & Higher error\\
+Deterministic & EXT & Q$-$TR & 0.058 & $-$0.104 to 0.213 & 0.485 & Inconclusive\\
 Deterministic & EXT & Q$-$D & 0.341 & 0.223 to 0.461 & $<$0.001 & Higher error\\
-Deterministic & EXT & Q$-$Q0 & 0.177 & 0.016 to 0.328 & 0.051 & Inconclusive\\
+Deterministic & EXT & Q$-$Q0 & 0.177 & 0.016 to 0.328 & 0.066 & Inconclusive\\
 \end{longtable}
 
 \begin{longtable}{@{}lllrrrl@{}}
@@ -399,25 +399,25 @@ $\sigma=0.1$ & INT & Protocol & Q$-$D & 0.006 & $-$0.027 to 0.037 & 1.000 & 0.04
 $\sigma=0.1$ & INT & Protocol & Q$-$Q0 & 0.011 & $-$0.025 to 0.048 & 1.000 & 0.052 & Inconclusive\\
 $\sigma=0.1$ & INT & Amendment & QF$-$TR & 0.122 & 0.071 to 0.171 & $<$0.001 & 0.072 & Higher error\\
 $\sigma=0.1$ & INT & Amendment & QF$-$D & 0.117 & 0.067 to 0.165 & $<$0.001 & 0.070 & Higher error\\
-$\sigma=0.1$ & INT & Amendment & QF$-$QF0 & 0.073 & 0.015 to 0.136 & 0.017 & 0.086 & Higher error\\
-$\sigma=0.1$ & EXT & Protocol & Q$-$TR & 0.100 & 0.006 to 0.203 & 0.097 & 0.141 & Inconclusive\\
+$\sigma=0.1$ & INT & Amendment & QF$-$QF0 & 0.073 & 0.015 to 0.136 & 0.016 & 0.086 & Higher error\\
+$\sigma=0.1$ & EXT & Protocol & Q$-$TR & 0.100 & 0.006 to 0.203 & 0.075 & 0.141 & Inconclusive\\
 $\sigma=0.1$ & EXT & Protocol & Q$-$D & 0.157 & 0.089 to 0.240 & $<$0.001 & 0.108 & Higher error\\
-$\sigma=0.1$ & EXT & Protocol & Q$-$Q0 & 0.105 & $-$0.012 to 0.206 & 0.097 & 0.156 & Inconclusive\\
-$\sigma=0.1$ & EXT & Amendment & QF$-$TR & 0.104 & 0.040 to 0.171 & 0.006 & 0.094 & Higher error\\
+$\sigma=0.1$ & EXT & Protocol & Q$-$Q0 & 0.105 & $-$0.012 to 0.206 & 0.075 & 0.156 & Inconclusive\\
+$\sigma=0.1$ & EXT & Amendment & QF$-$TR & 0.104 & 0.040 to 0.171 & 0.002 & 0.094 & Higher error\\
 $\sigma=0.1$ & EXT & Amendment & QF$-$D & 0.162 & 0.093 to 0.231 & $<$0.001 & 0.099 & Higher error\\
-$\sigma=0.1$ & EXT & Amendment & QF$-$QF0 & $-$0.005 & $-$0.098 to 0.083 & 0.906 & 0.129 & Inconclusive\\
-$\sigma=0.3$ & INT & Protocol & Q$-$TR & 0.017 & $-$0.010 to 0.047 & 0.473 & 0.041 & Inconclusive\\
-$\sigma=0.3$ & INT & Protocol & Q$-$D & 0.006 & $-$0.025 to 0.037 & 0.670 & 0.044 & Inconclusive\\
-$\sigma=0.3$ & INT & Protocol & Q$-$Q0 & 0.028 & $-$0.002 to 0.059 & 0.208 & 0.043 & Inconclusive\\
-$\sigma=0.3$ & INT & Amendment & QF$-$TR & 0.018 & $-$0.009 to 0.045 & 0.556 & 0.038 & Inconclusive\\
+$\sigma=0.1$ & EXT & Amendment & QF$-$QF0 & $-$0.005 & $-$0.098 to 0.083 & 0.934 & 0.129 & Inconclusive\\
+$\sigma=0.3$ & INT & Protocol & Q$-$TR & 0.017 & $-$0.010 to 0.047 & 0.470 & 0.041 & Inconclusive\\
+$\sigma=0.3$ & INT & Protocol & Q$-$D & 0.006 & $-$0.025 to 0.037 & 0.676 & 0.044 & Inconclusive\\
+$\sigma=0.3$ & INT & Protocol & Q$-$Q0 & 0.028 & $-$0.002 to 0.059 & 0.196 & 0.043 & Inconclusive\\
+$\sigma=0.3$ & INT & Amendment & QF$-$TR & 0.018 & $-$0.009 to 0.045 & 0.562 & 0.038 & Inconclusive\\
 $\sigma=0.3$ & INT & Amendment & QF$-$D & 0.007 & $-$0.025 to 0.039 & 1.000 & 0.045 & Inconclusive\\
 $\sigma=0.3$ & INT & Amendment & QF$-$QF0 & $-$0.017 & $-$0.082 to 0.031 & 1.000 & 0.081 & Inconclusive\\
-$\sigma=0.3$ & EXT & Protocol & Q$-$TR & $-$0.010 & $-$0.038 to 0.016 & 0.872 & 0.039 & Inconclusive\\
-$\sigma=0.3$ & EXT & Protocol & Q$-$D & 0.005 & $-$0.018 to 0.029 & 0.872 & 0.034 & Inconclusive\\
-$\sigma=0.3$ & EXT & Protocol & Q$-$Q0 & $-$0.023 & $-$0.059 to 0.005 & 0.376 & 0.045 & Inconclusive\\
-$\sigma=0.3$ & EXT & Amendment & QF$-$TR & 0.017 & $-$0.008 to 0.041 & 0.286 & 0.034 & Inconclusive\\
-$\sigma=0.3$ & EXT & Amendment & QF$-$D & 0.033 & 0.002 to 0.063 & 0.110 & 0.043 & Inconclusive\\
-$\sigma=0.3$ & EXT & Amendment & QF$-$QF0 & $-$0.027 & $-$0.068 to 0.007 & 0.286 & 0.054 & Inconclusive\\
+$\sigma=0.3$ & EXT & Protocol & Q$-$TR & $-$0.010 & $-$0.038 to 0.016 & 0.865 & 0.039 & Inconclusive\\
+$\sigma=0.3$ & EXT & Protocol & Q$-$D & 0.005 & $-$0.018 to 0.029 & 0.865 & 0.034 & Inconclusive\\
+$\sigma=0.3$ & EXT & Protocol & Q$-$Q0 & $-$0.023 & $-$0.059 to 0.005 & 0.297 & 0.045 & Inconclusive\\
+$\sigma=0.3$ & EXT & Amendment & QF$-$TR & 0.017 & $-$0.008 to 0.041 & 0.264 & 0.034 & Inconclusive\\
+$\sigma=0.3$ & EXT & Amendment & QF$-$D & 0.033 & 0.002 to 0.063 & 0.125 & 0.043 & Inconclusive\\
+$\sigma=0.3$ & EXT & Amendment & QF$-$QF0 & $-$0.027 & $-$0.068 to 0.007 & 0.264 & 0.054 & Inconclusive\\
 \end{longtable}\endgroup
 
 \begingroup\setlength{\tabcolsep}{3.5pt}\begin{longtable}{@{}lllllrccl@{}}
@@ -431,37 +431,37 @@ Without $E$ & $\sigma=0.1$ & INT & Protocol & Q$-$D & 0.000 & $-$0.037 to 0.036 
 Without $E$ & $\sigma=0.1$ & INT & Protocol & Q$-$Q0 & 0.010 & $-$0.030 to 0.053 & 1.000 & Inconclusive\\
 Without $E$ & $\sigma=0.1$ & INT & Amendment & QF$-$TR & 0.132 & 0.070 to 0.191 & $<$0.001 & Higher error\\
 Without $E$ & $\sigma=0.1$ & INT & Amendment & QF$-$D & 0.124 & 0.064 to 0.176 & $<$0.001 & Higher error\\
-Without $E$ & $\sigma=0.1$ & INT & Amendment & QF$-$QF0 & 0.083 & 0.010 to 0.157 & 0.026 & Higher error\\
-Without $E$ & $\sigma=0.1$ & EXT & Protocol & Q$-$TR & 0.082 & $-$0.012 to 0.186 & 0.203 & Inconclusive\\
-Without $E$ & $\sigma=0.1$ & EXT & Protocol & Q$-$D & 0.126 & 0.052 to 0.214 & 0.011 & Higher error\\
-Without $E$ & $\sigma=0.1$ & EXT & Protocol & Q$-$Q0 & 0.082 & $-$0.029 to 0.189 & 0.203 & Inconclusive\\
-Without $E$ & $\sigma=0.1$ & EXT & Amendment & QF$-$TR & 0.083 & 0.022 to 0.151 & 0.026 & Higher error\\
+Without $E$ & $\sigma=0.1$ & INT & Amendment & QF$-$QF0 & 0.083 & 0.010 to 0.157 & 0.025 & Higher error\\
+Without $E$ & $\sigma=0.1$ & EXT & Protocol & Q$-$TR & 0.082 & $-$0.012 to 0.186 & 0.186 & Inconclusive\\
+Without $E$ & $\sigma=0.1$ & EXT & Protocol & Q$-$D & 0.126 & 0.052 to 0.214 & 0.002 & Higher error\\
+Without $E$ & $\sigma=0.1$ & EXT & Protocol & Q$-$Q0 & 0.082 & $-$0.029 to 0.189 & 0.186 & Inconclusive\\
+Without $E$ & $\sigma=0.1$ & EXT & Amendment & QF$-$TR & 0.083 & 0.022 to 0.151 & 0.015 & Higher error\\
 Without $E$ & $\sigma=0.1$ & EXT & Amendment & QF$-$D & 0.127 & 0.056 to 0.200 & $<$0.001 & Higher error\\
-Without $E$ & $\sigma=0.1$ & EXT & Amendment & QF$-$QF0 & $-$0.022 & $-$0.112 to 0.061 & 0.623 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & INT & Protocol & Q$-$TR & 0.021 & $-$0.012 to 0.055 & 0.423 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & INT & Protocol & Q$-$D & 0.010 & $-$0.028 to 0.046 & 0.558 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & INT & Protocol & Q$-$Q0 & 0.034 & $-$0.000 to 0.068 & 0.157 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & INT & Amendment & QF$-$TR & 0.019 & $-$0.013 to 0.050 & 0.696 & Inconclusive\\
+Without $E$ & $\sigma=0.1$ & EXT & Amendment & QF$-$QF0 & $-$0.022 & $-$0.112 to 0.061 & 0.644 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & INT & Protocol & Q$-$TR & 0.021 & $-$0.012 to 0.055 & 0.416 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & INT & Protocol & Q$-$D & 0.010 & $-$0.028 to 0.046 & 0.557 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & INT & Protocol & Q$-$Q0 & 0.034 & $-$0.000 to 0.068 & 0.152 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & INT & Amendment & QF$-$TR & 0.019 & $-$0.013 to 0.050 & 0.698 & Inconclusive\\
 Without $E$ & $\sigma=0.3$ & INT & Amendment & QF$-$D & 0.008 & $-$0.028 to 0.043 & 1.000 & Inconclusive\\
 Without $E$ & $\sigma=0.3$ & INT & Amendment & QF$-$QF0 & $-$0.016 & $-$0.085 to 0.032 & 1.000 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & EXT & Protocol & Q$-$TR & $-$0.013 & $-$0.046 to 0.019 & 0.780 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & EXT & Protocol & Q$-$D & 0.003 & $-$0.027 to 0.031 & 0.858 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & EXT & Protocol & Q$-$Q0 & $-$0.028 & $-$0.068 to 0.005 & 0.343 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & EXT & Amendment & QF$-$TR & 0.011 & $-$0.019 to 0.040 & 0.422 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & EXT & Amendment & QF$-$D & 0.027 & $-$0.010 to 0.062 & 0.393 & Inconclusive\\
-Without $E$ & $\sigma=0.3$ & EXT & Amendment & QF$-$QF0 & $-$0.030 & $-$0.079 to 0.010 & 0.393 & Inconclusive\\
-$E$ alone & $\sigma=0.1$ & INT & Protocol & Q$-$TR & 0.022 & $-$0.012 to 0.056 & 0.413 & Inconclusive\\
-$E$ alone & $\sigma=0.1$ & INT & Protocol & Q$-$D & 0.029 & $-$0.004 to 0.066 & 0.295 & Inconclusive\\
-$E$ alone & $\sigma=0.1$ & INT & Protocol & Q$-$Q0 & 0.017 & $-$0.015 to 0.051 & 0.413 & Inconclusive\\
-$E$ alone & $\sigma=0.1$ & INT & Amendment & QF$-$TR & 0.082 & 0.039 to 0.128 & 0.002 & Higher error\\
-$E$ alone & $\sigma=0.1$ & INT & Amendment & QF$-$D & 0.089 & 0.046 to 0.138 & 0.002 & Higher error\\
-$E$ alone & $\sigma=0.1$ & INT & Amendment & QF$-$QF0 & 0.035 & $-$0.029 to 0.097 & 0.253 & Inconclusive\\
-$E$ alone & $\sigma=0.1$ & EXT & Protocol & Q$-$TR & 0.170 & 0.060 to 0.285 & 0.007 & Higher error\\
+Without $E$ & $\sigma=0.3$ & EXT & Protocol & Q$-$TR & $-$0.013 & $-$0.046 to 0.019 & 0.787 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & EXT & Protocol & Q$-$D & 0.003 & $-$0.027 to 0.031 & 0.853 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & EXT & Protocol & Q$-$Q0 & $-$0.028 & $-$0.068 to 0.005 & 0.287 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & EXT & Amendment & QF$-$TR & 0.011 & $-$0.019 to 0.040 & 0.429 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & EXT & Amendment & QF$-$D & 0.027 & $-$0.010 to 0.062 & 0.411 & Inconclusive\\
+Without $E$ & $\sigma=0.3$ & EXT & Amendment & QF$-$QF0 & $-$0.030 & $-$0.079 to 0.010 & 0.411 & Inconclusive\\
+$E$ alone & $\sigma=0.1$ & INT & Protocol & Q$-$TR & 0.022 & $-$0.012 to 0.056 & 0.405 & Inconclusive\\
+$E$ alone & $\sigma=0.1$ & INT & Protocol & Q$-$D & 0.029 & $-$0.004 to 0.066 & 0.253 & Inconclusive\\
+$E$ alone & $\sigma=0.1$ & INT & Protocol & Q$-$Q0 & 0.017 & $-$0.015 to 0.051 & 0.405 & Inconclusive\\
+$E$ alone & $\sigma=0.1$ & INT & Amendment & QF$-$TR & 0.082 & 0.039 to 0.128 & 0.001 & Higher error\\
+$E$ alone & $\sigma=0.1$ & INT & Amendment & QF$-$D & 0.089 & 0.046 to 0.138 & $<$0.001 & Higher error\\
+$E$ alone & $\sigma=0.1$ & INT & Amendment & QF$-$QF0 & 0.035 & $-$0.029 to 0.097 & 0.244 & Inconclusive\\
+$E$ alone & $\sigma=0.1$ & EXT & Protocol & Q$-$TR & 0.170 & 0.060 to 0.285 & 0.006 & Higher error\\
 $E$ alone & $\sigma=0.1$ & EXT & Protocol & Q$-$D & 0.282 & 0.186 to 0.383 & $<$0.001 & Higher error\\
-$E$ alone & $\sigma=0.1$ & EXT & Protocol & Q$-$Q0 & 0.195 & 0.045 to 0.327 & 0.007 & Higher error\\
+$E$ alone & $\sigma=0.1$ & EXT & Protocol & Q$-$Q0 & 0.195 & 0.045 to 0.327 & 0.009 & Higher error\\
 $E$ alone & $\sigma=0.1$ & EXT & Amendment & QF$-$TR & 0.189 & 0.101 to 0.270 & $<$0.001 & Higher error\\
 $E$ alone & $\sigma=0.1$ & EXT & Amendment & QF$-$D & 0.301 & 0.209 to 0.395 & $<$0.001 & Higher error\\
-$E$ alone & $\sigma=0.1$ & EXT & Amendment & QF$-$QF0 & 0.059 & $-$0.057 to 0.175 & 0.332 & Inconclusive\\
+$E$ alone & $\sigma=0.1$ & EXT & Amendment & QF$-$QF0 & 0.059 & $-$0.057 to 0.175 & 0.329 & Inconclusive\\
 $E$ alone & $\sigma=0.3$ & INT & Protocol & Q$-$TR & 0.002 & $-$0.030 to 0.037 & 1.000 & Inconclusive\\
 $E$ alone & $\sigma=0.3$ & INT & Protocol & Q$-$D & $-$0.008 & $-$0.055 to 0.042 & 1.000 & Inconclusive\\
 $E$ alone & $\sigma=0.3$ & INT & Protocol & Q$-$Q0 & 0.004 & $-$0.035 to 0.040 & 1.000 & Inconclusive\\
@@ -471,23 +471,71 @@ $E$ alone & $\sigma=0.3$ & INT & Amendment & QF$-$QF0 & $-$0.019 & $-$0.108 to 0
 $E$ alone & $\sigma=0.3$ & EXT & Protocol & Q$-$TR & 0.002 & $-$0.048 to 0.041 & 1.000 & Inconclusive\\
 $E$ alone & $\sigma=0.3$ & EXT & Protocol & Q$-$D & 0.017 & $-$0.026 to 0.060 & 1.000 & Inconclusive\\
 $E$ alone & $\sigma=0.3$ & EXT & Protocol & Q$-$Q0 & $-$0.005 & $-$0.058 to 0.041 & 1.000 & Inconclusive\\
-$E$ alone & $\sigma=0.3$ & EXT & Amendment & QF$-$TR & 0.040 & $-$0.012 to 0.097 & 0.247 & Inconclusive\\
-$E$ alone & $\sigma=0.3$ & EXT & Amendment & QF$-$D & 0.056 & $-$0.006 to 0.117 & 0.228 & Inconclusive\\
-$E$ alone & $\sigma=0.3$ & EXT & Amendment & QF$-$QF0 & $-$0.018 & $-$0.072 to 0.041 & 0.484 & Inconclusive\\
+$E$ alone & $\sigma=0.3$ & EXT & Amendment & QF$-$TR & 0.040 & $-$0.012 to 0.097 & 0.231 & Inconclusive\\
+$E$ alone & $\sigma=0.3$ & EXT & Amendment & QF$-$D & 0.056 & $-$0.006 to 0.117 & 0.224 & Inconclusive\\
+$E$ alone & $\sigma=0.3$ & EXT & Amendment & QF$-$QF0 & $-$0.018 & $-$0.072 to 0.041 & 0.474 & Inconclusive\\
 \end{longtable}\endgroup
 
 \begin{longtable}{@{}llrcrll@{}}
-\caption{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: rule of Section 4.4 of the main text; protocol rule: 95\% interval alone.}\label{s:qs}\\
+\caption{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; protocol rule: 95\% interval alone.}\label{s:qs}\\
 \toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endfirsthead
 \caption*{Table \thetable\ (continued)}\\
 \toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
-INT & QS$-$D & 0.040 & 0.025 to 0.063 & 0.003 & Higher error & Higher error\\
-INT & QS$-$TR & 0.025 & 0.008 to 0.048 & 0.030 & Higher error & Higher error\\
-INT & QS$-$Q & 0.005 & $-$0.003 to 0.012 & 0.277 & Inconclusive & Inconclusive\\
+INT & QS$-$D & 0.040 & 0.025 to 0.063 & $<$0.001 & Higher error & Higher error\\
+INT & QS$-$TR & 0.025 & 0.008 to 0.048 & 0.003 & Higher error & Higher error\\
+INT & QS$-$Q & 0.005 & $-$0.003 to 0.012 & 0.278 & Inconclusive & Inconclusive\\
 EXT & QS$-$D & 0.375 & 0.265 to 0.479 & $<$0.001 & Higher error & Higher error\\
-EXT & QS$-$TR & 0.092 & $-$0.100 to 0.280 & 0.701 & Inconclusive & Inconclusive\\
-EXT & QS$-$Q & 0.031 & $-$0.111 to 0.168 & 0.701 & Inconclusive & Inconclusive\\
+EXT & QS$-$TR & 0.092 & $-$0.100 to 0.280 & 0.694 & Inconclusive & Inconclusive\\
+EXT & QS$-$Q & 0.031 & $-$0.111 to 0.168 & 0.694 & Inconclusive & Inconclusive\\
+\end{longtable}
+
+\begin{longtable}{@{}llrcrll@{}}
+\caption{Positive control for the spectral check: periodically forced model, deterministic data (post hoc, plan written before the runs; ten seeds). Each compartment is a sinusoid whose frequency lies inside the spectrum of Q and outside that of Q0. Holm correction over three contrasts within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; protocol rule: 95\% interval alone.}\label{s:osc}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+INT & Q$-$D & $-$0.433 & $-$0.547 to $-$0.273 & $<$0.001 & Lower error & Lower error\\
+INT & Q$-$Q0 & $-$0.012 & $-$0.029 to 0.005 & 0.180 & Inconclusive & Inconclusive\\
+INT & Q$-$TR & $-$0.046 & $-$0.083 to $-$0.014 & 0.003 & Lower error & Lower error\\
+EXT & Q$-$D & $-$0.060 & $-$0.124 to 0.005 & 0.073 & Inconclusive & Inconclusive\\
+EXT & Q$-$Q0 & $-$0.215 & $-$0.272 to $-$0.158 & $<$0.001 & Lower error & Lower error\\
+EXT & Q$-$TR & $-$0.223 & $-$0.306 to $-$0.118 & $<$0.001 & Lower error & Lower error\\
+\midrule\multicolumn{7}{@{}l}{Mean test NRMSE (training $R^2$; share of runs at the epoch cap; median best epoch)}\\
+EXT & D & 0.436 & \multicolumn{4}{l}{(-0.326; 0.0; 60)}\\
+EXT & Q & 0.376 & \multicolumn{4}{l}{(0.950; 0.5; 3611)}\\
+EXT & Q0 & 0.591 & \multicolumn{4}{l}{(0.760; 0.5; 4114)}\\
+EXT & TR & 0.599 & \multicolumn{4}{l}{(0.864; 0.6; 4593)}\\
+INT & D & 0.497 & \multicolumn{4}{l}{(0.674; 0.1; 592)}\\
+INT & Q & 0.064 & \multicolumn{4}{l}{(0.999; 0.9; 4996)}\\
+INT & Q0 & 0.075 & \multicolumn{4}{l}{(0.998; 0.4; 3232)}\\
+INT & TR & 0.110 & \multicolumn{4}{l}{(0.999; 0.7; 4968)}\\
+\end{longtable}
+
+\begin{longtable}{@{}llrcrll@{}}
+\caption{Longer training: cap of 20,000 epochs instead of 5,000, deterministic data (post hoc, plan written before the runs; ten seeds). Holm correction over four contrasts within each split. Verdicts as in Table S17.}\label{s:long}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+INT & Q$-$D & 0.037 & 0.021 to 0.058 & $<$0.001 & Higher error & Higher error\\
+INT & Q$-$TR & 0.022 & 0.007 to 0.041 & 0.002 & Higher error & Higher error\\
+INT & QF$-$D & 0.247 & 0.123 to 0.372 & $<$0.001 & Higher error & Higher error\\
+INT & QF$-$TR & 0.232 & 0.110 to 0.358 & $<$0.001 & Higher error & Higher error\\
+EXT & Q$-$D & 0.315 & 0.236 to 0.396 & $<$0.001 & Higher error & Higher error\\
+EXT & Q$-$TR & 0.044 & $-$0.108 to 0.183 & 0.541 & Inconclusive & Inconclusive\\
+EXT & QF$-$D & 0.541 & 0.426 to 0.668 & $<$0.001 & Higher error & Higher error\\
+EXT & QF$-$TR & 0.270 & 0.094 to 0.429 & 0.009 & Higher error & Higher error\\
+\midrule\multicolumn{7}{@{}l}{Mean test NRMSE (training $R^2$; share of runs at the epoch cap; median best epoch)}\\
+EXT & D & 0.029 & \multicolumn{4}{l}{(1.000; 0.5; 15274; change from 5,000 epochs $-$0.008)}\\
+EXT & Q & 0.344 & \multicolumn{4}{l}{(0.978; 0.5; 16130; change from 5,000 epochs $-$0.036)}\\
+EXT & QF & 0.570 & \multicolumn{4}{l}{(0.998; 0.4; 8401; change from 5,000 epochs $-$0.007)}\\
+EXT & TR & 0.300 & \multicolumn{4}{l}{(1.000; 0.6; 19960; change from 5,000 epochs $-$0.019)}\\
+INT & D & 0.006 & \multicolumn{4}{l}{(0.999; 0.0; 2617; change from 5,000 epochs $-$0.001)}\\
+INT & Q & 0.043 & \multicolumn{4}{l}{(0.990; 0.0; 1298; change from 5,000 epochs $-$0.000)}\\
+INT & QF & 0.253 & \multicolumn{4}{l}{(0.987; 0.1; 1834; change from 5,000 epochs $-$0.011)}\\
+INT & TR & 0.021 & \multicolumn{4}{l}{(0.999; 0.0; 1472; change from 5,000 epochs $-$0.001)}\\
 \end{longtable}
 
 \end{document}

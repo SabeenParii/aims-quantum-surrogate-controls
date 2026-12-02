@@ -3,38 +3,46 @@
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{llllrcrl}\toprule
 Check & Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule
-Second initial state & Deterministic & INT & Q$-$D & 0.032 & 0.019 to 0.052 & 0.007 & Higher error\\
+Second initial state & Deterministic & INT & Q$-$D & 0.032 & 0.019 to 0.052 & $<$0.001 & Higher error\\
  & Deterministic & EXT & Q$-$D & 0.319 & 0.231 to 0.410 & $<$0.001 & Higher error\\
 \addlinespace
-Linear layer L & Deterministic & INT & L$-$D & $-$0.002 & $-$0.004 to 0.001 & 0.274 & Equivalent\\
- & Deterministic & EXT & L$-$D & $-$0.002 & $-$0.004 to $-$0.001 & 0.003 & Lower error\\
+Linear layer L & Deterministic & INT & L$-$D & $-$0.002 & $-$0.004 to 0.001 & 0.267 & Equivalent\\
+ & Deterministic & EXT & L$-$D & $-$0.002 & $-$0.004 to $-$0.001 & $<$0.001 & Lower error\\
 \addlinespace
-Learning rate chosen & Deterministic & INT & Q$-$D & 0.041 & 0.008 to 0.100 & 0.214 & Inconclusive\\
+Learning rate chosen & Deterministic & INT & Q$-$D & 0.041 & 0.008 to 0.100 & $<$0.001 & Higher error\\
  & Deterministic & EXT & Q$-$D & 0.341 & 0.223 to 0.461 & $<$0.001 & Higher error\\
 \addlinespace
-Linear output & Deterministic & INT & Q$-$D & 0.035 & 0.017 to 0.060 & 0.020 & Higher error\\
+Linear output & Deterministic & INT & Q$-$D & 0.035 & 0.017 to 0.060 & $<$0.001 & Higher error\\
  & Deterministic & EXT & Q$-$D & 0.445 & 0.338 to 0.549 & $<$0.001 & Higher error\\
 \addlinespace
-Fixed frequencies, TRF & Deterministic & INT & TRF$-$D & 0.043 & 0.020 to 0.071 & 0.009 & Higher error\\
+Fixed frequencies, TRF & Deterministic & INT & TRF$-$D & 0.043 & 0.020 to 0.071 & $<$0.001 & Higher error\\
  & Deterministic & EXT & TRF$-$D & 0.113 & 0.074 to 0.158 & $<$0.001 & Higher error\\
- & Deterministic & INT & Q$-$TRF & $-$0.008 & $-$0.038 to 0.024 & 0.636 & Inconclusive\\
+ & Deterministic & INT & Q$-$TRF & $-$0.008 & $-$0.038 to 0.024 & 0.628 & Inconclusive\\
  & Deterministic & EXT & Q$-$TRF & 0.230 & 0.130 to 0.324 & $<$0.001 & Higher error\\
- & Deterministic & INT & Q0$-$TRF & $-$0.039 & $-$0.065 to $-$0.016 & 0.009 & Lower error\\
- & Deterministic & EXT & Q0$-$TRF & 0.050 & $-$0.052 to 0.175 & 0.400 & Inconclusive\\
+ & Deterministic & INT & Q0$-$TRF & $-$0.039 & $-$0.065 to $-$0.016 & $<$0.001 & Lower error\\
+ & Deterministic & EXT & Q0$-$TRF & 0.050 & $-$0.052 to 0.175 & 0.418 & Inconclusive\\
 \addlinespace
-Deterministic target & $\sigma=0.1$ & INT & Q$-$D & 0.086 & $-$0.001 to 0.167 & 0.139 & Inconclusive\\
- & $\sigma=0.1$ & EXT & Q$-$D & 0.184 & 0.075 to 0.286 & 0.006 & Higher error\\
- & $\sigma=0.3$ & INT & Q$-$D & 0.167 & $-$0.039 to 0.364 & 0.304 & Inconclusive\\
+Deterministic target & $\sigma=0.1$ & INT & Q$-$D & 0.086 & $-$0.001 to 0.167 & 0.158 & Inconclusive\\
+ & $\sigma=0.1$ & EXT & Q$-$D & 0.184 & 0.075 to 0.286 & 0.007 & Higher error\\
+ & $\sigma=0.3$ & INT & Q$-$D & 0.167 & $-$0.039 to 0.364 & 0.322 & Inconclusive\\
  & $\sigma=0.3$ & EXT & Q$-$D & 0.028 & $-$0.075 to 0.138 & 1.000 & Inconclusive\\
 \addlinespace
 20 paths per noise level & $\sigma=0.1$ & INT & Q$-$D & 0.006 & $-$0.027 to 0.037 & 1.000 & Inconclusive\\
  & $\sigma=0.1$ & EXT & Q$-$D & 0.157 & 0.089 to 0.240 & $<$0.001 & Higher error\\
- & $\sigma=0.3$ & INT & Q$-$D & 0.006 & $-$0.025 to 0.037 & 0.670 & Inconclusive\\
- & $\sigma=0.3$ & EXT & Q$-$D & 0.005 & $-$0.018 to 0.029 & 0.872 & Inconclusive\\
+ & $\sigma=0.3$ & INT & Q$-$D & 0.006 & $-$0.025 to 0.037 & 0.676 & Inconclusive\\
+ & $\sigma=0.3$ & EXT & Q$-$D & 0.005 & $-$0.018 to 0.029 & 0.865 & Inconclusive\\
 \addlinespace
-Trainable scaling QS & Deterministic & INT & QS$-$D & 0.040 & 0.025 to 0.063 & 0.003 & Higher error\\
+Trainable scaling QS & Deterministic & INT & QS$-$D & 0.040 & 0.025 to 0.063 & $<$0.001 & Higher error\\
  & Deterministic & EXT & QS$-$D & 0.375 & 0.265 to 0.479 & $<$0.001 & Higher error\\
- & Deterministic & INT & QS$-$Q & 0.005 & $-$0.003 to 0.012 & 0.277 & Inconclusive\\
- & Deterministic & EXT & QS$-$Q & 0.031 & $-$0.111 to 0.168 & 0.701 & Inconclusive\\
+ & Deterministic & INT & QS$-$Q & 0.005 & $-$0.003 to 0.012 & 0.278 & Inconclusive\\
+ & Deterministic & EXT & QS$-$Q & 0.031 & $-$0.111 to 0.168 & 0.694 & Inconclusive\\
+\addlinespace
+Longer training & Deterministic & INT & Q$-$D & 0.037 & 0.021 to 0.058 & $<$0.001 & Higher error\\
+ & Deterministic & EXT & Q$-$D & 0.315 & 0.236 to 0.396 & $<$0.001 & Higher error\\
+\addlinespace
+Positive control & Forced model & INT & Q$-$D & $-$0.433 & $-$0.547 to $-$0.273 & $<$0.001 & Lower error\\
+ & Forced model & EXT & Q$-$D & $-$0.060 & $-$0.124 to 0.005 & 0.073 & Inconclusive\\
+ & Forced model & INT & Q$-$Q0 & $-$0.012 & $-$0.029 to 0.005 & 0.180 & Inconclusive\\
+ & Forced model & EXT & Q$-$Q0 & $-$0.215 & $-$0.272 to $-$0.158 & $<$0.001 & Lower error\\
 \bottomrule\end{tabular}
 \end{table}

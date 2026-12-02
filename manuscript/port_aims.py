@@ -25,6 +25,8 @@ REF = {
  'landman2023': r"J. Landman, S. Thabet, C. Dalyac, H. Mhiri, E. Kashefi, Classically approximating variational quantum machine learning with random Fourier features, in {\it The Eleventh International Conference on Learning Representations (ICLR)}, 2023. Available from: \url{https://arxiv.org/abs/2210.13200}.", 'landman2023doi': None,
  'basil2025': r"D. Basilewitsch, J. F. Bravo, C. Tutschku, F. Struckmeier, Quantum neural networks in practice: a comparative study with classical models from standard data sets to industrial images, {\it Quantum Mach. Intell.}, \textbf{7} (2025), 110.", 'basil2025doi': '10.1007/s42484-025-00336-7',
  'fulton2026': r"C. P. Fulton, I. Tsapara, L. V. Fulton, Classical SU(2) models match or exceed shallow variational quantum circuits on vision benchmarks, {\it Quantum Mach. Intell.}, \textbf{8} (2026), 93.", 'fulton2026doi': '10.1007/s42484-026-00430-4',
+ 'casas2023': r"B. Casas, A. Cervera-Lierta, Multidimensional Fourier series with quantum circuits, {\it Phys. Rev. A}, \textbf{107} (2023), 062612.", 'casas2023doi': '10.1103/PhysRevA.107.062612',
+ 'angrisani2025': r"A. Angrisani, A. Schmidhuber, M. S. Rudolph, M. Cerezo, Z. Holmes, H.-Y. Huang, Classically estimating observables of noiseless quantum circuits, {\it Phys. Rev. Lett.}, \textbf{135} (2025), 170602.", 'angrisani2025doi': '10.1103/lh6x-7rc3',
  'kiani2026': r"A. Kiani, Variational quantum circuits versus matched classical models for predicting chest radiograph findings from admission electrocardiograms and laboratory tests, {\it Intell.-Based Med.}, \textbf{16} (2026), 100534.", 'kiani2026doi': '10.1016/j.ibmed.2026.100534',
  'petzold1983': r"L. Petzold, Automatic selection of methods for solving stiff and nonstiff systems of ordinary differential equations, {\it SIAM J. Sci. Stat. Comput.}, \textbf{4} (1983), 136--148.", 'petzold1983doi': '10.1137/0904010',
  'higham2001': r"D. J. Higham, An algorithmic introduction to numerical simulation of stochastic differential equations, {\it SIAM Rev.}, \textbf{43} (2001), 525--546.", 'higham2001doi': '10.1137/S0036144500378302',
@@ -48,14 +50,15 @@ for k in order:
     d = REF[k + 'doi']
     bib.append(f"\\bibitem{{{k}}}" + (f"[{d}]" if d else '') + "\n" + REF[k] + (f" \\doilink{{https://doi.org/{d}}}" if d else ''))
 abbr = (r"\section*{Abbreviations}" "\n"
-        r"CNOT: controlled-NOT gate; D: dense tanh feature layer; EXT: extrapolation split; "
+        r"ADEMP: aims, data-generating mechanisms, estimands, methods and performance measures; CNOT: controlled-NOT gate; D: dense tanh feature layer; EXT: extrapolation split; "
         r"HQNN: hybrid quantum neural network; INT: interpolation split; L: linear feature layer; NRMSE: normalized root mean squared error; "
         r"Q: standard data re-uploading circuit with five qubits; Q0: Q without CNOT gates; QF: exact published circuit; "
-        r"QF0: QF without CNOT gates; SDE: stochastic differential equation; "
-        r"TR: trigonometric feature layer." "\n\n")
+        r"MC SE: Monte Carlo standard error; QF0: QF without CNOT gates; QS: Q with trainable input scaling; RE: random effects; SDE: stochastic differential equation; "
+        r"TR: trigonometric feature layer; TRF: trigonometric feature layer with fixed frequencies." "\n\n")
 tex = r"""\documentclass{aims}
 \usepackage{txfonts}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage{url}
 \usepackage{lineno}
 \linenumbers
@@ -73,11 +76,6 @@ tex = r"""\documentclass{aims}
 \numberwithin{equation}{section}
 \makeatletter\@ifundefined{proposition}{\newtheorem{proposition}{Proposition}[section]}{}\makeatother
 \makeatletter\@ifundefined{corollary}{\newtheorem{corollary}[proposition]{Corollary}}{}\makeatother
-\makeatletter
-\renewcommand{\@biblabel}[1]{#1\hfill \hspace{-0.2cm}}
-\makeatother
-\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
-
 \makeatletter\def\@biblabel#1{\@ifnotempty{#1}{#1\hspace{0.4em}}}\makeatother
 \begin{document}
 
@@ -99,7 +97,7 @@ tex = r"""\documentclass{aims}
 \end{abstract}
 
 \keywords{
-hybrid quantum neural network; variational quantum circuit; surrogate model; stochastic differential equations; breast cancer; cardiotoxicity; classical controls
+hybrid quantum neural network; variational quantum circuit; cardiotoxicity
 \newline
 \textbf{Mathematics Subject Classification:} 68T07, 81P68, 92C50, 60H10, 62F40}
 
@@ -134,5 +132,6 @@ The protocol, the amendment, the code, the split indices, the per-run results an
 
 \end{document}
 """
+tex = tex.replace('\\section{Discussion}', '\\FloatBarrier\n\\section{Discussion}', 1).replace('\\section{Conclusions}', '\\FloatBarrier\n\\section{Conclusions}', 1)
 open('aims/aims_main.tex', 'w').write(tex)
 print(len(order), 'references in citation order:', order)

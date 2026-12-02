@@ -5,9 +5,9 @@
 \begin{document}
 \noindent{\large\bfseries Supplementary file 2: protocol, amendment and post hoc plans}\\[4pt]
 \textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\par\medskip
-\noindent The four documents below are reproduced unchanged from the repository (https://github.com/SabeenParii/aims-quantum-surrogate-controls; Zenodo, doi:10.5281/zenodo.24728092). SHA-256 checksums of the files:\par\smallskip
-{\small\ttfamily protocol.txt: 0718dcc5d6c880c181f094b7391e9ae3a9b3f02f51122436f72427120889e024\\ protocol\_amendment1.txt: 15a75b3accf464659934dd20e2a44d7a7411c2c1791955fea11c9103e414f403\\ posthoc\_paths20\_plan.txt: 8318a148477b77d70eb9625a1aa59752d8384028d25c20b0227d1d4c569769bc\\ posthoc\_scaling\_plan.txt: 7107ba059ab514a171f43650b45c623820e08618c210fb6cd61db84a431c593e}\par\smallskip
-\noindent The protocol was committed on 1 December 2026 at 00:07 (UTC+8, commit 1524752), before any run; the amendment at 02:08 on the same day (commit fe82975), before its runs; the plan for 20 sample paths on 2 December 2026 (commit ace0a98), before its runs; and the plan for trainable input scaling on 2 December 2026 at 15:31 (commit 47eaec3), before its runs. In the plan for 20 sample paths, ``Section 4.4 of the protocol'' refers to Section 4.4 of the main text, which states the rule of the article; the protocol itself has no numbered sections.
+\noindent The documents below are reproduced unchanged from the repository (https://github.com/SabeenParii/aims-quantum-surrogate-controls; Zenodo, doi:10.5281/zenodo.24728092). SHA-256 checksums of the files:\par\smallskip
+{\small\ttfamily protocol.txt: 0718dcc5d6c880c181f094b7391e9ae3a9b3f02f51122436f72427120889e024\\ protocol\_amendment1.txt: 15a75b3accf464659934dd20e2a44d7a7411c2c1791955fea11c9103e414f403\\ posthoc\_paths20\_plan.txt: 8318a148477b77d70eb9625a1aa59752d8384028d25c20b0227d1d4c569769bc\\ posthoc\_scaling\_plan.txt: 7107ba059ab514a171f43650b45c623820e08618c210fb6cd61db84a431c593e\\ posthoc\_longtrain\_plan.txt: 077e41f13dc4b2c24301cadaffa596f3454c867cf33facca00005588a8d34a20\\ posthoc\_oscillation\_plan.txt: 6625e7398e906857791da26e4d5d69eae4b649e9595b103df756621ac0d4f1f5}\par\smallskip
+\noindent The protocol was committed on 1 December 2026 at 00:07 (UTC+8, commit 1524752), before any run; the amendment at 02:08 on the same day (commit fe82975), before its runs; the plan for 20 sample paths on 2 December 2026 at 02:51 (commit ace0a98), before its runs; the plan for trainable input scaling on 2 December 2026 at 15:31 (commit 47eaec3), before its runs; and the plans for the longer-training check and the positive control on 2 December 2026 at 21:13 (commit 95e705d), before their runs. The conjunctive decision rule, now a sensitivity analysis, was fixed after the results on 1 December 2026 at 04:39 (commit 8d4cc23); the script of that commit is reproduced in Section 7. In the plan for 20 sample paths, ``Section 4.4 of the protocol'' refers to Section 4.4 of the main text, which states the rule of the article; the protocol itself has no numbered sections.
 \section*{1. Protocol}
 \VerbatimInput[fontsize=\scriptsize]{../../protocol.txt}
 \section*{2. Amendment 1}
@@ -16,4 +16,10 @@
 \VerbatimInput[fontsize=\scriptsize]{../../posthoc_paths20_plan.txt}
 \section*{4. Post hoc plan: trainable input scaling}
 \VerbatimInput[fontsize=\scriptsize]{../../posthoc_scaling_plan.txt}
+\section*{5. Post hoc plan: longer training}
+\VerbatimInput[fontsize=\scriptsize]{../../posthoc_longtrain_plan.txt}
+\section*{6. Post hoc plan: positive control for the spectral check}
+\VerbatimInput[fontsize=\scriptsize]{../../posthoc_oscillation_plan.txt}
+\section*{7. Conjunctive decision rule fixed after the results (commit 8d4cc23, verdict\_holm.py)}
+\VerbatimInput[fontsize=\scriptsize]{verdict_holm_8d4cc23.py}
 \end{document}

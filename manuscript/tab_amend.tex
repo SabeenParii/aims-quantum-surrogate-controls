@@ -1,27 +1,26 @@
 \begin{table}[t]\centering\small
-\caption{Contrasts of the exact published circuit QF from the amendment, read as in Table~\ref{tab:contrasts}. Verdict and protocol rule as in Table~\ref{tab:contrasts}.}\label{tab:amend}
+\caption{Contrasts of the exact published circuit QF from the amendment, read as in Table~\ref{tab:contrasts}.}\label{tab:amend}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lllrcrll}\toprule
-Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule
+Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Protocol rule & Holm-adjusted\\\midrule
 Deterministic & INT & QF$-$TR & 0.242 & 0.126 to 0.363 & $<$0.001 & Higher error & Higher error\\
  & INT & QF$-$D & 0.256 & 0.144 to 0.379 & $<$0.001 & Higher error & Higher error\\
  & INT & QF$-$QF0 & 0.204 & 0.081 to 0.329 & $<$0.001 & Higher error & Higher error\\
- & EXT & QF$-$TR & 0.258 & 0.057 to 0.423 & 0.007 & Higher error & Higher error\\
+ & EXT & QF$-$TR & 0.258 & 0.057 to 0.423 & 0.014 & Higher error & Higher error\\
  & EXT & QF$-$D & 0.540 & 0.428 to 0.668 & $<$0.001 & Higher error & Higher error\\
- & EXT & QF$-$QF0 & 0.224 & 0.077 to 0.363 & 0.004 & Higher error & Higher error\\
+ & EXT & QF$-$QF0 & 0.224 & 0.077 to 0.363 & 0.006 & Higher error & Higher error\\
 \addlinespace
-$\sigma=0.1$ & INT & QF$-$TR & 0.106 & 0.028 to 0.185 & 0.018 & Higher error & Higher error\\
- & INT & QF$-$D & 0.124 & 0.043 to 0.214 & 0.016 & Higher error & Higher error\\
- & INT & QF$-$QF0 & 0.087 & 0.017 to 0.167 & 0.021 & Higher error & Higher error\\
- & EXT & QF$-$TR & 0.068 & $-$0.012 to 0.141 & 0.162 & Inconclusive & Inconclusive\\
+$\sigma=0.1$ & INT & QF$-$TR & 0.106 & 0.028 to 0.185 & 0.014 & Higher error & Higher error\\
+ & INT & QF$-$D & 0.124 & 0.043 to 0.214 & 0.005 & Higher error & Higher error\\
+ & INT & QF$-$QF0 & 0.087 & 0.017 to 0.167 & 0.014 & Higher error & Higher error\\
+ & EXT & QF$-$TR & 0.068 & $-$0.012 to 0.141 & 0.186 & Inconclusive & Inconclusive\\
  & EXT & QF$-$D & 0.160 & 0.118 to 0.215 & $<$0.001 & Higher error & Higher error\\
- & EXT & QF$-$QF0 & $-$0.038 & $-$0.144 to 0.065 & 0.470 & Inconclusive & Inconclusive\\
+ & EXT & QF$-$QF0 & $-$0.038 & $-$0.144 to 0.065 & 0.486 & Inconclusive & Inconclusive\\
 \addlinespace
-$\sigma=0.3$ & INT & QF$-$TR & 0.056 & 0.014 to 0.096 & 0.037 & Higher error & Higher error\\
- & INT & QF$-$D & 0.026 & $-$0.044 to 0.078 & 0.722 & Inconclusive & Inconclusive\\
- & INT & QF$-$QF0 & 0.000 & $-$0.084 to 0.069 & 0.991 & Inconclusive & Inconclusive\\
- & EXT & QF$-$TR & 0.016 & $-$0.023 to 0.065 & 0.403 & Inconclusive & Inconclusive\\
- & EXT & QF$-$D & 0.056 & $-$0.011 to 0.126 & 0.221 & Inconclusive & Inconclusive\\
- & EXT & QF$-$QF0 & $-$0.034 & $-$0.076 to $-$0.005 & 0.169 & Inconclusive & Lower error\\
-\bottomrule\end{tabular}
-\end{table}
+$\sigma=0.3$ & INT & QF$-$TR & 0.056 & 0.014 to 0.096 & 0.035 & Higher error & Higher error\\
+ & INT & QF$-$D & 0.026 & $-$0.044 to 0.078 & 0.676 & Inconclusive & Inconclusive\\
+ & INT & QF$-$QF0 & $-$0.000 & $-$0.084 to 0.069 & 0.975 & Inconclusive & Inconclusive\\
+ & EXT & QF$-$TR & 0.016 & $-$0.023 to 0.065 & 0.425 & Inconclusive & Inconclusive\\
+ & EXT & QF$-$D & 0.056 & $-$0.011 to 0.126 & 0.212 & Inconclusive & Inconclusive\\
+ & EXT & QF$-$QF0 & $-$0.034 & $-$0.076 to $-$0.005 & 0.071 & Lower error & Inconclusive\\
+\bottomrule\end{tabular}\end{table}

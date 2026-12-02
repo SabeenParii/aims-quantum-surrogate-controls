@@ -1,5 +1,5 @@
 """Sixth pre-submission review: one coherent inferential method (post hoc).
-The p value is obtained by inverting the percentile interval of the same bootstrap draws: p = 2 min(share of draws <= 0,
+The p value (analysis.boot_p) is obtained by inverting the percentile interval of the same bootstrap draws: p = 2 min(share of draws <= 0,
 share of draws >= 0), with the (k+1)/(B+1) correction. A 95% percentile interval excludes zero exactly when p < 0.05, so
 interval and test are dual. Holm correction of these p values gives the multiplicity-adjusted version of the protocol rule.
 The draws are regenerated with the original random numbers (SeedSequence(2026) for the prespecified family,
@@ -11,15 +11,12 @@ import pandas as pd
 import analysis as A
 
 INV = {}
-_orig = A.boot_p
+_inv = A.boot_p
 
 
 def inv_p(draws, est):
-    B = len(draws)
-    lo = (np.sum(draws <= 0) + 1) / (B + 1)
-    hi = (np.sum(draws >= 0) + 1) / (B + 1)
-    INV['last'] = float(min(1.0, 2 * min(lo, hi)))
-    return _orig(draws, est)
+    INV['last'] = _inv(draws, est)              # inverted p (analysis.boot_p)
+    return A.boot_p_centred(draws, est)         # centred p, kept for the earlier conjunctive rule
 
 
 A.boot_p = inv_p

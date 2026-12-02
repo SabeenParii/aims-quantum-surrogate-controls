@@ -11,9 +11,8 @@ _o = A.boot_p
 
 
 def bp(d, e):
-    B = len(d)
-    INV['p'] = float(min(1, 2 * min((np.sum(d <= 0) + 1) / (B + 1), (np.sum(d >= 0) + 1) / (B + 1))))
-    return _o(d, e)
+    INV['p'] = _o(d, e)
+    return A.boot_p_centred(d, e)
 
 
 A.boot_p = bp
@@ -33,10 +32,10 @@ def family(df, scen, kind, pairs, rng):
     return rs
 
 
-def levels(df):
+def levels(df, cap):
     return (df.groupby(['kind', 'model']).agg(runs=('seed', 'size'), test_nrmse=('test_macro_nrmse', 'mean'),
             test_sd=('test_macro_nrmse', 'std'), train_nrmse=('train_macro_nrmse', 'mean'), train_r2=('train_macro_r2', 'mean'),
-            at_cap=('epochs', lambda x: float(np.mean(x >= x.max()))), best_epoch=('best_epoch', 'median'),
+            at_cap=('epochs', lambda x: float(np.mean(x >= cap))), best_epoch=('best_epoch', 'median'),
             epochs=('epochs', 'median'), seconds=('seconds', 'mean')).reset_index())
 
 
@@ -47,7 +46,7 @@ rows = []
 for kind, sq in zip(('INT', 'EXT'), np.random.SeedSequence(20261205).spawn(2)):
     rows += family(O, 'osc', kind, [('Q', 'D'), ('Q', 'Q0'), ('Q', 'TR')], np.random.default_rng(sq))
 pd.DataFrame(rows).to_csv('results_osc_contrasts.csv', index=False)
-lo = levels(O); lo.to_csv('results_osc_levels.csv', index=False)
+lo = levels(O, 5000); lo.to_csv('results_osc_levels.csv', index=False)
 # longer training
 L = A.load('runs_long')
 assert len(L) == 80 and L.finite.all()
@@ -55,8 +54,7 @@ rows = []
 for kind, sq in zip(('INT', 'EXT'), np.random.SeedSequence(20261206).spawn(2)):
     rows += family(L, 'det', kind, [('Q', 'D'), ('Q', 'TR'), ('QF', 'D'), ('QF', 'TR')], np.random.default_rng(sq))
 pd.DataFrame(rows).to_csv('results_long_contrasts.csv', index=False)
-ll = levels(L)
-ll['at_cap'] = L.groupby(['kind', 'model']).epochs.apply(lambda x: float(np.mean(x >= 20000))).values
+ll = levels(L, 20000)
 base = A.load('runs')
 base = base[base.dataset == 'det']
 b = base.groupby(['kind', 'model']).agg(test5000=('test_macro_nrmse', 'mean'), at_cap5000=('epochs', lambda x: float(np.mean(x >= 5000))),
