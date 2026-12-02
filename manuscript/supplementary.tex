@@ -2,7 +2,7 @@
 
 \usepackage[margin=2cm]{geometry}
 
-\usepackage{booktabs,longtable,amsmath}
+\usepackage{booktabs,longtable,amsmath,graphicx}
 
 \renewcommand{\thetable}{S\arabic{table}}
 
@@ -10,9 +10,9 @@
 
 \begin{document}
 
-\noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]
+\noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a cardiotoxicity model}\\[6pt]
 
-All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero; the protocol rule, a 95\% interval that excludes zero, can be read from the interval column. Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S18 are post hoc.\par\medskip\footnotesize
+All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test, the primary verdict of the main text: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast verdict of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone. Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S25 are post hoc.\par\medskip\footnotesize
 
 \begin{longtable}{@{}lllrrrrr@{}}
 \caption{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 4 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}\label{s:r2}\\
@@ -477,10 +477,10 @@ $E$ alone & $\sigma=0.3$ & EXT & Amendment & QF$-$QF0 & $-$0.018 & $-$0.072 to 0
 \end{longtable}\endgroup
 
 \begin{longtable}{@{}llrcrll@{}}
-\caption{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; protocol rule: 95\% interval alone.}\label{s:qs}\\
-\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endfirsthead
+\caption{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; interval alone: 95\% interval excludes zero.}\label{s:qs}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Interval alone\\\midrule\endfirsthead
 \caption*{Table \thetable\ (continued)}\\
-\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Interval alone\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 INT & QS$-$D & 0.040 & 0.025 to 0.063 & $<$0.001 & Higher error & Higher error\\
 INT & QS$-$TR & 0.025 & 0.008 to 0.048 & 0.003 & Higher error & Higher error\\
@@ -491,10 +491,10 @@ EXT & QS$-$Q & 0.031 & $-$0.111 to 0.168 & 0.694 & Inconclusive & Inconclusive\\
 \end{longtable}
 
 \begin{longtable}{@{}llrcrll@{}}
-\caption{Positive control for the spectral check: periodically forced model, deterministic data (post hoc, plan written before the runs; ten seeds). Each compartment is a sinusoid whose frequency lies inside the spectrum of Q and outside that of Q0. Holm correction over three contrasts within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; protocol rule: 95\% interval alone.}\label{s:osc}\\
-\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endfirsthead
+\caption{Positive control for the spectral check: periodically forced model, deterministic data (post hoc, plan written before the runs; ten seeds). Each compartment is a sinusoid whose frequency lies inside the spectrum of Q and outside that of Q0. Holm correction over three contrasts within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; interval alone: 95\% interval excludes zero.}\label{s:osc}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Interval alone\\\midrule\endfirsthead
 \caption*{Table \thetable\ (continued)}\\
-\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Interval alone\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 INT & Q$-$D & $-$0.433 & $-$0.547 to $-$0.273 & $<$0.001 & Lower error & Lower error\\
 INT & Q$-$Q0 & $-$0.012 & $-$0.029 to 0.005 & 0.180 & Inconclusive & Inconclusive\\
@@ -515,9 +515,9 @@ INT & TR & 0.110 & \multicolumn{4}{l}{(0.999; 0.7; 4968)}\\
 
 \begin{longtable}{@{}llrcrll@{}}
 \caption{Longer training: cap of 20,000 epochs instead of 5,000, deterministic data (post hoc, plan written before the runs; ten seeds). Holm correction over four contrasts within each split. Verdicts as in Table S17.}\label{s:long}\\
-\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endfirsthead
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Interval alone\\\midrule\endfirsthead
 \caption*{Table \thetable\ (continued)}\\
-\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Interval alone\\\midrule\endhead
 \midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
 INT & Q$-$D & 0.037 & 0.021 to 0.058 & $<$0.001 & Higher error & Higher error\\
 INT & Q$-$TR & 0.022 & 0.007 to 0.041 & 0.002 & Higher error & Higher error\\
@@ -536,6 +536,222 @@ INT & D & 0.006 & \multicolumn{4}{l}{(0.999; 0.0; 2617; change from 5,000 epochs
 INT & Q & 0.043 & \multicolumn{4}{l}{(0.990; 0.0; 1298; change from 5,000 epochs $-$0.000)}\\
 INT & QF & 0.253 & \multicolumn{4}{l}{(0.987; 0.1; 1834; change from 5,000 epochs $-$0.011)}\\
 INT & TR & 0.021 & \multicolumn{4}{l}{(0.999; 0.0; 1472; change from 5,000 epochs $-$0.001)}\\
+\end{longtable}
+
+\begin{table}[h]\centering\small
+\caption{Verdicts of the 36 prespecified and amendment contrasts under six inferential methods (post hoc comparison). Higher and lower refer to the error of the circuit; the sign-flip test applies to the 12 deterministic contrasts only. Twenty-nine contrasts had the same verdict under every method. The Holm-adjusted inverted test, the earlier conjunctive rule and the simultaneous Bonferroni intervals agreed in all 36, and the exact sign-flip test agreed with them in every deterministic contrast (Table S10). The unadjusted interval differed from them in deterministic extrapolation Q$-$Q0 and QF$-$QF0 at $\sigma=0.3$ on extrapolation. With Holm correction over all 18 prespecified contrasts instead of within each setting, only Q$-$TR on deterministic interpolation would become inconclusive. The random-effects analysis was the most conservative: Q$-$TR on deterministic interpolation, the three contrasts of QF on interpolation at $\sigma=0.1$ and QF$-$TR on interpolation at $\sigma=0.3$ were no longer significant, whereas Q$-$D remained significant on deterministic interpolation and extrapolation and at $\sigma=0.1$ on extrapolation. The Monte Carlo standard error of a bootstrap $p$-value was at most 0.005.}\label{s:stab}
+\begin{tabular}{lrrr}\toprule
+Method & Higher error & Lower error & Inconclusive\\\midrule
+Holm-adjusted inverted test (primary) & 16 & 0 & 20\\
+Unadjusted 95\% interval & 17 & 1 & 18\\
+Conjunctive rule: interval and centered Holm $p$ & 16 & 0 & 20\\
+Simultaneous Bonferroni interval & 16 & 0 & 20\\
+Random-effects $t$ interval, Holm & 11 & 0 & 25\\
+Exact sign-flip test, Holm (deterministic) & 10 of 12 & 0 & 2 of 12\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{longtable}{@{}lllrrrrr@{}}
+\caption{Ridge readouts of fixed features on deterministic data (post hoc, plan written before the analysis). Random: 100 parameter draws as at initialization. Trained: the feature parameters of the ten main runs. A constant column is added and the ridge penalty is chosen per compartment on the validation window. Errors are macro NRMSE; Network is the mean test error of the trained main runs. Interpretation rule fixed in the plan: random circuit features with a mean extrapolation error of 0.3 or more and random tanh features below 0.05 attribute the gap to the function class.}\label{s:readout}\\
+\toprule Features & Model & Split & Training & Test, mean & Test, median & Test, 10\% to 90\% & Network\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Features & Model & Split & Training & Test, mean & Test, median & Test, 10\% to 90\% & Network\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+Random & Q & INT & 0.0009 & 0.007 & 0.006 & 0.003 to 0.015 & --\\
+Random & Q & EXT & 0.0010 & 0.501 & 0.326 & 0.153 to 0.934 & --\\
+Random & Q0 & INT & 0.0039 & 0.004 & 0.004 & 0.003 to 0.004 & --\\
+Random & Q0 & EXT & 0.0023 & 0.121 & 0.120 & 0.093 to 0.148 & --\\
+Random & TR & INT & 0.0008 & 0.002 & 0.002 & 0.001 to 0.002 & --\\
+Random & TR & EXT & 0.0016 & 0.120 & 0.079 & 0.039 to 0.294 & --\\
+Random & D & INT & 0.0005 & 0.000 & 0.000 & 0.000 to 0.001 & --\\
+Random & D & EXT & 0.0019 & 0.007 & 0.005 & 0.001 to 0.014 & --\\
+Trained & Q & INT & 0.0008 & 0.005 & 0.004 & 0.002 to 0.009 & 0.043\\
+Trained & Q & EXT & 0.0006 & 0.489 & 0.432 & 0.161 to 0.810 & 0.380\\
+Trained & Q0 & INT & 0.0041 & 0.004 & 0.004 & 0.004 to 0.004 & 0.011\\
+Trained & Q0 & EXT & 0.0024 & 0.130 & 0.136 & 0.106 to 0.157 & 0.200\\
+Trained & TR & INT & 0.0009 & 0.001 & 0.001 & 0.001 to 0.002 & 0.022\\
+Trained & TR & EXT & 0.0016 & 0.133 & 0.093 & 0.050 to 0.326 & 0.319\\
+Trained & D & INT & 0.0004 & 0.000 & 0.000 & 0.000 to 0.001 & 0.008\\
+Trained & D & EXT & 0.0009 & 0.007 & 0.006 & 0.002 to 0.013 & 0.037\\
+\end{longtable}
+
+\begin{longtable}{@{}llrcrl@{}}
+\caption{Positive control with TR initialized on frequencies in $[0,6\pi)$ (TRW; post hoc, plan written before the runs; ten seeds). Q$-$TRW: Holm correction over the two splits. TRW$-$TR is descriptive. Mean test NRMSE on INT and EXT: Q 0.064 and 0.376; TR 0.110 and 0.599; TRW 0.076 and 0.249; D 0.497 and 0.436.}\label{s:trw}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+INT & Q$-$TRW & $-$0.012 & $-$0.053 to 0.028 & 0.571 & Inconclusive\\
+INT & TRW$-$TR & $-$0.034 & $-$0.087 to 0.017 & -- & Descriptive, inconclusive\\
+EXT & Q$-$TRW & 0.127 & 0.067 to 0.183 & $<$0.001 & Higher error\\
+EXT & TRW$-$TR & $-$0.350 & $-$0.430 to $-$0.257 & -- & Descriptive, lower error\\
+\end{longtable}
+
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Training curves of the deterministic main runs, repeated with the losses recorded (post hoc, plan written before the runs). Every repeated run reproduced the stored test error to within $10^{-8}$. Loss: the training loss of the protocol, mean squared error on the scaled training targets plus ten times that at $s=0$. Medians over ten seeds. Figure S1 shows the median curves.}\label{s:curves}\\
+\toprule Split & Model & Final training loss & Epoch within 1\% of final & Best epoch & Epochs & Test NRMSE\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Split & Model & Final training loss & Epoch within 1\% of final & Best epoch & Epochs & Test NRMSE\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+INT & Q & 2.28e-04 & 2010 & 1298 & 2048 & 0.043\\
+INT & Q0 & 3.96e-05 & 3410 & 2706 & 3456 & 0.011\\
+INT & TR & 3.28e-05 & 2190 & 1472 & 2222 & 0.022\\
+INT & D & 3.54e-05 & 3305 & 2617 & 3367 & 0.008\\
+EXT & Q & 1.77e-05 & 4985 & 5000 & 5000 & 0.380\\
+EXT & Q0 & 7.53e-06 & 4990 & 5000 & 5000 & 0.200\\
+EXT & TR & 6.35e-06 & 4990 & 5000 & 5000 & 0.319\\
+EXT & D & 1.48e-05 & 4990 & 5000 & 5000 & 0.037\\
+\end{longtable}
+
+\begin{center}\includegraphics[width=\linewidth]{../figures/figS1_curves.pdf}\\[2pt]\small Figure S1. Median training loss (solid) and validation loss (dashed) over ten seeds of the deterministic main runs, logarithmic axes. Left: interpolation split; right: extrapolation split.\end{center}
+
+\begin{longtable}{@{}llrrl@{}}
+\caption{Exact attainment of the Pauli-path bound (post hoc, plan written before the computation). For one parameter vector with rational half-angle cosines and sines, every feature of Q and Q0 was computed in exact rational arithmetic as a polynomial in $e^{i\pi s/2}$. Bound: Pauli-path bound on the degree; Degree: highest frequency that occurred, in units of $\pi$; $|c|$: absolute value of the exact coefficient of the highest frequency, rounded for display. Every coefficient is a nonzero rational number, and the exact features agree with the floating-point circuit to $3\times10^{-15}$.}\label{s:exact}\\
+\toprule Circuit & Feature & Bound & Degree & $|c|$\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Circuit & Feature & Bound & Degree & $|c|$\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+Q & $\langle X_1\rangle$ & 12 & 12 & 4.020e-06\\
+Q & $\langle X_2\rangle$ & 10 & 10 & 2.018e-04\\
+Q & $\langle X_3\rangle$ & 11 & 11 & 5.744e-06\\
+Q & $\langle X_4\rangle$ & 11 & 11 & 4.516e-05\\
+Q & $\langle X_5\rangle$ & 12 & 12 & 1.042e-05\\
+Q & $\langle Y_1\rangle$ & 15 & 15 & 3.917e-08\\
+Q & $\langle Y_2\rangle$ & 13 & 13 & 1.008e-05\\
+Q & $\langle Y_3\rangle$ & 14 & 14 & 2.094e-06\\
+Q & $\langle Y_4\rangle$ & 15 & 15 & 4.389e-08\\
+Q & $\langle Y_5\rangle$ & 15 & 15 & 5.061e-08\\
+Q & $\langle Z_1\rangle$ & 14 & 14 & 1.121e-06\\
+Q & $\langle Z_2\rangle$ & 12 & 12 & 5.501e-06\\
+Q & $\langle Z_3\rangle$ & 13 & 13 & 6.844e-06\\
+Q & $\langle Z_4\rangle$ & 14 & 14 & 1.447e-06\\
+Q & $\langle Z_5\rangle$ & 15 & 15 & 5.828e-08\\
+Q0 & $\langle X_1\rangle$ & 3 & 3 & 1.191e-01\\
+Q0 & $\langle X_2\rangle$ & 3 & 3 & 3.273e-03\\
+Q0 & $\langle X_3\rangle$ & 3 & 3 & 1.277e-01\\
+Q0 & $\langle X_4\rangle$ & 3 & 3 & 5.195e-02\\
+Q0 & $\langle X_5\rangle$ & 3 & 3 & 9.976e-02\\
+Q0 & $\langle Y_1\rangle$ & 3 & 3 & 1.023e-01\\
+Q0 & $\langle Y_2\rangle$ & 3 & 3 & 3.010e-03\\
+Q0 & $\langle Y_3\rangle$ & 3 & 3 & 1.037e-01\\
+Q0 & $\langle Y_4\rangle$ & 3 & 3 & 3.044e-02\\
+Q0 & $\langle Y_5\rangle$ & 3 & 3 & 1.253e-01\\
+Q0 & $\langle Z_1\rangle$ & 3 & 3 & 1.570e-01\\
+Q0 & $\langle Z_2\rangle$ & 3 & 3 & 3.398e-03\\
+Q0 & $\langle Z_3\rangle$ & 3 & 3 & 7.680e-02\\
+Q0 & $\langle Z_4\rangle$ & 3 & 3 & 4.845e-02\\
+Q0 & $\langle Z_5\rangle$ & 3 & 3 & 8.323e-02\\
+\end{longtable}
+
+\begin{longtable}{@{}lllrrrrrrr@{}}
+\caption{Secondary outcomes of the protocol: mean training NRMSE and mean test NRMSE of every compartment, main and amendment runs (five paths per noise level).}\label{s:secondary}\\
+\toprule Setting & Split & Model & Training & Test & $X$ & $B$ & $C$ & $R$ & $E$\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Setting & Split & Model & Training & Test & $X$ & $B$ & $C$ & $R$ & $E$\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+Deterministic & EXT & D & 0.004 & 0.037 & 0.013 & 0.015 & 0.003 & 0.006 & 0.146\\
+Deterministic & EXT & Q & 0.020 & 0.380 & 0.320 & 0.345 & 0.350 & 0.321 & 0.564\\
+Deterministic & EXT & Q0 & 0.003 & 0.200 & 0.227 & 0.238 & 0.143 & 0.159 & 0.233\\
+Deterministic & EXT & QF & 0.010 & 0.577 & 0.486 & 0.496 & 0.556 & 0.505 & 0.841\\
+Deterministic & EXT & QF0 & 0.008 & 0.353 & 0.348 & 0.347 & 0.325 & 0.278 & 0.468\\
+Deterministic & EXT & TR & 0.003 & 0.319 & 0.283 & 0.303 & 0.295 & 0.295 & 0.418\\
+Deterministic & INT & D & 0.008 & 0.008 & 0.008 & 0.008 & 0.007 & 0.008 & 0.009\\
+Deterministic & INT & Q & 0.023 & 0.043 & 0.038 & 0.043 & 0.034 & 0.041 & 0.060\\
+Deterministic & INT & Q0 & 0.010 & 0.011 & 0.013 & 0.011 & 0.011 & 0.008 & 0.013\\
+Deterministic & INT & QF & 0.022 & 0.264 & 0.260 & 0.260 & 0.274 & 0.262 & 0.265\\
+Deterministic & INT & QF0 & 0.011 & 0.060 & 0.038 & 0.045 & 0.056 & 0.053 & 0.108\\
+Deterministic & INT & TR & 0.008 & 0.022 & 0.031 & 0.024 & 0.018 & 0.019 & 0.019\\
+$\sigma=0.1$ & EXT & D & 0.148 & 0.238 & 0.158 & 0.171 & 0.272 & 0.164 & 0.428\\
+$\sigma=0.1$ & EXT & Q & 0.137 & 0.396 & 0.236 & 0.297 & 0.508 & 0.280 & 0.659\\
+$\sigma=0.1$ & EXT & Q0 & 0.121 & 0.321 & 0.235 & 0.238 & 0.401 & 0.243 & 0.487\\
+$\sigma=0.1$ & EXT & QF & 0.168 & 0.399 & 0.280 & 0.293 & 0.470 & 0.292 & 0.659\\
+$\sigma=0.1$ & EXT & QF0 & 0.180 & 0.437 & 0.315 & 0.375 & 0.546 & 0.321 & 0.627\\
+$\sigma=0.1$ & EXT & TR & 0.143 & 0.330 & 0.228 & 0.261 & 0.406 & 0.227 & 0.530\\
+$\sigma=0.1$ & INT & D & 0.120 & 0.169 & 0.179 & 0.150 & 0.167 & 0.202 & 0.146\\
+$\sigma=0.1$ & INT & Q & 0.118 & 0.205 & 0.255 & 0.206 & 0.194 & 0.217 & 0.153\\
+$\sigma=0.1$ & INT & Q0 & 0.106 & 0.168 & 0.204 & 0.172 & 0.141 & 0.192 & 0.129\\
+$\sigma=0.1$ & INT & QF & 0.105 & 0.292 & 0.279 & 0.302 & 0.309 & 0.302 & 0.270\\
+$\sigma=0.1$ & INT & QF0 & 0.076 & 0.205 & 0.231 & 0.229 & 0.176 & 0.205 & 0.184\\
+$\sigma=0.1$ & INT & TR & 0.103 & 0.187 & 0.237 & 0.203 & 0.157 & 0.200 & 0.136\\
+$\sigma=0.3$ & EXT & D & 0.216 & 0.381 & 0.440 & 0.484 & 0.194 & 0.292 & 0.493\\
+$\sigma=0.3$ & EXT & Q & 0.190 & 0.414 & 0.447 & 0.521 & 0.258 & 0.316 & 0.531\\
+$\sigma=0.3$ & EXT & Q0 & 0.187 & 0.431 & 0.468 & 0.553 & 0.228 & 0.379 & 0.525\\
+$\sigma=0.3$ & EXT & QF & 0.172 & 0.437 & 0.457 & 0.529 & 0.272 & 0.334 & 0.593\\
+$\sigma=0.3$ & EXT & QF0 & 0.194 & 0.471 & 0.481 & 0.563 & 0.301 & 0.394 & 0.615\\
+$\sigma=0.3$ & EXT & TR & 0.190 & 0.421 & 0.468 & 0.524 & 0.238 & 0.346 & 0.530\\
+$\sigma=0.3$ & INT & D & 0.182 & 0.247 & 0.372 & 0.220 & 0.204 & 0.236 & 0.206\\
+$\sigma=0.3$ & INT & Q & 0.129 & 0.266 & 0.369 & 0.245 & 0.222 & 0.265 & 0.227\\
+$\sigma=0.3$ & INT & Q0 & 0.135 & 0.223 & 0.326 & 0.199 & 0.196 & 0.207 & 0.186\\
+$\sigma=0.3$ & INT & QF & 0.115 & 0.274 & 0.376 & 0.263 & 0.274 & 0.245 & 0.209\\
+$\sigma=0.3$ & INT & QF0 & 0.106 & 0.274 & 0.381 & 0.259 & 0.258 & 0.247 & 0.224\\
+$\sigma=0.3$ & INT & TR & 0.131 & 0.218 & 0.321 & 0.195 & 0.192 & 0.197 & 0.183\\
+\end{longtable}
+
+\begin{longtable}{@{}rlllrcrl@{}}
+\caption{Descriptive equivalence with a relative margin (post hoc): a contrast is called equivalent when its 90\% interval lies within $\pm10\%$ of the mean test NRMSE of the comparator. The prespecified margin of $\pm0.01$ is unchanged; this table only helps to read the inconclusive contrasts.}\label{s:relmargin}\\
+\toprule Paths & Setting & Split & Contrast & Difference & 90\% interval & Margin & Equivalent\\\midrule\endfirsthead
+\caption*{Table \thetable\ (continued)}\\
+\toprule Paths & Setting & Split & Contrast & Difference & 90\% interval & Margin & Equivalent\\\midrule\endhead
+\midrule\multicolumn{3}{@{}l}{\emph{Continued on next page}}\\\endfoot\bottomrule\endlastfoot
+5 & Deterministic & INT & Q$-$TR & 0.021 & 0.006 to 0.038 & 0.002 & No\\
+5 & Deterministic & INT & Q$-$D & 0.035 & 0.022 to 0.053 & 0.001 & No\\
+5 & Deterministic & INT & Q$-$Q0 & 0.032 & 0.019 to 0.047 & 0.001 & No\\
+5 & Deterministic & EXT & Q$-$TR & 0.061 & $-$0.099 to 0.208 & 0.032 & No\\
+5 & Deterministic & EXT & Q$-$D & 0.343 & 0.261 to 0.427 & 0.004 & No\\
+5 & Deterministic & EXT & Q$-$Q0 & 0.180 & 0.038 to 0.307 & 0.020 & No\\
+5 & $\sigma=0.1$ & INT & Q$-$TR & 0.018 & $-$0.020 to 0.065 & 0.019 & No\\
+5 & $\sigma=0.1$ & INT & Q$-$D & 0.036 & 0.003 to 0.074 & 0.017 & No\\
+5 & $\sigma=0.1$ & INT & Q$-$Q0 & 0.037 & 0.003 to 0.082 & 0.017 & No\\
+5 & $\sigma=0.1$ & EXT & Q$-$TR & 0.066 & $-$0.007 to 0.146 & 0.033 & No\\
+5 & $\sigma=0.1$ & EXT & Q$-$D & 0.157 & 0.107 to 0.212 & 0.024 & No\\
+5 & $\sigma=0.1$ & EXT & Q$-$Q0 & 0.075 & $-$0.033 to 0.165 & 0.032 & No\\
+5 & $\sigma=0.3$ & INT & Q$-$TR & 0.048 & 0.003 to 0.103 & 0.022 & No\\
+5 & $\sigma=0.3$ & INT & Q$-$D & 0.018 & $-$0.029 to 0.065 & 0.025 & No\\
+5 & $\sigma=0.3$ & INT & Q$-$Q0 & 0.043 & $-$0.007 to 0.104 & 0.022 & No\\
+5 & $\sigma=0.3$ & EXT & Q$-$TR & $-$0.007 & $-$0.057 to 0.041 & 0.042 & No\\
+5 & $\sigma=0.3$ & EXT & Q$-$D & 0.034 & $-$0.000 to 0.070 & 0.038 & No\\
+5 & $\sigma=0.3$ & EXT & Q$-$Q0 & $-$0.016 & $-$0.066 to 0.026 & 0.043 & No\\
+5 & Deterministic & INT & QF$-$TR & 0.242 & 0.142 to 0.342 & 0.002 & No\\
+5 & Deterministic & INT & QF$-$D & 0.256 & 0.158 to 0.359 & 0.001 & No\\
+5 & Deterministic & INT & QF$-$QF0 & 0.204 & 0.100 to 0.309 & 0.006 & No\\
+5 & Deterministic & EXT & QF$-$TR & 0.258 & 0.092 to 0.400 & 0.032 & No\\
+5 & Deterministic & EXT & QF$-$D & 0.540 & 0.443 to 0.646 & 0.004 & No\\
+5 & Deterministic & EXT & QF$-$QF0 & 0.224 & 0.101 to 0.341 & 0.035 & No\\
+5 & $\sigma=0.1$ & INT & QF$-$TR & 0.106 & 0.038 to 0.172 & 0.019 & No\\
+5 & $\sigma=0.1$ & INT & QF$-$D & 0.124 & 0.052 to 0.199 & 0.017 & No\\
+5 & $\sigma=0.1$ & INT & QF$-$QF0 & 0.087 & 0.026 to 0.154 & 0.020 & No\\
+5 & $\sigma=0.1$ & EXT & QF$-$TR & 0.068 & 0.001 to 0.130 & 0.033 & No\\
+5 & $\sigma=0.1$ & EXT & QF$-$D & 0.160 & 0.124 to 0.204 & 0.024 & No\\
+5 & $\sigma=0.1$ & EXT & QF$-$QF0 & $-$0.038 & $-$0.128 to 0.048 & 0.044 & No\\
+5 & $\sigma=0.3$ & INT & QF$-$TR & 0.056 & 0.022 to 0.088 & 0.022 & No\\
+5 & $\sigma=0.3$ & INT & QF$-$D & 0.026 & $-$0.029 to 0.070 & 0.025 & No\\
+5 & $\sigma=0.3$ & INT & QF$-$QF0 & $-$0.000 & $-$0.066 to 0.058 & 0.027 & No\\
+5 & $\sigma=0.3$ & EXT & QF$-$TR & 0.016 & $-$0.017 to 0.053 & 0.042 & No\\
+5 & $\sigma=0.3$ & EXT & QF$-$D & 0.056 & $-$0.001 to 0.115 & 0.038 & No\\
+5 & $\sigma=0.3$ & EXT & QF$-$QF0 & $-$0.034 & $-$0.066 to $-$0.009 & 0.047 & No\\
+20 & $\sigma=0.1$ & INT & Q$-$TR & 0.011 & $-$0.018 to 0.041 & 0.017 & No\\
+20 & $\sigma=0.1$ & INT & Q$-$D & 0.006 & $-$0.021 to 0.032 & 0.017 & No\\
+20 & $\sigma=0.1$ & INT & Q$-$Q0 & 0.011 & $-$0.018 to 0.042 & 0.017 & No\\
+20 & $\sigma=0.1$ & INT & QF$-$TR & 0.122 & 0.080 to 0.164 & 0.017 & No\\
+20 & $\sigma=0.1$ & INT & QF$-$D & 0.117 & 0.076 to 0.158 & 0.017 & No\\
+20 & $\sigma=0.1$ & INT & QF$-$QF0 & 0.073 & 0.023 to 0.125 & 0.022 & No\\
+20 & $\sigma=0.1$ & EXT & Q$-$TR & 0.100 & 0.019 to 0.187 & 0.031 & No\\
+20 & $\sigma=0.1$ & EXT & Q$-$D & 0.157 & 0.098 to 0.226 & 0.025 & No\\
+20 & $\sigma=0.1$ & EXT & Q$-$Q0 & 0.105 & 0.009 to 0.192 & 0.030 & No\\
+20 & $\sigma=0.1$ & EXT & QF$-$TR & 0.104 & 0.051 to 0.160 & 0.031 & No\\
+20 & $\sigma=0.1$ & EXT & QF$-$D & 0.162 & 0.104 to 0.220 & 0.025 & No\\
+20 & $\sigma=0.1$ & EXT & QF$-$QF0 & $-$0.005 & $-$0.083 to 0.069 & 0.042 & No\\
+20 & $\sigma=0.3$ & INT & Q$-$TR & 0.017 & $-$0.006 to 0.041 & 0.025 & No\\
+20 & $\sigma=0.3$ & INT & Q$-$D & 0.006 & $-$0.019 to 0.031 & 0.026 & No\\
+20 & $\sigma=0.3$ & INT & Q$-$Q0 & 0.028 & 0.003 to 0.053 & 0.024 & No\\
+20 & $\sigma=0.3$ & INT & QF$-$TR & 0.018 & $-$0.005 to 0.040 & 0.025 & No\\
+20 & $\sigma=0.3$ & INT & QF$-$D & 0.007 & $-$0.018 to 0.032 & 0.026 & No\\
+20 & $\sigma=0.3$ & INT & QF$-$QF0 & $-$0.017 & $-$0.070 to 0.025 & 0.029 & No\\
+20 & $\sigma=0.3$ & EXT & Q$-$TR & $-$0.010 & $-$0.033 to 0.012 & 0.050 & Yes\\
+20 & $\sigma=0.3$ & EXT & Q$-$D & 0.005 & $-$0.014 to 0.025 & 0.048 & Yes\\
+20 & $\sigma=0.3$ & EXT & Q$-$Q0 & $-$0.023 & $-$0.051 to $-$0.000 & 0.051 & Yes\\
+20 & $\sigma=0.3$ & EXT & QF$-$TR & 0.017 & $-$0.003 to 0.037 & 0.050 & Yes\\
+20 & $\sigma=0.3$ & EXT & QF$-$D & 0.033 & 0.007 to 0.058 & 0.048 & No\\
+20 & $\sigma=0.3$ & EXT & QF$-$QF0 & $-$0.027 & $-$0.060 to 0.002 & 0.054 & No\\
 \end{longtable}
 
 \end{document}

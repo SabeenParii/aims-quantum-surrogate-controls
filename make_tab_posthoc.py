@@ -41,6 +41,10 @@ for f, lab, sc, cons in (('results_long_contrasts.csv', 'Longer training', 'det'
     for con in cons:
         for sp in ('INT', 'EXT'):
             rows.append(row(lab, T[(T.split == sp) & (T.contrast == con)].iloc[0]))
+TW = pd.read_csv('results_r7_trw.csv'); TW = TW[TW.contrast == 'Q - TRW'].copy(); TW['scenario'] = 'osc'
+TW['verdict'] = TW.holm_verdict.map({'higher': 'difference', 'lower': 'difference', 'inconclusive': 'inconclusive'})
+for sp in ('INT', 'EXT'):
+    rows.append(row('Wider TR initialization', TW[TW.split == sp].iloc[0]))
 out = [r"\begin{table}[t]\centering\footnotesize",
        r"\caption{Selected post hoc checks, read as in Table~\ref{tab:contrasts}; each check has its own Holm family. A positive difference means that the first model had the larger error. The supplementary file gives every contrast of every check.}\label{tab:posthoc}",
        r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{llllrcrl}\toprule",

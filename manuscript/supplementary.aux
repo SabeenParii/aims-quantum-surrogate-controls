@@ -8,16 +8,14 @@
     {1}{69.64377pt}\LT@entry 
     {1}{39.25874pt}\LT@entry 
     {1}{35.32544pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 4 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}}{1}{}\protected@file@percent }
+\newlabel{s:r2}{{S1}{1}{}{}{}}
 \gdef \LT@ii {\LT@entry 
     {5}{55.98824pt}\LT@entry 
     {5}{30.28639pt}\LT@entry 
     {1}{43.28102pt}\LT@entry 
     {1}{37.37816pt}\LT@entry 
     {1}{35.75044pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {S1}{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 4 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}}{1}{}\protected@file@percent }
-\newlabel{s:r2}{{S1}{1}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S2}{Proportion of runs, matched by path and seed, in which Q had a lower test error than each control.}}{1}{}\protected@file@percent }
-\newlabel{s:share}{{S2}{1}{}{}{}}
 \gdef \LT@iii {\LT@entry 
     {5}{35.75044pt}\LT@entry 
     {1}{35.1309pt}\LT@entry 
@@ -35,6 +33,8 @@
     {1}{92.097pt}\LT@entry 
     {1}{99.76656pt}\LT@entry 
     {1}{48.04044pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S2}{Proportion of runs, matched by path and seed, in which Q had a lower test error than each control.}}{2}{}\protected@file@percent }
+\newlabel{s:share}{{S2}{2}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S3}{Test NRMSE per compartment on deterministic extrapolation. Floor: the smallest error that any model with the sigmoid output can reach, because scaled targets above 1 cannot be predicted. Linear output: post hoc runs without the sigmoid. Scaled test targets outside $(0,1)$, which no model with the sigmoid can reach, made up 20\% of the deterministic extrapolation targets, all in compartment $E$, and on average 15\% at $\sigma =0.1$ and 14\% at $\sigma =0.3$ over the five paths.}}{2}{}\protected@file@percent }
 \newlabel{s:comp}{{S3}{2}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S4}{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Tables 2 and 3 (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min (P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}}{2}{}\protected@file@percent }
@@ -158,7 +158,7 @@
     {5}{70.55641pt}\LT@entry 
     {1}{39.17355pt}\LT@entry 
     {5}{57.58955pt}\LT@entry 
-    {1}{54.53127pt}}
+    {1}{56.76324pt}}
 \gdef \LT@xvii {\LT@entry 
     {5}{24.28639pt}\LT@entry 
     {1}{44.40187pt}\LT@entry 
@@ -166,7 +166,7 @@
     {5}{77.16762pt}\LT@entry 
     {1}{39.17355pt}\LT@entry 
     {5}{57.13678pt}\LT@entry 
-    {1}{54.53127pt}}
+    {1}{56.76324pt}}
 \gdef \LT@xviii {\LT@entry 
     {5}{24.28639pt}\LT@entry 
     {1}{44.40187pt}\LT@entry 
@@ -174,11 +174,75 @@
     {5}{70.55641pt}\LT@entry 
     {1}{39.17355pt}\LT@entry 
     {5}{57.58955pt}\LT@entry 
-    {1}{54.53127pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {S16}{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; protocol rule: 95\% interval alone.}}{8}{}\protected@file@percent }
+    {1}{56.76324pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S16}{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; interval alone: 95\% interval excludes zero.}}{8}{}\protected@file@percent }
 \newlabel{s:qs}{{S16}{8}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {S17}{Positive control for the spectral check: periodically forced model, deterministic data (post hoc, plan written before the runs; ten seeds). Each compartment is a sinusoid whose frequency lies inside the spectrum of Q and outside that of Q0. Holm correction over three contrasts within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; protocol rule: 95\% interval alone.}}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S17}{Positive control for the spectral check: periodically forced model, deterministic data (post hoc, plan written before the runs; ten seeds). Each compartment is a sinusoid whose frequency lies inside the spectrum of Q and outside that of Q0. Holm correction over three contrasts within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; interval alone: 95\% interval excludes zero.}}{8}{}\protected@file@percent }
 \newlabel{s:osc}{{S17}{8}{}{}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S18}{Longer training: cap of 20,000 epochs instead of 5,000, deterministic data (post hoc, plan written before the runs; ten seeds). Holm correction over four contrasts within each split. Verdicts as in Table S17.}}{8}{}\protected@file@percent }
 \newlabel{s:long}{{S18}{8}{}{}{}}
-\gdef \@abspage@last{8}
+\gdef \LT@xix {\LT@entry 
+    {1}{37.33519pt}\LT@entry 
+    {1}{35.1309pt}\LT@entry 
+    {5}{30.28639pt}\LT@entry 
+    {1}{43.41019pt}\LT@entry 
+    {1}{52.89505pt}\LT@entry 
+    {1}{59.97849pt}\LT@entry 
+    {1}{77.45096pt}\LT@entry 
+    {1}{37.16574pt}}
+\gdef \LT@xx {\LT@entry 
+    {5}{24.28639pt}\LT@entry 
+    {5}{51.17836pt}\LT@entry 
+    {1}{48.95471pt}\LT@entry 
+    {5}{77.16762pt}\LT@entry 
+    {1}{39.17355pt}\LT@entry 
+    {5}{97.11938pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S19}{\ignorespaces Verdicts of the 36 prespecified and amendment contrasts under six inferential methods (post hoc comparison). Higher and lower refer to the error of the circuit; the sign-flip test applies to the 12 deterministic contrasts only. Twenty-nine contrasts had the same verdict under every method. The Holm-adjusted inverted test, the earlier conjunctive rule and the simultaneous Bonferroni intervals agreed in all 36, and the exact sign-flip test agreed with them in every deterministic contrast (Table S10). The unadjusted interval differed from them in deterministic extrapolation Q$-$Q0 and QF$-$QF0 at $\sigma =0.3$ on extrapolation. With Holm correction over all 18 prespecified contrasts instead of within each setting, only Q$-$TR on deterministic interpolation would become inconclusive. The random-effects analysis was the most conservative: Q$-$TR on deterministic interpolation, the three contrasts of QF on interpolation at $\sigma =0.1$ and QF$-$TR on interpolation at $\sigma =0.3$ were no longer significant, whereas Q$-$D remained significant on deterministic interpolation and extrapolation and at $\sigma =0.1$ on extrapolation. The Monte Carlo standard error of a bootstrap $p$-value was at most 0.005.}}{9}{}\protected@file@percent }
+\newlabel{s:stab}{{S19}{9}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S20}{Ridge readouts of fixed features on deterministic data (post hoc, plan written before the analysis). Random: 100 parameter draws as at initialization. Trained: the feature parameters of the ten main runs. A constant column is added and the ridge penalty is chosen per compartment on the validation window. Errors are macro NRMSE; Network is the mean test error of the trained main runs. Interpretation rule fixed in the plan: random circuit features with a mean extrapolation error of 0.3 or more and random tanh features below 0.05 attribute the gap to the function class.}}{9}{}\protected@file@percent }
+\newlabel{s:readout}{{S20}{9}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S21}{Positive control with TR initialized on frequencies in $[0,6\pi )$ (TRW; post hoc, plan written before the runs; ten seeds). Q$-$TRW: Holm correction over the two splits. TRW$-$TR is descriptive. Mean test NRMSE on INT and EXT: Q 0.064 and 0.376; TR 0.110 and 0.599; TRW 0.076 and 0.249; D 0.497 and 0.436.}}{9}{}\protected@file@percent }
+\newlabel{s:trw}{{S21}{9}{}{}{}}
+\gdef \LT@xxi {\LT@entry 
+    {5}{24.28639pt}\LT@entry 
+    {1}{35.1309pt}\LT@entry 
+    {1}{79.50793pt}\LT@entry 
+    {1}{104.67079pt}\LT@entry 
+    {1}{52.77283pt}\LT@entry 
+    {1}{38.84207pt}\LT@entry 
+    {1}{55.6063pt}}
+\gdef \LT@xxii {\LT@entry 
+    {1}{31.97955pt}\LT@entry 
+    {1}{39.98236pt}\LT@entry 
+    {1}{36.4337pt}\LT@entry 
+    {1}{37.3851pt}\LT@entry 
+    {5}{40.47273pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S22}{Training curves of the deterministic main runs, repeated with the losses recorded (post hoc, plan written before the runs). Every repeated run reproduced the stored test error to within $10^{-8}$. Loss: the training loss of the protocol, mean squared error on the scaled training targets plus ten times that at $s=0$. Medians over ten seeds. Figure S1 shows the median curves.}}{10}{}\protected@file@percent }
+\newlabel{s:curves}{{S22}{10}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S23}{Exact attainment of the Pauli-path bound (post hoc, plan written before the computation). For one parameter vector with rational half-angle cosines and sines, every feature of Q and Q0 was computed in exact rational arithmetic as a polynomial in $e^{i\pi s/2}$. Bound: Pauli-path bound on the degree; Degree: highest frequency that occurred, in units of $\pi $; $|c|$: absolute value of the exact coefficient of the highest frequency, rounded for display. Every coefficient is a nonzero rational number, and the exact features agree with the floating-point circuit to $3\times 10^{-15}$.}}{10}{}\protected@file@percent }
+\newlabel{s:exact}{{S23}{10}{}{}{}}
+\gdef \LT@xxiii {\LT@entry 
+    {5}{55.98824pt}\LT@entry 
+    {5}{30.28639pt}\LT@entry 
+    {1}{35.1309pt}\LT@entry 
+    {1}{43.41019pt}\LT@entry 
+    {5}{31.3614pt}\LT@entry 
+    {5}{31.3614pt}\LT@entry 
+    {5}{31.3614pt}\LT@entry 
+    {5}{31.3614pt}\LT@entry 
+    {5}{31.3614pt}\LT@entry 
+    {5}{25.3614pt}}
+\gdef \LT@xxiv {\LT@entry 
+    {1}{27.17532pt}\LT@entry 
+    {5}{61.98824pt}\LT@entry 
+    {5}{30.28639pt}\LT@entry 
+    {5}{47.17274pt}\LT@entry 
+    {1}{48.95471pt}\LT@entry 
+    {5}{77.16762pt}\LT@entry 
+    {1}{38.67957pt}\LT@entry 
+    {1}{45.54503pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {S24}{Secondary outcomes of the protocol: mean training NRMSE and mean test NRMSE of every compartment, main and amendment runs (five paths per noise level).}}{11}{}\protected@file@percent }
+\newlabel{s:secondary}{{S24}{11}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S25}{Descriptive equivalence with a relative margin (post hoc): a contrast is called equivalent when its 90\% interval lies within $\pm 10\%$ of the mean test NRMSE of the comparator. The prespecified margin of $\pm 0.01$ is unchanged; this table only helps to read the inconclusive contrasts.}}{11}{}\protected@file@percent }
+\newlabel{s:relmargin}{{S25}{11}{}{}{}}
+\gdef \@abspage@last{12}

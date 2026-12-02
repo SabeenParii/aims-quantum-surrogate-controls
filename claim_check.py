@@ -177,4 +177,55 @@ add('results, discussion, limitations', 'longer cap: Q EXT 0.380 to 0.344, D 0.0
     round(q.test5000, 3) == .380 and round(q.test_nrmse, 3) == .344 and round(d.test5000, 3) == .037 and round(d.test_nrmse, 3) == .029
     and round(q.train_r2, 3) == .978 and round(q.train_r2_5000, 3) == .977 and q.at_cap == .5 and d.at_cap == .5)
 
+# Seventh round: Holm primary, readouts, TRW, exact attainment, amplification, relative margin
+import numpy as np
+hp = R6[R6.paths == 5]
+_ben = int(sum(
+    (hp[(hp.scenario == sc) & (hp.split == sp) & hp.contrast.isin([f'{c} - TR', f'{c} - D'])].holm_inverted == 'lower').sum() == 2
+    for sc in ('det', 's0.1', 's0.3') for sp in ('INT', 'EXT') for c in ('Q', 'QF')))
+add('abstract, methods, results, conclusion', 'benefit criterion (Q-TR and Q-D, QF-TR and QF-D both lower after Holm) met in no setting', _ben, 'zero', _ben == 0)
+add('results', 'Holm-adjusted counts over 36: 16 higher, 0 lower, 20 inconclusive; unadjusted differs in two', f"{(hp.holm_inverted == 'higher').sum()}/{(hp.holm_inverted == 'lower').sum()}/{(hp.holm_inverted == 'inconclusive').sum()}; {(hp.holm_inverted != hp.protocol_rule).sum()}",
+    '16/0/20; 2', (hp.holm_inverted == 'higher').sum() == 16 and (hp.holm_inverted == 'lower').sum() == 0 and (hp.holm_inverted != hp.protocol_rule).sum() == 2)
+p20 = R6[R6.paths == 20]
+add('results', '20 paths: 6 higher after Holm, 2 more by interval alone', f"{(p20.holm_inverted == 'higher').sum()}, {((p20.protocol_rule == 'higher') & (p20.holm_inverted != 'higher')).sum()}", '6, 2',
+    (p20.holm_inverted == 'higher').sum() == 6 and ((p20.protocol_rule == 'higher') & (p20.holm_inverted != 'higher')).sum() == 2)
+r = hp[(hp.scenario == 'det') & (hp.split == 'EXT') & (hp.contrast == 'Q - Q0')].iloc[0]
+add('results', 'det EXT Q-Q0 0.180, Holm p 0.081, interval 0.008 to 0.327', f"{r['diff']:.4f}, {r.p_inv_holm:.4f}, {r.ci_lo:.4f} to {r.ci_hi:.4f}", 'round',
+    round(r['diff'], 3) == .180 and round(r.p_inv_holm, 3) == .081 and round(r.ci_lo, 3) == .008 and round(r.ci_hi, 3) == .327 and r.holm_inverted == 'inconclusive')
+RO = pd.read_csv('results_r7_readout.csv').set_index(['features', 'model', 'split'])
+g = lambda f, m, sp, c='test': RO.loc[(f, m, sp), c]
+rq, rd, rq0, rtr = (g('random, as initialized', m, 'EXT') for m in ('Q', 'D', 'Q0', 'TR'))
+add('abstract, discussion', 'random Q readout EXT mean 0.50 (median 0.33), tanh 0.007, Q0 and TR 0.12; rule: function class', f"{rq:.4f} ({g('random, as initialized','Q','EXT','test_median'):.4f}), {rd:.4f}, {rq0:.4f}, {rtr:.4f}",
+    'Q >= 0.3 and D < 0.05; rounding', rq >= .3 and rd < .05 and round(rq, 2) == .50 and round(g('random, as initialized','Q','EXT','test_median'), 2) == .33 and round(rd, 3) == .007 and round(rq0, 2) == .12 and round(rtr, 2) == .12)
+add('discussion', 'every readout train error <= 0.004; trained Q readout EXT 0.49 vs network 0.38; INT readouts <= 0.007 vs networks 0.008 to 0.043',
+    f"{RO.train.max():.4f}; {g('trained (main runs)','Q','EXT'):.4f} vs {g('trained (main runs)','Q','EXT','network_test'):.4f}; {RO.xs('INT', level='split').test.max():.4f}",
+    'round', RO.train.max() <= .0045 and round(g('trained (main runs)','Q','EXT'), 2) == .49 and round(g('trained (main runs)','Q','EXT','network_test'), 2) == .38
+    and RO.xs('INT', level='split').test.max() < .0075 and round(RO.xs('INT', level='split').network_test.min(), 3) == .008 and round(RO.xs('INT', level='split').network_test.max(), 3) == .043)
+TW = pd.read_csv('results_r7_trw.csv')
+t = lambda sp, c: TW[(TW.split == sp) & (TW.contrast == c)].iloc[0]
+add('abstract, results, discussion, conclusion', 'TRW: Q-TRW EXT 0.127 (0.067 to 0.183) higher after Holm; INT inconclusive', f"{t('EXT','Q - TRW')['diff']:.4f} ({t('EXT','Q - TRW').ci_lo:.4f}, {t('EXT','Q - TRW').ci_hi:.4f}) {t('EXT','Q - TRW').holm_verdict}; INT {t('INT','Q - TRW').holm_verdict}",
+    'round', round(t('EXT','Q - TRW')['diff'], 3) == .127 and round(t('EXT','Q - TRW').ci_lo, 3) == .067 and round(t('EXT','Q - TRW').ci_hi, 3) == .183 and t('EXT','Q - TRW').holm_verdict == 'higher' and t('INT','Q - TRW').holm_verdict == 'inconclusive')
+_O = pd.concat([A.load('runs_trw')]) if False else None
+import analysis as A
+OO = A.load('runs_trw')
+add('results', 'TRW mean EXT error 0.249', f"{OO[OO.kind == 'EXT'].test_macro_nrmse.mean():.4f}", 'round', round(OO[OO.kind == 'EXT'].test_macro_nrmse.mean(), 3) == .249)
+EXJ = json.load(open('results_r7_exact.json'))
+ok = all(r['nonzero'] and r['highest_power_half'] == r['bound'] for n in ('Q', 'Q0') for r in EXJ[n])
+add('Section 3', 'exact attainment: every leading coefficient nonzero, degree equals bound; smallest |c| for Q 3.9e-8', f"{ok}; {min(r['coef_abs'] for r in EXJ['Q']):.2e}", 'True; 3.9e-08',
+    ok and f"{min(r['coef_abs'] for r in EXJ['Q']):.1e}" == '3.9e-08')
+c = np.cos(0.7 * np.pi); kap = lambda s: (1 + c - 2 * np.cos(np.pi * s)) / (1 - c); Td = lambda d, x: np.cosh(d * np.arccosh(x))
+add('Section 6.1', 'kappa 1.28 at 0.8, 1.52 at 1; T15 1.2e6, T3 9.5; line 1.9', f"{kap(0.8):.4f}, {kap(1):.4f}, {Td(15, kap(1)):.3g}, {Td(3, kap(1)):.3g}, {(2 - 0.7) / 0.7:.3f}",
+    'round', round(kap(0.8), 2) == 1.28 and round(kap(1), 2) == 1.52 and round(Td(15, kap(1)) / 1e6, 1) == 1.2 and round(Td(3, kap(1)), 1) == 9.5 and round((2 - .7) / .7, 1) == 1.9)
+RM = pd.read_csv('results_r7_relmargin.csv')
+e5, e20 = RM[(RM.paths == 5)], RM[(RM.paths == 20)]
+add('limitations', 'relative margin: 0 of 36 five-path, 4 of 24 twenty-path, all s0.3 EXT', f"{e5.equivalent_rel.sum()} of {len(e5)}; {e20.equivalent_rel.sum()} of {len(e20)}; {set(zip(e20[e20.equivalent_rel].scenario, e20[e20.equivalent_rel].split))}",
+    'as stated', e5.equivalent_rel.sum() == 0 and len(e5) == 36 and e20.equivalent_rel.sum() == 4 and len(e20) == 24 and set(zip(e20[e20.equivalent_rel].scenario, e20[e20.equivalent_rel].split)) == {('s0.3', 'EXT')})
+
+CU = pd.read_csv('results_r7_curves.csv').set_index(['split', 'model'])
+qi, oth = CU.loc[('INT', 'Q'), 'final_loss'], CU.loc['INT'].drop('Q').final_loss
+add('discussion', 'curves: EXT final loss Q 1.8e-5, D 1.5e-5; all improving at cap; INT Q best epoch 1298 vs D 2617; Q INT loss about six times others',
+    f"{CU.loc[('EXT','Q'),'final_loss']:.2e}, {CU.loc[('EXT','D'),'final_loss']:.2e}; {CU.loc['EXT'].epoch_1pct.min()}; {CU.loc[('INT','Q'),'best_epoch']}, {CU.loc[('INT','D'),'best_epoch']}; ratio {qi / oth.max():.1f} to {qi / oth.min():.1f}",
+    'round', f"{CU.loc[('EXT','Q'),'final_loss']:.1e}" == '1.8e-05' and f"{CU.loc[('EXT','D'),'final_loss']:.1e}" == '1.5e-05' and CU.loc['EXT'].epoch_1pct.min() >= 4900
+    and CU.loc[('INT','Q'),'best_epoch'] == 1298 and CU.loc[('INT','D'),'best_epoch'] == 2617 and 5 <= qi / oth.max() and qi / oth.min() <= 7.5)
+
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

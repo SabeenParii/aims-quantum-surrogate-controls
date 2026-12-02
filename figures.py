@@ -54,7 +54,7 @@ lab = {'det': 'deterministic', 's0.1': '$\\sigma$ = 0.1', 's0.3': '$\\sigma$ = 0
 CONS = ('Q - TR', 'Q - D', 'Q - Q0', 'QF - TR', 'QF - D', 'QF - QF0')
 cols = {'TR': '#1b6ca8', 'D': '#c0392b', 'Q0': '#7d7d7d', 'QF0': '#7d7d7d'}
 mk = {'Q': 'o', 'QF': 's'}
-fig, axs = plt.subplots(1, 2, figsize=(9, 6.4), sharey=True)
+fig, axs = plt.subplots(1, 2, figsize=(6.4, 6.2), sharey=True)
 for a, kind in zip(axs, ('INT', 'EXT')):
     sub = C[C.split == kind]
     y = 0
@@ -67,7 +67,7 @@ for a, kind in zip(axs, ('INT', 'EXT')):
             prot = (r.ci_lo > 0 or r.ci_hi < 0)
             adj = INV[(r.scenario, r.split, r.contrast)] < 0.05
             a.plot([r.ci_lo, r.ci_hi], [y, y], color=c, lw=1.4)
-            a.plot(r['diff'], y, mk[m], ms=5, mec=c, mew=1.2, mfc=c if prot else 'white')
+            a.plot(r['diff'], y, mk[m], ms=5, mec=c, mew=1.2, mfc=c if adj else 'white')
             if prot and not adj:
                 a.plot(r['diff'], y, mk[m], ms=10, mec='k', mew=0.9, mfc='none')
             ticks.append(y)
@@ -77,16 +77,16 @@ for a, kind in zip(axs, ('INT', 'EXT')):
     a.axvline(0, color='k', lw=0.7)
     a.axvspan(-0.01, 0.01, color='#dddddd', lw=0)
     a.set_title('(a) interpolation (INT)' if kind == 'INT' else '(b) extrapolation (EXT)')
-    a.set_xlabel('difference in macro test NRMSE\n(positive: circuit has higher error)')
+    a.set_xlabel('difference in macro test NRMSE\n(positive: circuit has higher error)', fontsize=8.5)
     a.set_yticks(ticks)
-    a.set_yticklabels(tl, fontsize=7)
-h = [Line2D([], [], marker='o', ls='', color='k', mfc='k', label='Q, difference (protocol rule)'),
+    a.set_yticklabels(tl, fontsize=8.5)
+h = [Line2D([], [], marker='o', ls='', color='k', mfc='k', label='Q, difference after Holm'),
      Line2D([], [], marker='o', ls='', color='k', mfc='white', label='Q, inconclusive'),
-     Line2D([], [], marker='s', ls='', color='k', mfc='k', label='QF, difference (protocol rule)'),
+     Line2D([], [], marker='s', ls='', color='k', mfc='k', label='QF, difference after Holm'),
      Line2D([], [], marker='s', ls='', color='k', mfc='white', label='QF, inconclusive')]
-h.append(Line2D([], [], marker='o', ls='', color='k', mfc='none', ms=10, label='inconclusive after Holm'))
-fig.legend(handles=h, loc='lower center', ncol=5, frameon=False, fontsize=7)
-fig.tight_layout(rect=(0, 0.04, 1, 1))
+h.append(Line2D([], [], marker='o', ls='', color='k', mfc='none', ms=10, label='interval excludes zero, inconclusive after Holm'))
+fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, fontsize=8.5)
+fig.tight_layout(rect=(0, 0.08, 1, 1))
 fig.savefig('figures/fig2_contrasts.pdf')
 fig.savefig('figures/fig2_contrasts.png', dpi=300)
 

@@ -16,10 +16,10 @@ def ctab(D, cap, label, extra=None):
     return '\n'.join(L)
 df = pd.concat([A.load('runs'), A.load('runs_extra')], ignore_index=True)
 df = df[df.dataset.isin(['det', 's0.1', 's0.3'])].drop_duplicates(subset=['dataset', 'path', 'kind', 'model', 'seed'])
-out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath}",
+out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath,graphicx}",
        r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file 1) /Author (Sabeen Parii)}", r"\begin{document}",
-       r"\noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a breast cancer cardiotoxicity model}\\[6pt]",
-       r"All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero; the protocol rule, a 95\% interval that excludes zero, can be read from the interval column. Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S18 are post hoc.\par\medskip\footnotesize"]
+       r"\noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a cardiotoxicity model}\\[6pt]",
+       r"All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test, the primary verdict of the main text: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast verdict of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone. Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S25 are post hoc.\par\medskip\footnotesize"]
 # S1 R2
 g = df.groupby(['dataset', 'kind', 'model']).agg(train=('train_macro_r2', 'mean'), test=('test_macro_r2', 'mean'), test_med=('test_macro_r2', 'median'),
     nr=('test_macro_nrmse', 'mean'), nr_sd=('test_macro_nrmse', 'std'), n=('test_macro_nrmse', 'size'), sec=('seconds', 'mean')).reset_index()
@@ -98,19 +98,19 @@ L.append(r"\bottomrule\end{longtable}\endgroup"); out.append('\n'.join(L))
 import os
 if os.path.exists('results_scaling_contrasts.csv'):
     QS = pd.read_csv('results_scaling_contrasts.csv')
-    L = [r"\begin{longtable}{@{}llrcrll@{}}", r"\caption{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; protocol rule: 95\% interval alone.}\label{s:qs}\\", r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead"]
+    L = [r"\begin{longtable}{@{}llrcrll@{}}", r"\caption{Circuit QS with trainable input scaling on deterministic data (post hoc, plan written before the runs; ten seeds; 1,169 parameters against 1,154 for the controls). Mean macro test NRMSE of QS: 0.048 on INT and 0.412 on EXT. Learned scales: median 0.97, 90\% between 0.68 and 1.25, range 0.26 to 1.62. Holm correction within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; interval alone: 95\% interval excludes zero.}\label{s:qs}\\", r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Interval alone\\\midrule\endhead"]
     for _, r in QS.iterrows():
         v = {'higher': 'Higher error', 'lower': 'Lower error', 'inconclusive': 'Inconclusive'}
         L.append(f"{r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {v[r.article_rule]} & {v[r.protocol_rule]}\\\\")
     L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 V6 = {'higher': 'Higher error', 'lower': 'Lower error', 'inconclusive': 'Inconclusive'}
 for fn, lab, cap in (
-    ('results_osc', 's:osc', r"Positive control for the spectral check: periodically forced model, deterministic data (post hoc, plan written before the runs; ten seeds). Each compartment is a sinusoid whose frequency lies inside the spectrum of Q and outside that of Q0. Holm correction over three contrasts within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; protocol rule: 95\% interval alone."),
+    ('results_osc', 's:osc', r"Positive control for the spectral check: periodically forced model, deterministic data (post hoc, plan written before the runs; ten seeds). Each compartment is a sinusoid whose frequency lies inside the spectrum of Q and outside that of Q0. Holm correction over three contrasts within each split. Verdict: Holm-adjusted test of Section 4.4 of the main text; interval alone: 95\% interval excludes zero."),
     ('results_long', 's:long', r"Longer training: cap of 20,000 epochs instead of 5,000, deterministic data (post hoc, plan written before the runs; ten seeds). Holm correction over four contrasts within each split. Verdicts as in Table S17.")):
     if not os.path.exists(fn + '_contrasts.csv'):
         continue
     C = pd.read_csv(fn + '_contrasts.csv'); Lv = pd.read_csv(fn + '_levels.csv')
-    L = [r"\begin{longtable}{@{}llrcrll@{}}", r"\caption{" + cap + r"}\label{" + lab + r"}\\", r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Protocol rule\\\midrule\endhead"]
+    L = [r"\begin{longtable}{@{}llrcrll@{}}", r"\caption{" + cap + r"}\label{" + lab + r"}\\", r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict & Interval alone\\\midrule\endhead"]
     for _, r in C.iterrows():
         L.append(f"{r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_inv_holm)} & {V6[r.holm_inverted]} & {V6[r.protocol_rule]}\\\\")
     L.append(r"\midrule\multicolumn{7}{@{}l}{Mean test NRMSE (training $R^2$; share of runs at the epoch cap; median best epoch)}\\")
@@ -118,6 +118,7 @@ for fn, lab, cap in (
         extra = f"; change from 5,000 epochs {f3(r.change)}" if 'change' in Lv and pd.notna(r.get('change')) else ''
         L.append(f"{r.kind} & {r.model} & {f3(r.test_nrmse)} & \\multicolumn{{4}}{{l}}{{({r.train_r2:.3f}; {r.at_cap:.1f}; {int(r.best_epoch)}{extra})}}\\\\")
     L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
+exec(open('supp_r7_block.py').read())
 import re
 def cont(t):
     m = re.search(r"(\\caption\{.*?\}\\label\{[^}]*\}\\\\)\n(\\toprule .*?\\\\)\\midrule\\endhead", t, re.S)

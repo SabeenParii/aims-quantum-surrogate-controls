@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  2 DEC 2026 22:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  2 DEC 2026 23:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -180,6 +180,16 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count279
 \@thisrulewidth=\dimen172
 )
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen173
+\ar@mcellbox=\box53
+\extrarowheight=\dimen174
+\NC@list=\toks30
+\extratabsurround=\skip56
+\backup@length=\skip57
+\ar@cellbox=\box54
+)
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2024-01-20 v7.01h Hypertext links for LaTeX
 
@@ -230,7 +240,7 @@ Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count281
 )
-\@linkdim=\dimen173
+\@linkdim=\dimen175
 \Hy@linkcounter=\count282
 \Hy@pagecounter=\count283
 
@@ -263,7 +273,7 @@ Package hyperref Info: Bookmarks ON on input line 4446.
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4784.
-\XeTeXLinkMargin=\dimen174
+\XeTeXLinkMargin=\dimen176
 
 (/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -273,8 +283,8 @@ Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
 \Fld@menulength=\count286
-\Field@Width=\dimen175
-\Fld@charsize=\dimen176
+\Field@Width=\dimen177
+\Fld@charsize=\dimen178
 Package hyperref Info: Hyper figures OFF on input line 6063.
 Package hyperref Info: Link nesting OFF on input line 6068.
 Package hyperref Info: Hyper index ON on input line 6071.
@@ -313,7 +323,7 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 85.
 )
-\Hy@SectionHShift=\skip56
+\Hy@SectionHShift=\skip58
 )
 (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
@@ -338,15 +348,15 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
 
 (/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
-\bibhang=\skip57
-\bibsep=\skip58
+\bibhang=\skip59
+\bibsep=\skip60
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count293
 )
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count294
-\l__pdf_internal_box=\box53
+\l__pdf_internal_box=\box55
 )
 (./main.aux)
 \openout1 = `main.aux'.
@@ -407,16 +417,16 @@ LaTeX Font Info:    ... okay on input line 11.
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count295
-\scratchdimen=\dimen177
-\scratchbox=\box54
+\scratchdimen=\dimen179
+\scratchbox=\box56
 \nofMPsegments=\count296
 \nofMParguments=\count297
-\everyMPshowfont=\toks30
+\everyMPshowfont=\toks31
 \MPscratchCnt=\count298
-\MPscratchDim=\dimen178
+\MPscratchDim=\dimen180
 \MPnumerator=\count299
 \makeMPintoPDFobject=\count300
-\everyMPtoPDFconversion=\toks31
+\everyMPtoPDFconversion=\toks32
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 
@@ -459,13 +469,13 @@ Overfull \hbox (48.60408pt too wide) in paragraph at lines 13--13
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4]
-<../figures/fig1_data_splits.pdf, id=240, 867.24pt x 375.804pt>
+<../figures/fig1_data_splits.pdf, id=241, 867.24pt x 375.804pt>
 File: ../figures/fig1_data_splits.pdf Graphic file (type pdf)
 <use ../figures/fig1_data_splits.pdf>
 Package pdftex.def Info: ../figures/fig1_data_splits.pdf  used on input line 11
 3.
 (pdftex.def)             Requested size: 455.24411pt x 197.27138pt.
- [5 <../figures/fig1_data_splits.pdf>] [6]
+ [5 <../figures/fig1_data_splits.pdf>] [6] [7]
 Overfull \hbox (21.41801pt too wide) in paragraph at lines 169--170
 []\OT1/cmr/m/n/10.95 For Q, a dynamic-programming search over the $4[]$ Pauli s
 trings gives the bounds $(12\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 10\OML/cmm
@@ -473,96 +483,69 @@ trings gives the bounds $(12\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 10\OML/cmm
 OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 12)$
  []
 
-[7] [8]
+[8] [9]
 Underfull \hbox (badness 10000) in paragraph at lines 225--225
-[]\OT1/cmr/m/n/10 Data-generating
+[]|\OT1/cmr/m/n/10 Data-generating
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 228--228
-[]\OT1/cmr/m/n/10 Performance mea-
+[]|\OT1/cmr/m/n/10 Performance mea-
  []
 
-[9] [10] [11]
-Underfull \hbox (badness 10000) in paragraph at lines 257--257
-[]\OT1/cmr/m/n/10 Exact cir-cuit QF,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 260--260
-[]\OT1/cmr/m/n/10 Fixed fre-quen-cies
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 262--262
-[]\OT1/cmr/m/n/10 Learning rate per
- []
-
-
-Underfull \hbox (badness 2205) in paragraph at lines 265--265
-[]\OT1/cmr/m/n/10 20 paths per noise
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 268--268
-[]\OT1/cmr/m/n/10 Positive con-trol,
- []
-
-
-Overfull \hbox (29.11821pt too wide) in paragraph at lines 279--288
+[10] [11]
+Overfull \hbox (29.11821pt too wide) in paragraph at lines 283--292
  [][] 
  []
 
-<../figures/fig2_contrasts.pdf, id=388, 650.43pt x 462.52798pt>
+<../figures/fig2_contrasts.pdf, id=396, 462.52798pt x 448.07399pt>
 File: ../figures/fig2_contrasts.pdf Graphic file (type pdf)
 <use ../figures/fig2_contrasts.pdf>
-Package pdftex.def Info: ../figures/fig2_contrasts.pdf  used on input line 291.
+Package pdftex.def Info: ../figures/fig2_contrasts.pdf  used on input line 295.
 
-(pdftex.def)             Requested size: 400.61703pt x 284.88705pt.
-(./tab_contrasts.tex) [12] [13 <../figures/fig2_contrasts.pdf>] [14]
-(./tab_amend.tex
-Overfull \hbox (3.73257pt too wide) in paragraph at lines 4--26
- [][] 
+(pdftex.def)             Requested size: 455.24411pt x 441.03755pt.
+(./tab_contrasts.tex) [12] [13 <../figures/fig2_contrasts.pdf>]
+(./tab_amend.tex) [14] (./tab_posthoc.tex) [15] [16] [17] (./tab_ridge.tex)
+Overfull \hbox (3.0274pt too wide) in paragraph at lines 361--362
+[][]\OT1/cmr/bx/n/10.95 Proposition 6.1. []\OT1/cmr/m/it/10.95 Let $\OML/cmm/m/
+it/10.95 d \OMS/cmsy/m/n/10.95 ^^U \OT1/cmr/m/n/10.95 1$ \OT1/cmr/m/it/10.95 an
+d $\OML/cmm/m/it/10.95 s \OMS/cmsy/m/n/10.95 2 \OT1/cmr/m/n/10.95 (\OML/cmm/m/i
+t/10.95 a; \OT1/cmr/m/n/10.95 1]$\OT1/cmr/m/it/10.95 . Among all co-sine poly-n
+o-mi-als $\OML/cmm/m/it/10.95 p\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 s\OT1/cm
+r/m/n/10.95 ) = [][] \OML/cmm/m/it/10.95 a[] [] k^^Ys$
  []
 
-) [15] (./tab_posthoc.tex) [16] [17] (./tab_ridge.tex) [18] [19] [20]
-Overfull \hbox (7.4548pt too wide) in paragraph at lines 395--396
+[18] [19] [20] [21]
+Overfull \hbox (7.4548pt too wide) in paragraph at lines 405--406
 \OT1/cmr/m/n/10.95 Applied to a pub-lished sur-ro-gate of a breast can-cer car-
 diotox-i-c-ity model, a pre-spec-i-fied, parameter-
  []
 
-[21]
-Overfull \hbox (1.38864pt too wide) in paragraph at lines 415--416
-\OT1/cmr/m/n/10.95 amend-ment in com-mit fe82975; their SHA-256 check-sums are 
-\OT1/cmtt/m/n/10 0718dcc5d6c880c181f094b7391e9ae3
- []
-
-
-Overfull \hbox (74.30153pt too wide) in paragraph at lines 415--416
-\OT1/cmtt/m/n/10 a9b3f02f51122436f72427120889e024 \OT1/cmr/m/n/10.95 and \OT1/c
-mtt/m/n/10 15a75b3accf464659934dd20e2a44d7a7411c2c1791955fea11c9103e414f403\OT1
-/cmr/m/n/10.95 . 
- []
-
 [22]
-Underfull \hbox (badness 6592) in paragraph at lines 422--423
+Overfull \hbox (61.40787pt too wide) in paragraph at lines 425--426
+\OT1/cmr/m/n/10.95 fe82975; their SHA-256 check-sums are \OT1/cmtt/m/n/10 0718d
+cc5d6c880c181f094b7391e9ae3a9b3f02f51122436f72427120889e024
+ []
+
+
+Underfull \hbox (badness 6592) in paragraph at lines 432--433
 []\OT1/cmr/m/n/10.95 O. Kyri-ienko, A.E. Paine, V.E. Elfv-ing, Solv-ing non-lin
 -ear dif-fer-en-tial equa-
  []
 
 
-Underfull \hbox (badness 5288) in paragraph at lines 422--423
+Underfull \hbox (badness 5288) in paragraph at lines 432--433
 \OT1/cmr/m/n/10.95 tions with dif-fer-en-tiable quan-tum cir-cuits, Phys. Rev. 
 A 103 (2021) 052416.
  []
 
 
-Underfull \hbox (badness 1087) in paragraph at lines 427--428
+Underfull \hbox (badness 1087) in paragraph at lines 437--438
 \OT1/cmr/m/n/10.95 of vari-a-tional quantum-machine-learning mod-els, Phys. Rev
 . A 103 (2021) 032430.
  []
 
-[23] [24] (./main.aux)
+[23] [24] [25] [26] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -571,13 +554,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C37D73B49C92E625223BC96A02AB7B56;5927.
  ) 
 Here is how much of TeX's memory you used:
- 11401 strings out of 476106
- 171529 string characters out of 5793933
- 1954975 words of memory out of 5000000
- 33129 multiletter control sequences out of 15000+600000
+ 11477 strings out of 476106
+ 172656 string characters out of 5793933
+ 1969975 words of memory out of 5000000
+ 33197 multiletter control sequences out of 15000+600000
  570356 words of font info for 84 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,12n,79p,1951b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,2121b,606s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </root/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/tex
@@ -601,10 +584,10 @@ ts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.p
 fb>
-Output written on main.pdf (24 pages, 1026101 bytes).
+Output written on main.pdf (26 pages, 1037393 bytes).
 PDF statistics:
- 705 PDF objects out of 1000 (max. 8388607)
- 525 compressed objects within 6 object streams
- 128 named destinations out of 1000 (max. 500000)
+ 732 PDF objects out of 1000 (max. 8388607)
+ 549 compressed objects within 6 object streams
+ 133 named destinations out of 1000 (max. 500000)
  267 words of extra memory for PDF output out of 10000 (max. 10000000)
 
