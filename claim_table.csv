@@ -67,3 +67,8 @@ Section 3,"exact attainment: every leading coefficient nonzero, degree equals bo
 Section 6.1,"kappa 1.28 at 0.8, 1.52 at 1; T15 1.2e6, T3 9.5; line 1.9","1.2787, 1.5192, 1.2e+06, 9.47, 1.857",round,True
 limitations,"relative margin: 0 of 36 five-path, 4 of 24 twenty-path, all s0.3 EXT","0 of 36; 4 of 24; {('s0.3', 'EXT')}",as stated,True
 discussion,"curves: EXT final loss Q 1.8e-5, D 1.5e-5; all improving at cap; INT Q best epoch 1298 vs D 2617; Q INT loss about six times others","1.77e-05, 1.48e-05; 4985.0; 1298.0, 2617.0; ratio 5.8 to 6.9",round,True
+Section 2,Corollary 2.2: block abscissae -0.038 and -0.090 below 0.0388,"-0.0380, -0.0896, 0.0388, full 0.0388",round; full equals E block,True
+results,"QF-QF0 s0.3 EXT -0.034 (-0.076, -0.005), interval lower, Holm p 0.071","-0.0339 (-0.0758, -0.0045) lower, 0.0714",round,True
+results,"20 paths: 8 of 24 interval above zero, 6 also after Holm, none below","8, 6, 0","8, 6, 0",True
+results,det: Q higher than TR and Q0 on INT; QF higher than TR and QF0 in both splits (interval),"['higher', 'higher', 'higher', 'higher', 'higher', 'higher']",all higher,True
+results,"s0.1: QF higher than all on INT and than D on EXT; s0.3: all Q inconclusive, QF-TR INT higher","['higher', 'higher', 'higher', 'higher', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'higher']",as stated,True

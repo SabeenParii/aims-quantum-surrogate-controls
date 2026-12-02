@@ -56,7 +56,7 @@ abbr = (r"\section*{Abbreviations}" "\n"
         r"HQNN: hybrid quantum neural network; INT: interpolation split; L: linear feature layer; NRMSE: normalized root mean squared error; "
         r"Q: standard data re-uploading circuit with five qubits; Q0: Q without CNOT gates; QF: exact published circuit; "
         r"QF0: QF without CNOT gates; QS: Q with trainable input scaling; SDE: stochastic differential equation; "
-        r"TR: trigonometric feature layer; TRF: trigonometric feature layer with fixed frequencies." "\n\n")
+        r"TR: trigonometric feature layer; TRF: trigonometric feature layer with fixed frequencies; TRW: TR with a wider initialization of its frequencies." "\n\n")
 tex = r"""\documentclass{aims}
 \usepackage{txfonts}
 \usepackage{booktabs}

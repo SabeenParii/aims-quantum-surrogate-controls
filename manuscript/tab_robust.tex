@@ -1,0 +1,23 @@
+\begin{table}[t]\centering\footnotesize
+\caption{Post hoc checks, each with its question, its key result and its effect on the main result. Differences in macro test NRMSE with 95\% intervals; a positive difference means that the first model had the larger error. Supplementary file 1 gives every contrast.}\label{tab:robust}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.3cm}}\toprule
+Check & Question & Key result & Main result\\\midrule
+Linear layer L & Is a nonlinear feature layer needed? & L$-$D, det.\ EXT: $-0.002$ ($-0.004$, $-0.001$) & Unchanged\\
+Second initial state & Does the result depend on the initial state? & Q$-$D, det.\ EXT: 0.319 (0.231, 0.410) & Unchanged\\
+Learning rate per model & Was the shared rate unfair to the circuit? & Q$-$D, det.\ EXT: 0.341 (0.223, 0.461) & Unchanged\\
+Linear output head & Does the sigmoid ceiling cause the gap? & Q$-$D, det.\ EXT: 0.445 (0.338, 0.549) & Unchanged\\
+Fixed frequencies TRF & Do fixed input frequencies cause the gap? & Q$-$TRF, det.\ EXT: 0.230 (0.130, 0.324) & Unchanged\\
+Deterministic target & Does the circuit remove noise better? & Q$-$D, $\sigma=0.1$ EXT: 0.184 (0.075, 0.286) & Unchanged\\
+Without $E$, $E$ alone & Does $E$ drive the noisy results? & All 24 contrasts at $\sigma=0.3$ inconclusive & Unchanged\\
+Trainable scaling QS & Does a trainable encoding help? & QS$-$D, det.\ EXT: 0.375 (0.265, 0.479) & Unchanged\\
+Longer training & Is the gap a matter of training time? & Q$-$D, det.\ EXT, 20,000 epochs: 0.315 (0.236, 0.396) & Unchanged\\
+Training curves & Did the circuits train? & Final training loss, det.\ EXT: Q $1.8\times10^{-5}$, D $1.5\times10^{-5}$ & Unchanged\\
+Readouts of fixed features & Function class or training? & Ridge readout, det.\ EXT: random Q features 0.50, random tanh features 0.007 & Function class\\
+20 paths per noise level & Do five paths hide an effect? & Q$-$D, $\sigma=0.1$ EXT: 0.157 (0.089, 0.240) & Unchanged\\
+Statistical methods & Do the verdicts depend on the method? & Benefit criterion met under none of six methods & Unchanged\\
+Positive control & Does the spectral check predict success? & Q$-$Q0, forced EXT: $-0.215$ ($-0.272$, $-0.158$); Q$-$D, forced EXT: $-0.060$ ($-0.124$, $0.005$) & Partly confirmed\\
+Wider initialization of TR & Was TR handicapped in the positive control? & Q$-$TRW, forced EXT: 0.127 (0.067, 0.183) & Spectrum, not circuit\\
+Exact attainment & Are the degree bounds attained? & All 30 leading coefficients of Q and Q0 nonzero & Bounds sharp\\\bottomrule
+\end{tabular}
+\end{table}

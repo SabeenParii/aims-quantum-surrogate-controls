@@ -67,7 +67,7 @@ for a, kind in zip(axs, ('INT', 'EXT')):
             prot = (r.ci_lo > 0 or r.ci_hi < 0)
             adj = INV[(r.scenario, r.split, r.contrast)] < 0.05
             a.plot([r.ci_lo, r.ci_hi], [y, y], color=c, lw=1.4)
-            a.plot(r['diff'], y, mk[m], ms=5, mec=c, mew=1.2, mfc=c if adj else 'white')
+            a.plot(r['diff'], y, mk[m], ms=5, mec=c, mew=1.2, mfc=c if prot else 'white')
             if prot and not adj:
                 a.plot(r['diff'], y, mk[m], ms=10, mec='k', mew=0.9, mfc='none')
             ticks.append(y)
@@ -80,14 +80,14 @@ for a, kind in zip(axs, ('INT', 'EXT')):
     a.set_xlabel('difference in macro test NRMSE\n(positive: circuit has higher error)', fontsize=8.5)
     a.set_yticks(ticks)
     a.set_yticklabels(tl, fontsize=8.5)
-h = [Line2D([], [], marker='o', ls='', color='k', mfc='k', label='Q, difference after Holm'),
+h = [Line2D([], [], marker='o', ls='', color='k', mfc='k', label='Q, difference (interval)'),
      Line2D([], [], marker='o', ls='', color='k', mfc='white', label='Q, inconclusive'),
-     Line2D([], [], marker='s', ls='', color='k', mfc='k', label='QF, difference after Holm'),
+     Line2D([], [], marker='s', ls='', color='k', mfc='k', label='QF, difference (interval)'),
      Line2D([], [], marker='s', ls='', color='k', mfc='white', label='QF, inconclusive')]
-h.append(Line2D([], [], marker='o', ls='', color='k', mfc='none', ms=10, label='interval excludes zero, inconclusive after Holm'))
+h.append(Line2D([], [], marker='o', ls='', color='k', mfc='none', ms=10, label='inconclusive after Holm'))
 fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, fontsize=8.5)
-fig.tight_layout(rect=(0, 0.08, 1, 1))
-fig.savefig('figures/fig2_contrasts.pdf')
+fig.tight_layout(rect=(0, 0.09, 1, 1))
+fig.savefig('figures/fig2_contrasts.pdf', bbox_inches='tight')
 fig.savefig('figures/fig2_contrasts.png', dpi=300)
 
 # Figure 3: per-compartment test NRMSE, INT split

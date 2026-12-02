@@ -228,4 +228,22 @@ add('discussion', 'curves: EXT final loss Q 1.8e-5, D 1.5e-5; all improving at c
     'round', f"{CU.loc[('EXT','Q'),'final_loss']:.1e}" == '1.8e-05' and f"{CU.loc[('EXT','D'),'final_loss']:.1e}" == '1.5e-05' and CU.loc['EXT'].epoch_1pct.min() >= 4900
     and CU.loc[('INT','Q'),'best_epoch'] == 1298 and CU.loc[('INT','D'),'best_epoch'] == 2617 and 5 <= qi / oth.max() and qi / oth.min() <= 7.5)
 
+AB = json.load(open('results_r8_abscissa.json'))['sigma=0.3']
+add('Section 2', 'Corollary 2.2: block abscissae -0.038 and -0.090 below 0.0388', f"{AB['abscissa_XBCR']:.4f}, {AB['abscissa_cross']:.4f}, {AB['E_block']:.4f}, full {AB['abscissa_full']:.4f}", 'round; full equals E block',
+    round(AB['abscissa_XBCR'], 3) == -.038 and round(AB['abscissa_cross'], 3) == -.090 and abs(AB['abscissa_full'] - AB['E_block']) < 1e-12 and AB['abscissa_XBCR'] < AB['E_block'])
+h5 = R6[R6.paths == 5]
+g5 = lambda sc, sp, c: h5[(h5.scenario == sc) & (h5.split == sp) & (h5.contrast == c)].iloc[0]
+r = g5('s0.3', 'EXT', 'QF - QF0')
+add('results', 'QF-QF0 s0.3 EXT -0.034 (-0.076, -0.005), interval lower, Holm p 0.071', f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f}) {r.protocol_rule}, {r.p_inv_holm:.4f}", 'round',
+    round(r['diff'], 3) == -.034 and round(r.ci_lo, 3) == -.076 and round(r.ci_hi, 3) == -.005 and r.protocol_rule == 'lower' and round(r.p_inv_holm, 3) == .071)
+p20 = R6[R6.paths == 20]
+add('results', '20 paths: 8 of 24 interval above zero, 6 also after Holm, none below', f"{(p20.protocol_rule == 'higher').sum()}, {(p20.holm_inverted == 'higher').sum()}, {(p20.protocol_rule == 'lower').sum()}", '8, 6, 0',
+    (p20.protocol_rule == 'higher').sum() == 8 and (p20.holm_inverted == 'higher').sum() == 6 and (p20.protocol_rule == 'lower').sum() == 0)
+add('results', 'det: Q higher than TR and Q0 on INT; QF higher than TR and QF0 in both splits (interval)', str([g5('det', sp, c).protocol_rule for sp, c in (('INT','Q - TR'),('INT','Q - Q0'),('INT','QF - TR'),('EXT','QF - TR'),('INT','QF - QF0'),('EXT','QF - QF0'))]),
+    'all higher', all(g5('det', sp, c).protocol_rule == 'higher' for sp, c in (('INT','Q - TR'),('INT','Q - Q0'),('INT','QF - TR'),('EXT','QF - TR'),('INT','QF - QF0'),('EXT','QF - QF0'))))
+add('results', 's0.1: QF higher than all on INT and than D on EXT; s0.3: all Q inconclusive, QF-TR INT higher',
+    str([g5('s0.1','INT',c).protocol_rule for c in ('QF - TR','QF - D','QF - QF0')] + [g5('s0.1','EXT','QF - D').protocol_rule] + [g5('s0.3',sp,c).protocol_rule for sp in ('INT','EXT') for c in ('Q - TR','Q - D','Q - Q0')] + [g5('s0.3','INT','QF - TR').protocol_rule]),
+    'as stated', all(g5('s0.1','INT',c).protocol_rule == 'higher' for c in ('QF - TR','QF - D','QF - QF0')) and g5('s0.1','EXT','QF - D').protocol_rule == 'higher'
+    and all(g5('s0.3',sp,c).protocol_rule == 'inconclusive' for sp in ('INT','EXT') for c in ('Q - TR','Q - D','Q - Q0')) and g5('s0.3','INT','QF - TR').protocol_rule == 'higher')
+
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

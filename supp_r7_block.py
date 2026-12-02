@@ -4,8 +4,8 @@ STAB = r"""\begin{table}[h]\centering\small
 \caption{Verdicts of the 36 prespecified and amendment contrasts under six inferential methods (post hoc comparison). Higher and lower refer to the error of the circuit; the sign-flip test applies to the 12 deterministic contrasts only. Twenty-nine contrasts had the same verdict under every method. The Holm-adjusted inverted test, the earlier conjunctive rule and the simultaneous Bonferroni intervals agreed in all 36, and the exact sign-flip test agreed with them in every deterministic contrast (Table S10). The unadjusted interval differed from them in deterministic extrapolation Q$-$Q0 and QF$-$QF0 at $\sigma=0.3$ on extrapolation. With Holm correction over all 18 prespecified contrasts instead of within each setting, only Q$-$TR on deterministic interpolation would become inconclusive. The random-effects analysis was the most conservative: Q$-$TR on deterministic interpolation, the three contrasts of QF on interpolation at $\sigma=0.1$ and QF$-$TR on interpolation at $\sigma=0.3$ were no longer significant, whereas Q$-$D remained significant on deterministic interpolation and extrapolation and at $\sigma=0.1$ on extrapolation. The Monte Carlo standard error of a bootstrap $p$-value was at most 0.005.}\label{s:stab}
 \begin{tabular}{lrrr}\toprule
 Method & Higher error & Lower error & Inconclusive\\\midrule
-Holm-adjusted inverted test (primary) & 16 & 0 & 20\\
-Unadjusted 95\% interval & 17 & 1 & 18\\
+Unadjusted 95\% interval (per-contrast rule of the protocol) & 17 & 1 & 18\\
+Holm-adjusted inverted test & 16 & 0 & 20\\
 Conjunctive rule: interval and centered Holm $p$ & 16 & 0 & 20\\
 Simultaneous Bonferroni interval & 16 & 0 & 20\\
 Random-effects $t$ interval, Holm & 11 & 0 & 25\\

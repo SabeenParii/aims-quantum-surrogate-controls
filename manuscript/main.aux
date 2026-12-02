@@ -23,121 +23,121 @@
 \citation{alrajhi2026}
 \citation{alrajhi2026}
 \citation{alrajhi2026}
+\citation{alrajhi2026}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Model formulation}{3}{section.2}\protected@file@percent }
 \newlabel{sec:model}{{2}{3}{Model formulation}{section.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Deterministic model}{3}{subsection.2.1}\protected@file@percent }
 \newlabel{eq:model}{{1}{3}{Deterministic model}{equation.2.1}{}}
-\citation{alrajhi2026}
+\newlabel{eq:closed}{{2}{3}{Deterministic model}{equation.2.2}{}}
 \citation{petzold1983}
 \citation{alrajhi2026}
 \citation{higham2001}
 \citation{alrajhi2026}
+\citation{alrajhi2026}
+\citation{mao2007}
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Parameter values of the compartmental model, taken from Table 2 of \citep  {alrajhi2026}.}}{4}{table.1}\protected@file@percent }
 \newlabel{tab:par}{{1}{4}{Parameter values of the compartmental model, taken from Table 2 of \citep {alrajhi2026}}{table.1}{}}
-\newlabel{eq:closed}{{2}{4}{Deterministic model}{equation.2.2}{}}
 \newlabel{eq:ic}{{3}{4}{Deterministic model}{equation.2.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Stochastic model}{4}{subsection.2.2}\protected@file@percent }
 \newlabel{eq:sde}{{4}{4}{Stochastic model}{equation.2.4}{}}
+\newlabel{prop:moment}{{2.1}{4}{}{proposition.2.1}{}}
 \citation{alrajhi2026}
-\citation{mao2007}
-\citation{alrajhi2026}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Deterministic trajectories in black and stochastic sample paths for $\sigma =0.1$ in blue and $\sigma =0.3$ in orange, on a logarithmic axis. The dark band marks the test window and the light band the validation window of the interpolation split in the top row and the extrapolation split in the bottom row; the white region outside the two bands is the training region, from which 129 points were taken. The vertical ranges differ between panels.}}{5}{figure.1}\protected@file@percent }
-\newlabel{fig:data}{{1}{5}{Deterministic trajectories in black and stochastic sample paths for $\sigma =0.1$ in blue and $\sigma =0.3$ in orange, on a logarithmic axis. The dark band marks the test window and the light band the validation window of the interpolation split in the top row and the extrapolation split in the bottom row; the white region outside the two bands is the training region, from which 129 points were taken. The vertical ranges differ between panels}{figure.1}{}}
-\newlabel{prop:moment}{{2.1}{5}{}{proposition.2.1}{}}
 \newlabel{eq:moments}{{5}{5}{Stochastic model}{equation.2.5}{}}
+\newlabel{cor:sharp}{{2.2}{5}{}{proposition.2.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Surrogate models}{5}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Shared regression head}{5}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:head}{{6}{5}{Shared regression head}{equation.3.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The hybrid circuit Q and its version without entanglement Q0}{5}{subsection.3.2}\protected@file@percent }
 \citation{alrajhi2026}
 \citation{perez2020}
 \citation{schuld2021,caro2021}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Surrogate models}{6}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Shared regression head}{6}{subsection.3.1}\protected@file@percent }
-\newlabel{eq:head}{{6}{6}{Shared regression head}{equation.3.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}The hybrid circuit Q and its version without entanglement Q0}{6}{subsection.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Deterministic trajectories in black and stochastic sample paths for $\sigma =0.1$ in blue and $\sigma =0.3$ in orange, on a logarithmic axis. The dark band marks the test window and the light band the validation window of the interpolation split in the top row and the extrapolation split in the bottom row; the white region outside the two bands is the training region, from which 129 points were taken. The vertical ranges differ between panels.}}{6}{figure.1}\protected@file@percent }
+\newlabel{fig:data}{{1}{6}{Deterministic trajectories in black and stochastic sample paths for $\sigma =0.1$ in blue and $\sigma =0.3$ in orange, on a logarithmic axis. The dark band marks the test window and the light band the validation window of the interpolation split in the top row and the extrapolation split in the bottom row; the white region outside the two bands is the training region, from which 129 points were taken. The vertical ranges differ between panels}{figure.1}{}}
 \newlabel{eq:state}{{7}{6}{The hybrid circuit Q and its version without entanglement Q0}{equation.3.7}{}}
 \newlabel{prop:spectrum}{{3.1}{6}{}{proposition.3.1}{}}
 \newlabel{eq:spectrum}{{8}{6}{}{equation.3.8}{}}
 \newlabel{cor:degree}{{3.2}{7}{}{proposition.3.2}{}}
 \newlabel{prop:pauli}{{3.3}{7}{}{proposition.3.3}{}}
 \citation{angrisani2025}
+\citation{rivlin1990}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Extrapolation beyond the training window}{8}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:amplify}{{3.3}{8}{Extrapolation beyond the training window}{subsection.3.3}{}}
+\newlabel{eq:kappa}{{9}{8}{Extrapolation beyond the training window}{equation.3.9}{}}
+\newlabel{prop:amplify}{{3.4}{8}{}{proposition.3.4}{}}
 \citation{alrajhi2026}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Feature maps compared in front of the shared head. Every map except L has 45 trainable parameters, so every model except L has 1,154.}}{8}{table.2}\protected@file@percent }
-\newlabel{tab:maps}{{2}{8}{Feature maps compared in front of the shared head. Every map except L has 45 trainable parameters, so every model except L has 1,154}{table.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Classical controls}{8}{subsection.3.3}\protected@file@percent }
-\newlabel{eq:controls}{{9}{8}{Classical controls}{equation.3.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}The exact published circuit QF and QF0}{8}{subsection.3.4}\protected@file@percent }
-\newlabel{sec:qf}{{3.4}{8}{The exact published circuit QF and QF0}{subsection.3.4}{}}
 \citation{alrajhi2026}
 \citation{kingma2015}
-\citation{alrajhi2026}
-\citation{alrajhi2026}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Feature maps compared in front of the shared head. Every map except L and QS has 45 trainable parameters, so these models have 1,154.}}{9}{table.2}\protected@file@percent }
+\newlabel{tab:maps}{{2}{9}{Feature maps compared in front of the shared head. Every map except L and QS has 45 trainable parameters, so these models have 1,154}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Classical controls}{9}{subsection.3.4}\protected@file@percent }
+\newlabel{eq:controls}{{10}{9}{Classical controls}{equation.3.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}The exact published circuit QF and QF0}{9}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:qf}{{3.5}{9}{The exact published circuit QF and QF0}{subsection.3.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Experimental design and statistical analysis}{9}{section.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Data splits and normalization}{9}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Training}{9}{subsection.4.2}\protected@file@percent }
-\newlabel{eq:loss}{{10}{9}{Training}{equation.4.10}{}}
-\@writefile{toc}{\contentsline {paragraph}{Reproducibility details}{9}{section*.1}\protected@file@percent }
+\citation{alrajhi2026}
+\citation{alrajhi2026}
 \citation{morris2019}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Training}{10}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:loss}{{11}{10}{Training}{equation.4.11}{}}
+\@writefile{toc}{\contentsline {paragraph}{Reproducibility details}{10}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Error measure}{10}{subsection.4.3}\protected@file@percent }
+\newlabel{eq:nrmse}{{12}{10}{Error measure}{equation.4.12}{}}
 \citation{morris2019}
 \citation{owen2007}
 \citation{holm1979}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces The design in the terms of the ADEMP framework \citep  {morris2019}.}}{10}{table.3}\protected@file@percent }
-\newlabel{tab:ademp}{{3}{10}{The design in the terms of the ADEMP framework \citep {morris2019}}{table.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Error measure}{10}{subsection.4.3}\protected@file@percent }
-\newlabel{eq:nrmse}{{11}{10}{Error measure}{equation.4.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Contrasts, bootstrap and decision rules}{10}{subsection.4.4}\protected@file@percent }
-\newlabel{sec:rules}{{4.4}{10}{Contrasts, bootstrap and decision rules}{subsection.4.4}{}}
-\newlabel{eq:contrast}{{12}{10}{Contrasts, bootstrap and decision rules}{equation.4.12}{}}
 \citation{owen2007}
 \citation{lakens2017}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces The design in the terms of the ADEMP framework \citep  {morris2019}.}}{11}{table.3}\protected@file@percent }
+\newlabel{tab:ademp}{{3}{11}{The design in the terms of the ADEMP framework \citep {morris2019}}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Contrasts, bootstrap and decision rules}{11}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:rules}{{4.4}{11}{Contrasts, bootstrap and decision rules}{subsection.4.4}{}}
+\newlabel{eq:contrast}{{13}{11}{Contrasts, bootstrap and decision rules}{equation.4.13}{}}
 \citation{alrajhi2026}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Protocol, amendment and post hoc checks}{11}{subsection.4.5}\protected@file@percent }
-\newlabel{sec:amend}{{4.5}{11}{Protocol, amendment and post hoc checks}{subsection.4.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{12}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Overall accuracy}{12}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Deterministic data}{12}{subsection.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Stochastic data}{12}{subsection.5.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Prespecified contrasts of Q (circles) and amendment contrasts of the published circuit QF (squares) in macro test NRMSE, with 95\% bootstrap intervals. Blue marks the contrast with TR, red with D and grey with the circuit without entanglement. Filled markers are differences after Holm adjustment, the primary verdict, and open markers are inconclusive contrasts. The two open markers with a ring have a 95\% interval that excludes zero but are inconclusive after Holm adjustment. Positive values mean that the circuit had the larger error. The grey band marks the equivalence margin of $\pm 0.01$. Panels (a) and (b) have different horizontal scales, so the margin is very narrow in panel (b).}}{13}{figure.2}\protected@file@percent }
-\newlabel{fig:contrasts}{{2}{13}{Prespecified contrasts of Q (circles) and amendment contrasts of the published circuit QF (squares) in macro test NRMSE, with 95\% bootstrap intervals. Blue marks the contrast with TR, red with D and grey with the circuit without entanglement. Filled markers are differences after Holm adjustment, the primary verdict, and open markers are inconclusive contrasts. The two open markers with a ring have a 95\% interval that excludes zero but are inconclusive after Holm adjustment. Positive values mean that the circuit had the larger error. The grey band marks the equivalence margin of $\pm 0.01$. Panels (a) and (b) have different horizontal scales, so the margin is very narrow in panel (b)}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Protocol, amendment and post hoc checks}{12}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:amend}{{4.5}{12}{Protocol, amendment and post hoc checks}{subsection.4.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Analyses outside the protocol. Each has its own Holm family per setting where it has contrasts. A plan written before the runs is in Supplementary file 2. All these plans were written after the results of the main runs were known, so none of the checks is confirmatory.}}{13}{table.4}\protected@file@percent }
+\newlabel{tab:checks}{{4}{13}{Analyses outside the protocol. Each has its own Holm family per setting where it has contrasts. A plan written before the runs is in Supplementary file 2. All these plans were written after the results of the main runs were known, so none of the checks is confirmatory}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Deviations from the protocol}{13}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:deviations}{{4.6}{13}{Deviations from the protocol}{subsection.4.6}{}}
+\citation{alrajhi2026}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Macro test NRMSE, mean and standard deviation over runs. On noisy data the standard deviation is pooled over paths and seeds, whereas the bootstrap treats the two sources separately. Each cell averages 10 runs on deterministic data and 25 on noisy data. QF and QF0 come from the amendment.}}{14}{table.5}\protected@file@percent }
+\newlabel{tab:levels}{{5}{14}{Macro test NRMSE, mean and standard deviation over runs. On noisy data the standard deviation is pooled over paths and seeds, whereas the bootstrap treats the two sources separately. Each cell averages 10 runs on deterministic data and 25 on noisy data. QF and QF0 come from the amendment}{table.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{14}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Prespecified and amendment contrasts}{14}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Ranking, cost and the published values}{14}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Prespecified contrasts of Q (circles) and amendment contrasts of the published circuit QF (squares) in macro test NRMSE, with 95\% bootstrap intervals. Blue marks the contrast with TR, red with D and grey with the circuit without entanglement. Filled markers are differences by the per-contrast rule of the protocol, whose 95\% interval excludes zero, and open markers are inconclusive contrasts. The two filled markers with a ring are inconclusive after Holm adjustment. Positive values mean that the circuit had the larger error. The grey band marks the equivalence margin of $\pm 0.01$. Panels (a) and (b) have different horizontal scales, so the margin is very narrow in panel (b).}}{15}{figure.2}\protected@file@percent }
+\newlabel{fig:contrasts}{{2}{15}{Prespecified contrasts of Q (circles) and amendment contrasts of the published circuit QF (squares) in macro test NRMSE, with 95\% bootstrap intervals. Blue marks the contrast with TR, red with D and grey with the circuit without entanglement. Filled markers are differences by the per-contrast rule of the protocol, whose 95\% interval excludes zero, and open markers are inconclusive contrasts. The two filled markers with a ring are inconclusive after Holm adjustment. Positive values mean that the circuit had the larger error. The grey band marks the equivalence margin of $\pm 0.01$. Panels (a) and (b) have different horizontal scales, so the margin is very narrow in panel (b)}{figure.2}{}}
 \citation{alrajhi2026}
 \citation{alrajhi2026}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Analyses outside the protocol. Each has its own Holm family per setting where it has contrasts. A plan written before the runs is in Supplementary file 2. All these plans were written after the results of the main runs were known, so none of the checks is confirmatory.}}{14}{table.4}\protected@file@percent }
-\newlabel{tab:checks}{{4}{14}{Analyses outside the protocol. Each has its own Holm family per setting where it has contrasts. A plan written before the runs is in Supplementary file 2. All these plans were written after the results of the main runs were known, so none of the checks is confirmatory}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Model ranking, entanglement and cost}{14}{subsection.5.4}\protected@file@percent }
-\citation{alrajhi2026}
-\citation{alrajhi2026}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Macro test NRMSE, mean and standard deviation over runs. On noisy data the standard deviation is pooled over paths and seeds, whereas the bootstrap treats the two sources separately. Each cell averages 10 runs on deterministic data and 25 on noisy data. QF and QF0 come from the amendment.}}{15}{table.5}\protected@file@percent }
-\newlabel{tab:levels}{{5}{15}{Macro test NRMSE, mean and standard deviation over runs. On noisy data the standard deviation is pooled over paths and seeds, whereas the bootstrap treats the two sources separately. Each cell averages 10 runs on deterministic data and 25 on noisy data. QF and QF0 come from the amendment}{table.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}The exact published circuit}{15}{subsection.5.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Comparison with the published values}{15}{subsection.5.6}\protected@file@percent }
-\newlabel{sec:published}{{5.6}{15}{Comparison with the published values}{subsection.5.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Post hoc checks}{15}{subsection.5.7}\protected@file@percent }
-\newlabel{sec:posthoc}{{5.7}{15}{Post hoc checks}{subsection.5.7}{}}
-\@writefile{toc}{\contentsline {paragraph}{Linear layer and second initial state}{15}{section*.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Prespecified contrasts of Q in macro test NRMSE, five paths per noise level. A positive difference means that Q had the larger error. Holm $p$: the $p$-value obtained by inverting the percentile interval, Holm-adjusted over the three contrasts of each setting. Verdict, the primary rule of the protocol: a difference when this $p$-value is below 0.05. Interval alone: the per-contrast verdict of the protocol, a difference when the 95\% interval excludes zero (Section~\ref {sec:rules}). No contrast was equivalent within $\pm 0.01$.}}{16}{table.6}\protected@file@percent }
-\newlabel{tab:contrasts}{{6}{16}{Prespecified contrasts of Q in macro test NRMSE, five paths per noise level. A positive difference means that Q had the larger error. Holm $p$: the $p$-value obtained by inverting the percentile interval, Holm-adjusted over the three contrasts of each setting. Verdict, the primary rule of the protocol: a difference when this $p$-value is below 0.05. Interval alone: the per-contrast verdict of the protocol, a difference when the 95\% interval excludes zero (Section~\ref {sec:rules}). No contrast was equivalent within $\pm 0.01$}{table.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Fairness checks}{16}{section*.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Trainable input scaling}{16}{section*.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Contrasts of the exact published circuit QF from the amendment, read as in Table~\ref {tab:contrasts}.}}{17}{table.7}\protected@file@percent }
-\newlabel{tab:amend}{{7}{17}{Contrasts of the exact published circuit QF from the amendment, read as in Table~\ref {tab:contrasts}}{table.7}{}}
-\@writefile{toc}{\contentsline {paragraph}{Longer training}{17}{section*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Inferential sensitivity}{17}{section*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{More sample paths}{17}{section*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Positive control}{18}{section*.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{18}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Why the classical layers had lower error}{18}{subsection.6.1}\protected@file@percent }
-\newlabel{sec:why}{{6.1}{18}{Why the classical layers had lower error}{subsection.6.1}{}}
-\newlabel{eq:kappa}{{13}{18}{Why the classical layers had lower error}{equation.6.13}{}}
-\citation{rivlin1990}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Prespecified contrasts of the circuit Q and amendment contrasts of the published circuit QF in macro test NRMSE, five paths per noise level. A positive difference means that the circuit had the larger error. Interval: 95\% bootstrap interval. Holm $p$: inverted bootstrap $p$-value, Holm-adjusted over the three contrasts of each setting and circuit. Verdict: the per-contrast rule of the protocol, a difference when the interval excludes zero; $^{\ast }$ inconclusive after Holm adjustment. The benefit criterion needs the contrasts with TR and D both below zero after Holm adjustment. No contrast was equivalent within $\pm 0.01$.}}{16}{table.6}\protected@file@percent }
+\newlabel{tab:contrasts}{{6}{16}{Prespecified contrasts of the circuit Q and amendment contrasts of the published circuit QF in macro test NRMSE, five paths per noise level. A positive difference means that the circuit had the larger error. Interval: 95\% bootstrap interval. Holm $p$: inverted bootstrap $p$-value, Holm-adjusted over the three contrasts of each setting and circuit. Verdict: the per-contrast rule of the protocol, a difference when the interval excludes zero; $^{\ast }$ inconclusive after Holm adjustment. The benefit criterion needs the contrasts with TR and D both below zero after Holm adjustment. No contrast was equivalent within $\pm 0.01$}{table.6}{}}
+\newlabel{sec:published}{{5.2}{16}{Published values}{section*.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Published values}{16}{section*.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Post hoc checks, each with its question, its key result and its effect on the main result. Differences in macro test NRMSE with 95\% intervals; a positive difference means that the first model had the larger error. Supplementary file 1 gives every contrast.}}{17}{table.7}\protected@file@percent }
+\newlabel{tab:robust}{{7}{17}{Post hoc checks, each with its question, its key result and its effect on the main result. Differences in macro test NRMSE with 95\% intervals; a positive difference means that the first model had the larger error. Supplementary file 1 gives every contrast}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Post hoc checks}{17}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:posthoc}{{5.3}{17}{Post hoc checks}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Twenty paths per noise level}{17}{section*.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Positive control: the periodically forced trajectory (black) of the compartments $X$ and $E$ and the fits of Q, Q0, D and TRW with seed 0 on the extrapolation split. The light band is the validation window and the dark band the test window.}}{18}{figure.3}\protected@file@percent }
+\newlabel{fig:posctrl}{{3}{18}{Positive control: the periodically forced trajectory (black) of the compartments $X$ and $E$ and the fits of Q, Q0, D and TRW with seed 0 on the extrapolation split. The light band is the validation window and the dark band the test window}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Ridge fits of the deterministic trajectories within fixed feature sets on the extrapolation split (post hoc). Errors are macro NRMSE on the training points and on the extrapolation window; the penalty was chosen on the validation window. Number counts the features with the intercept.}}{18}{table.8}\protected@file@percent }
+\newlabel{tab:ridge}{{8}{18}{Ridge fits of the deterministic trajectories within fixed feature sets on the extrapolation split (post hoc). Errors are macro NRMSE on the training points and on the extrapolation window; the penalty was chosen on the validation window. Number counts the features with the intercept}{table.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Positive control}{18}{section*.4}\protected@file@percent }
 \citation{larocca2025}
-\newlabel{prop:amplify}{{6.1}{19}{}{proposition.6.1}{}}
 \citation{schuld2021,schreiber2023}
-\citation{alrajhi2026}
 \citation{jerbi2021}
 \citation{shin2023}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Noisy data}{20}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{19}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Why the classical layers had lower error}{19}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:why}{{6.1}{19}{Why the classical layers had lower error}{subsection.6.1}{}}
 \citation{alrajhi2026}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}The positive control}{20}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Noisy data}{20}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Implications for modeling}{20}{subsection.6.4}\protected@file@percent }
 \citation{casas2023}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Implications for modeling cardiotoxicity}{21}{subsection.6.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Limitations}{21}{subsection.6.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusions}{22}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Limitations}{21}{subsection.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusions}{21}{section.7}\protected@file@percent }
 \bibstyle{unsrtnat}
 \bibcite{jerbi2021}{{1}{2021}{{Jerbi et~al.}}{{}}}
 \bibcite{alrajhi2026}{{2}{2026}{{Alrajhi and Ullah}}{{}}}
@@ -169,8 +169,4 @@
 \bibcite{morris2019}{{28}{2019}{{Morris et~al.}}{{}}}
 \bibcite{holm1979}{{29}{1979}{{Holm}}{{}}}
 \bibcite{lakens2017}{{30}{2017}{{Lakens}}{{}}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Selected post hoc checks, read as in Table~\ref {tab:contrasts}; each check has its own Holm family. A positive difference means that the first model had the larger error. The supplementary file gives every contrast of every check.}}{26}{table.8}\protected@file@percent }
-\newlabel{tab:posthoc}{{8}{26}{Selected post hoc checks, read as in Table~\ref {tab:contrasts}; each check has its own Holm family. A positive difference means that the first model had the larger error. The supplementary file gives every contrast of every check}{table.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Ridge fits of the deterministic trajectories within fixed feature sets on the extrapolation split (post hoc). Errors are macro NRMSE on the training points and on the extrapolation window; the penalty was chosen on the validation window. Number counts the features with the intercept.}}{26}{table.9}\protected@file@percent }
-\newlabel{tab:ridge}{{9}{26}{Ridge fits of the deterministic trajectories within fixed feature sets on the extrapolation split (post hoc). Errors are macro NRMSE on the training points and on the extrapolation window; the penalty was chosen on the validation window. Number counts the features with the intercept}{table.9}{}}
-\gdef \@abspage@last{26}
+\gdef \@abspage@last{24}

@@ -1,0 +1,14 @@
+{
+ "sigma=0.1": {
+  "abscissa_full": -0.0412,
+  "abscissa_XBCR": -0.118,
+  "abscissa_cross": -0.0896,
+  "E_block": -0.0412
+ },
+ "sigma=0.3": {
+  "abscissa_full": 0.038799999999999994,
+  "abscissa_XBCR": -0.038000000000000006,
+  "abscissa_cross": -0.0896,
+  "E_block": 0.038799999999999994
+ }
+}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  2 DEC 2026 23:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  3 DEC 2026 00:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -139,17 +139,17 @@ L3 programming layer <2024-01-22>
 Here is how much of TeX's memory you used:
  1490 strings out of 476106
  26585 string characters out of 5793933
- 1941975 words of memory out of 5000000
+ 1942975 words of memory out of 5000000
  23536 multiletter control sequences out of 15000+600000
  562203 words of font info for 51 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 57i,5n,65p,1529b,296s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,5n,65p,1801b,296s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on supp2.pdf (3 pages, 88895 bytes).
+Output written on supp2.pdf (3 pages, 89076 bytes).
 PDF statistics:
  39 PDF objects out of 1000 (max. 8388607)
  23 compressed objects within 1 object stream

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  2 DEC 2026 23:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  3 DEC 2026 00:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -469,98 +469,103 @@ Overfull \hbox (48.60408pt too wide) in paragraph at lines 13--13
 [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4]
-<../figures/fig1_data_splits.pdf, id=241, 867.24pt x 375.804pt>
+<../figures/fig1_data_splits.pdf, id=246, 867.24pt x 375.804pt>
 File: ../figures/fig1_data_splits.pdf Graphic file (type pdf)
 <use ../figures/fig1_data_splits.pdf>
 Package pdftex.def Info: ../figures/fig1_data_splits.pdf  used on input line 11
-3.
+9.
 (pdftex.def)             Requested size: 455.24411pt x 197.27138pt.
- [5 <../figures/fig1_data_splits.pdf>] [6] [7]
-Overfull \hbox (21.41801pt too wide) in paragraph at lines 169--170
+ [5] [6 <../figures/fig1_data_splits.pdf>] [7]
+Overfull \hbox (21.41801pt too wide) in paragraph at lines 175--176
 []\OT1/cmr/m/n/10.95 For Q, a dynamic-programming search over the $4[]$ Pauli s
 trings gives the bounds $(12\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 10\OML/cmm
 /m/it/10.95 ; \OT1/cmr/m/n/10.95 11\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 11\
 OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 12)$
  []
 
-[8] [9]
-Underfull \hbox (badness 10000) in paragraph at lines 225--225
+
+Overfull \hbox (6.03352pt too wide) in paragraph at lines 184--185
+[][]\OT1/cmr/bx/n/10.95 Proposition 3.4. []\OT1/cmr/m/it/10.95 Let $\OML/cmm/m/
+it/10.95 d \OMS/cmsy/m/n/10.95 ^^U \OT1/cmr/m/n/10.95 1$ \OT1/cmr/m/it/10.95 an
+d $\OML/cmm/m/it/10.95 s \OMS/cmsy/m/n/10.95 2 \OT1/cmr/m/n/10.95 (\OML/cmm/m/i
+t/10.95 s[]; \OT1/cmr/m/n/10.95 1]$\OT1/cmr/m/it/10.95 . Among all co-sine poly
+-no-mi-als $\OML/cmm/m/it/10.95 p\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 s\OT1/
+cmr/m/n/10.95 ) = [][] \OML/cmm/m/it/10.95 b[] [] k^^Ys$
+ []
+
+[8] [9] [10]
+Underfull \hbox (badness 10000) in paragraph at lines 249--249
 []|\OT1/cmr/m/n/10 Data-generating
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 228--228
+Underfull \hbox (badness 10000) in paragraph at lines 252--252
 []|\OT1/cmr/m/n/10 Performance mea-
  []
 
-[10] [11]
-Overfull \hbox (29.11821pt too wide) in paragraph at lines 283--292
+[11] [12] [13]
+Overfull \hbox (29.11821pt too wide) in paragraph at lines 316--325
  [][] 
  []
 
-<../figures/fig2_contrasts.pdf, id=396, 462.52798pt x 448.07399pt>
+<../figures/fig2_contrasts.pdf, id=411, 464.32367pt x 448.5056pt>
 File: ../figures/fig2_contrasts.pdf Graphic file (type pdf)
 <use ../figures/fig2_contrasts.pdf>
-Package pdftex.def Info: ../figures/fig2_contrasts.pdf  used on input line 295.
+Package pdftex.def Info: ../figures/fig2_contrasts.pdf  used on input line 328.
 
-(pdftex.def)             Requested size: 455.24411pt x 441.03755pt.
-(./tab_contrasts.tex) [12] [13 <../figures/fig2_contrasts.pdf>]
-(./tab_amend.tex) [14] (./tab_posthoc.tex) [15] [16] [17] (./tab_ridge.tex)
-Overfull \hbox (3.0274pt too wide) in paragraph at lines 361--362
-[][]\OT1/cmr/bx/n/10.95 Proposition 6.1. []\OT1/cmr/m/it/10.95 Let $\OML/cmm/m/
-it/10.95 d \OMS/cmsy/m/n/10.95 ^^U \OT1/cmr/m/n/10.95 1$ \OT1/cmr/m/it/10.95 an
-d $\OML/cmm/m/it/10.95 s \OMS/cmsy/m/n/10.95 2 \OT1/cmr/m/n/10.95 (\OML/cmm/m/i
-t/10.95 a; \OT1/cmr/m/n/10.95 1]$\OT1/cmr/m/it/10.95 . Among all co-sine poly-n
-o-mi-als $\OML/cmm/m/it/10.95 p\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 s\OT1/cm
-r/m/n/10.95 ) = [][] \OML/cmm/m/it/10.95 a[] [] k^^Ys$
+(pdftex.def)             Requested size: 455.24411pt x 439.74464pt.
+(./tab_contrasts.tex
+Overfull \hbox (10.45671pt too wide) in paragraph at lines 4--27
+ [][] 
  []
 
-[18] [19] [20] [21]
-Overfull \hbox (7.4548pt too wide) in paragraph at lines 405--406
-\OT1/cmr/m/n/10.95 Applied to a pub-lished sur-ro-gate of a breast can-cer car-
-diotox-i-c-ity model, a pre-spec-i-fied, parameter-
- []
+) [14] [15 <../figures/fig2_contrasts.pdf>] (./tab_robust.tex) [16] [17]
+<../figures/fig3_posctrl.pdf, id=507, 457.42769pt x 188.33362pt>
+File: ../figures/fig3_posctrl.pdf Graphic file (type pdf)
+<use ../figures/fig3_posctrl.pdf>
+Package pdftex.def Info: ../figures/fig3_posctrl.pdf  used on input line 359.
+(pdftex.def)             Requested size: 455.24411pt x 187.44228pt.
 
-[22]
-Overfull \hbox (61.40787pt too wide) in paragraph at lines 425--426
+(./tab_ridge.tex) [18 <../figures/fig3_posctrl.pdf>] [19] [20] [21]
+Overfull \hbox (61.40787pt too wide) in paragraph at lines 426--427
 \OT1/cmr/m/n/10.95 fe82975; their SHA-256 check-sums are \OT1/cmtt/m/n/10 0718d
 cc5d6c880c181f094b7391e9ae3a9b3f02f51122436f72427120889e024
  []
 
-
-Underfull \hbox (badness 6592) in paragraph at lines 432--433
+[22]
+Underfull \hbox (badness 6592) in paragraph at lines 433--434
 []\OT1/cmr/m/n/10.95 O. Kyri-ienko, A.E. Paine, V.E. Elfv-ing, Solv-ing non-lin
 -ear dif-fer-en-tial equa-
  []
 
 
-Underfull \hbox (badness 5288) in paragraph at lines 432--433
+Underfull \hbox (badness 5288) in paragraph at lines 433--434
 \OT1/cmr/m/n/10.95 tions with dif-fer-en-tiable quan-tum cir-cuits, Phys. Rev. 
 A 103 (2021) 052416.
  []
 
 
-Underfull \hbox (badness 1087) in paragraph at lines 437--438
+Underfull \hbox (badness 1087) in paragraph at lines 438--439
 \OT1/cmr/m/n/10.95 of vari-a-tional quantum-machine-learning mod-els, Phys. Rev
 . A 103 (2021) 032430.
  []
 
-[23] [24] [25] [26] (./main.aux)
+[23] [24] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: C37D73B49C92E625223BC96A02AB7B56;5927.
+(rerunfilecheck)             Checksum: A1FE5229D85A0EB525037A61BF0297E8;5870.
  ) 
 Here is how much of TeX's memory you used:
  11477 strings out of 476106
- 172656 string characters out of 5793933
- 1969975 words of memory out of 5000000
- 33197 multiletter control sequences out of 15000+600000
+ 172814 string characters out of 5793933
+ 1960975 words of memory out of 5000000
+ 33203 multiletter control sequences out of 15000+600000
  570356 words of font info for 84 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,12n,79p,2121b,606s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,2392b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </root/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/tex
@@ -584,10 +589,10 @@ ts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.p
 fb>
-Output written on main.pdf (26 pages, 1037393 bytes).
+Output written on main.pdf (24 pages, 1057453 bytes).
 PDF statistics:
- 732 PDF objects out of 1000 (max. 8388607)
- 549 compressed objects within 6 object streams
- 133 named destinations out of 1000 (max. 500000)
- 267 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 757 PDF objects out of 1000 (max. 8388607)
+ 540 compressed objects within 6 object streams
+ 130 named destinations out of 1000 (max. 500000)
+ 264 words of extra memory for PDF output out of 10000 (max. 10000000)
 

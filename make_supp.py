@@ -19,12 +19,13 @@ df = df[df.dataset.isin(['det', 's0.1', 's0.3'])].drop_duplicates(subset=['datas
 out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath,graphicx}",
        r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file 1) /Author (Sabeen Parii)}", r"\begin{document}",
        r"\noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a cardiotoxicity model}\\[6pt]",
-       r"All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test, the primary verdict of the main text: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast verdict of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone. Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S25 are post hoc.\par\medskip\footnotesize"]
+       r"All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast rule of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone; the benefit criterion of the protocol uses the Holm-adjusted test (Section 4.4 of the main text). Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S25 are post hoc.\par\medskip\footnotesize"]
+out.append(r"\section*{S1. Tables}")
 # S1 R2
 g = df.groupby(['dataset', 'kind', 'model']).agg(train=('train_macro_r2', 'mean'), test=('test_macro_r2', 'mean'), test_med=('test_macro_r2', 'median'),
     nr=('test_macro_nrmse', 'mean'), nr_sd=('test_macro_nrmse', 'std'), n=('test_macro_nrmse', 'size'), sec=('seconds', 'mean')).reset_index()
 fr = lambda x: f"{x:.2f}".replace('-', '$-$') if abs(x) < 1000 else f"{x:.2e}".replace('-', '$-$')
-L = [r"\begin{longtable}{@{}lllrrrrr@{}}", r"\caption{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 4 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$ & Test $R^2$ & Median test $R^2$ & MC SE & Seconds\\\midrule\endhead"]
+L = [r"\begin{longtable}{@{}lllrrrrr@{}}", r"\caption{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 5 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$ & Test $R^2$ & Median test $R^2$ & MC SE & Seconds\\\midrule\endhead"]
 for _, r in g.iterrows():
     L.append(f"{SC[r.dataset]} & {r.kind} & {r.model} & {f3(r.train)} & {fr(r.test)} & {fr(r.test_med)} & {r.nr_sd / r.n ** 0.5:.3f} & {r.sec:.1f}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
@@ -119,6 +120,7 @@ for fn, lab, cap in (
         L.append(f"{r.kind} & {r.model} & {f3(r.test_nrmse)} & \\multicolumn{{4}}{{l}}{{({r.train_r2:.3f}; {r.at_cap:.1f}; {int(r.best_epoch)}{extra})}}\\\\")
     L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 exec(open('supp_r7_block.py').read())
+out.append(open('supp_r8_text.tex').read())
 import re
 def cont(t):
     m = re.search(r"(\\caption\{.*?\}\\label\{[^}]*\}\\\\)\n(\\toprule .*?\\\\)\\midrule\\endhead", t, re.S)
