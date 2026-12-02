@@ -38,14 +38,16 @@ for name, model, wide, ref in (('Q', 'Q', False, 'runs_osc/osc_0_EXT_Q_0.json'),
     assert abs(r['test_macro_nrmse'] - stored) < 1e-8, (name, r['test_macro_nrmse'], stored)
     res[name] = np.array(r['pred'])
 hqnn.init_feature_params = _init
-plt.rcParams.update({'font.size': 9, 'font.family': 'serif', 'axes.spines.top': False, 'axes.spines.right': False})
+plt.rcParams.update({'font.size': 9, 'font.family': 'serif', 'mathtext.fontset': 'dejavuserif', 'axes.spines.top': False, 'axes.spines.right': False})
 fig, axs = plt.subplots(1, 2, figsize=(6.4, 2.6))
 col = {'Q': '#7b3294', 'Q0': '#7d7d7d', 'D': '#c0392b', 'TRW': '#1b6ca8'}
+sty = {'Q': '-', 'Q0': ':', 'D': '--', 'TRW': '-.'}
+mk = {'Q': 'o', 'Q0': 's', 'D': '^', 'TRW': 'D'}
 for a, k, nm in zip(axs, (0, 4), ('$X$', '$E$')):
     a.axvspan(0.7, 0.8, color='#ececec', lw=0); a.axvspan(0.8, 1.0, color='#cfcfcf', lw=0)
     a.plot(tau, Y[:, k], 'k', lw=1.6, label='trajectory')
     for m in ('Q', 'Q0', 'D', 'TRW'):
-        a.plot(tau, res[m][:, k], color=col[m], lw=1.0, ls='--' if m in ('Q0', 'D') else '-', label=m)
+        a.plot(tau, res[m][:, k], color=col[m], lw=1.1, ls=sty[m], marker=mk[m], markevery=64, ms=3.5, label=m)
     a.set_xlabel('normalized time $s$'); a.set_title(nm)
 axs[0].set_ylabel('individuals')
 h, l = axs[0].get_legend_handles_labels()

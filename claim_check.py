@@ -246,4 +246,35 @@ add('results', 's0.1: QF higher than all on INT and than D on EXT; s0.3: all Q i
     'as stated', all(g5('s0.1','INT',c).protocol_rule == 'higher' for c in ('QF - TR','QF - D','QF - QF0')) and g5('s0.1','EXT','QF - D').protocol_rule == 'higher'
     and all(g5('s0.3',sp,c).protocol_rule == 'inconclusive' for sp in ('INT','EXT') for c in ('Q - TR','Q - D','Q - Q0')) and g5('s0.3','INT','QF - TR').protocol_rule == 'higher')
 
+# ---- r9 checks (posthoc_r9_plan.txt)
+AM = pd.read_csv('results_r9_amplify.csv').set_index(['features', 'model'])
+a = lambda f, m, c='A1_median_1e-09': AM.loc[(f, m), c]
+add('Section 3.4', 'A(1) medians at tol 1e-9: Q trained 3.9e4 (random 7.2e4, rank 16); Q0 314 (rank 7); line 1.86; D trained 6.6e2 to 1.2e5 and TR trained 5.0e3 to 1.0e6 over tolerances',
+    f"{a('trained','Q'):.3g} ({a('random','Q'):.3g}, {a('trained','Q','rank_median_1e-09'):g}); {a('trained','Q0'):.4g} ({a('trained','Q0','rank_median_1e-09'):g}); {a('reference','line in s'):.3g}; D {a('trained','D','A1_median_1e-06'):.3g}-{a('trained','D','A1_median_1e-12'):.3g}; TR {a('trained','TR','A1_median_1e-06'):.3g}-{a('trained','TR','A1_median_1e-12'):.3g}",
+    'round', f"{a('trained','Q'):.1e}" == '3.9e+04' and f"{a('random','Q'):.1e}" == '7.2e+04' and a('trained','Q','rank_median_1e-09') == 16 and round(a('trained','Q0')) == 314
+    and a('trained','Q0','rank_median_1e-09') == 7 and round(a('reference','line in s'), 2) == 1.86 and f"{a('trained','D','A1_median_1e-06'):.1e}" == '6.6e+02' and f"{a('trained','D','A1_median_1e-12'):.1e}" == '1.2e+05'
+    and f"{a('trained','TR','A1_median_1e-06'):.1e}" == '5.0e+03' and f"{a('trained','TR','A1_median_1e-12'):.1e}" == '1.0e+06')
+TF = pd.read_csv('results_r9_trainfit.csv').set_index(['kind', 'model'])
+add('discussion', 'training R2: EXT Q median 0.9997, D 0.9998, Q mean 0.977 with 1 of 10 below 0.99; INT Q 4 of 10 below 0.99',
+    f"{TF.loc[('EXT','Q'),'train_r2_median']:.4f}, {TF.loc[('EXT','D'),'train_r2_median']:.4f}, {TF.loc[('EXT','Q'),'train_r2_mean']:.4f}, {TF.loc[('EXT','Q'),'runs_r2_below_099']}, {TF.loc[('INT','Q'),'runs_r2_below_099']}",
+    'round', round(TF.loc[('EXT','Q'),'train_r2_median'], 4) == .9997 and round(TF.loc[('EXT','D'),'train_r2_median'], 4) == .9998 and round(TF.loc[('EXT','Q'),'train_r2_mean'], 3) == .977
+    and TF.loc[('EXT','Q'),'runs_r2_below_099'] == 1 and TF.loc[('INT','Q'),'runs_r2_below_099'] == 4)
+OR = pd.read_csv('results_r9_osc_readout.csv'); OR['m'] = np.where(OR.features == 'oracle', 'oracle', OR.model); OR = OR.set_index(['features', 'm', 'split'])
+o = lambda f, m, sp, c='test': OR.loc[(f, m, sp), c]
+add('results, discussion', 'forced model readouts EXT: oracle 0, random TRW 0.06, random Q 0.37, random Q0 1.87, TR 1.84, D 1.62; trained D 1.74 with network training R2 -0.33 EXT and 0.67 INT',
+    f"{o('oracle','oracle','EXT'):.1e}, {o('random','TRW','EXT'):.3f}, {o('random','Q','EXT'):.3f}, {o('random','Q0','EXT'):.3f}, {o('random','TR','EXT'):.3f}, {o('random','D','EXT'):.3f}, {o('trained','D','EXT'):.3f}, {o('trained','D','EXT','network_train_r2'):.3f}, {o('trained','D','INT','network_train_r2'):.3f}",
+    'round', o('oracle','oracle','EXT') < 1e-8 and round(o('random','TRW','EXT'), 2) == .06 and round(o('random','Q','EXT'), 2) == .37 and round(o('random','Q0','EXT'), 2) == 1.87
+    and round(o('random','TR','EXT'), 2) == 1.84 and round(o('random','D','EXT'), 2) == 1.62 and round(o('trained','D','EXT'), 2) == 1.74
+    and round(o('trained','D','EXT','network_train_r2'), 2) == -.33 and round(o('trained','D','INT','network_train_r2'), 2) == .67)
+
+TS = pd.read_csv('results_r9_trainsel.csv'); TSL = pd.read_csv('results_r9_trainsel_levels.csv').set_index(['kind', 'model'])
+ts = lambda sp, c: TS[(TS.split == sp) & (TS.contrast == c)].iloc[0]
+cs = [(c, round(ts('EXT', c)['diff'], 3), round(ts('EXT', c).ci_lo, 3), round(ts('EXT', c).ci_hi, 3), ts('EXT', c).interval_verdict, ts('EXT', c).holm_verdict) for c in ('Q - D', 'Q - Q0', 'Q - TR', 'Q - TRW')]
+add('abstract, results, discussion, conclusion', 'training-loss selection EXT: Q-D -0.263 (-0.339,-0.187), Q-Q0 -0.239, Q-TR -0.251 lower; Q-TRW 0.149 (0.077,0.215) higher; all also after Holm', str(cs), 'round; interval and Holm agree',
+    cs[0][1:4] == (-.263, -.339, -.187) and cs[1][1] == -.239 and cs[2][1] == -.251 and cs[3][1:4] == (.149, .077, .215)
+    and all(x[4] == x[5] == 'lower' for x in cs[:3]) and cs[3][4] == cs[3][5] == 'higher')
+add('results', 'training-loss selection: training R2 >= 0.998; EXT means TRW 0.24, Q 0.39, Q0/TR/D 0.63 to 0.65', f"{TSL.train_r2.min():.4f}; {TSL.loc[('EXT','TRW'),'test']:.3f}, {TSL.loc[('EXT','Q'),'test']:.3f}, {TSL.loc[[('EXT','Q0'),('EXT','TR'),('EXT','D')],'test'].round(3).tolist()}", 'round',
+    TSL.train_r2.min() >= .998 and round(TSL.loc[('EXT','TRW'),'test'], 2) == .24 and round(TSL.loc[('EXT','Q'),'test'], 2) == .39
+    and round(TSL.loc[[('EXT','Q0'),('EXT','TR'),('EXT','D')],'test'].min(), 2) == .63 and round(TSL.loc[[('EXT','Q0'),('EXT','TR'),('EXT','D')],'test'].max(), 2) == .65)
+
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')
