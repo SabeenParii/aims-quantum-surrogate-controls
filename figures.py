@@ -16,7 +16,7 @@ NAMES = ['X: stage I-II', 'B: stage III', 'C: stage IV', 'R: recovered', 'E: car
 # Figure 1: data and splits
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
-fig, ax = plt.subplots(2, 5, figsize=(12, 5.2), sharex=True)
+fig, ax = plt.subplots(2, 5, figsize=(8.0, 4.8), sharex=True)
 for row, (kind, spans) in enumerate((('INT', [((0.40, 0.60), 'test'), ((0.20, 0.30), 'val')]),
                                      ('EXT', [((0.80, 1.00), 'test'), ((0.70, 0.80), 'val')]))):
     for j in range(5):
@@ -27,9 +27,9 @@ for row, (kind, spans) in enumerate((('INT', [((0.40, 0.60), 'test'), ((0.20, 0.
             a.plot(t, D[f's0.3_{2000 + k}'][:, j], color='#c2512f', lw=0.8, ls=(0, (4, 2)), alpha=0.85)
             a.plot(t, D[f's0.1_{1000 + k}'][:, j], color='#2b5fa8', lw=0.8, alpha=0.85)
         a.plot(t, D['det_0'][:, j], color='k', lw=1.4)
-        a.tick_params(labelsize=9)
+        a.tick_params(labelsize=9, pad=1.5)
         if row == 0:
-            a.set_title(NAMES[j], fontsize=10, pad=16)
+            a.set_title(NAMES[j].replace(': ', ':\n'), fontsize=9.5, pad=6)
         if row == 1:
             a.set_xlabel('time', fontsize=10)
         if j == 4:
@@ -41,8 +41,8 @@ h = [Line2D([], [], color='k', lw=1.6, label='deterministic'),
      Line2D([], [], color='#c2512f', lw=1.6, ls=(0, (4, 2)), label='$\\sigma$ = 0.3 (5 paths), dashed'),
      Patch(color='#cfcfcf', label='test window'), Patch(color='#ececec', label='validation window'), Patch(facecolor='white', edgecolor='#999999', label='training region')]
 fig.supylabel('individuals, model units (log scale)', fontsize=10)
-fig.legend(handles=h, loc='lower center', ncol=6, frameon=False, fontsize=9)
-fig.tight_layout(rect=(0, 0.07, 1, 1))
+fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, fontsize=9)
+fig.tight_layout(rect=(0, 0.11, 1, 1), w_pad=0.4)
 fig.savefig('figures/fig1_data_splits.pdf')
 fig.savefig('figures/fig1_data_splits.png', dpi=300)
 

@@ -140,6 +140,7 @@ assert _s2.startswith(_h)
 out.append(_h + "\n\\paragraph{Models and settings}" + _m + _s2[len(_h):])
 if os.path.exists('supp_r9_text.tex'): out.append(open('supp_r9_text.tex').read())
 if os.path.exists('supp_r10_text.tex'): out.append(open('supp_r10_text.tex').read())
+if os.path.exists('supp_r11_text.tex'): out.append(open('supp_r11_text.tex').read())
 import re
 def cont(t):
     m = re.search(r"(\\caption\{.*?\}\\label\{[^}]*\}\\\\)\n(\\toprule .*?\\\\)\\midrule\\endhead", t, re.S)

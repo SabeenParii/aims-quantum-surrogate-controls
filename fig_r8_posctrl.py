@@ -47,6 +47,7 @@ for sel, tf, refs in (('validation', trainp, ('runs_osc/osc_0_EXT_Q_0.json', 'ru
         assert abs(r['test_macro_nrmse'] - stored) < 1e-8, (sel, name, r['test_macro_nrmse'], stored)
         res[name] = np.array(r['pred'])
     RES[sel] = res
+np.savez('figures/fig3_predictions.npz', **{f'{k}_{m}': v for k, d in RES.items() for m, v in d.items()})
 hqnn.init_feature_params = _init
 plt.rcParams.update({'font.size': 9, 'font.family': 'serif', 'mathtext.fontset': 'dejavuserif', 'axes.spines.top': False, 'axes.spines.right': False})
 fig, axs = plt.subplots(2, 2, figsize=(6.4, 4.9), sharex=True)
@@ -59,7 +60,7 @@ for row, sel in enumerate(('validation', 'training loss')):
         a.plot(tau, Y[:, k], 'k', lw=1.6, label='trajectory')
         for m in ('Q', 'Q0', 'D', 'TRW'):
             a.plot(tau, RES[sel][m][:, k], color=col[m], lw=1.1, ls=sty[m], marker=mk[m], markevery=64, ms=3.5, label=m)
-        a.set_title(f"{'(a)' if row == 0 else '(b)'} {nm}, selection by {'validation error' if row == 0 else 'training loss'}", fontsize=8.5)
+        a.set_title(f"({'abcd'[2 * row + (k == 4)]}) {nm}, selection by {'validation error' if row == 0 else 'training loss'}", fontsize=8.5)
         if row == 1:
             a.set_xlabel('normalized time $s$')
     axs[row][0].set_ylabel('individuals')
