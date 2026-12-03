@@ -28,10 +28,10 @@ L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 
 if os.path.exists('results_r9_trainsel.csv'):
     TS = pd.read_csv('results_r9_trainsel.csv'); TL = pd.read_csv('results_r9_trainsel_levels.csv')
-    L = [r"\begin{longtable}{@{}llrcrl@{}}", r"\caption{Positive control with the weights, the learning-rate halving and the early stopping driven by the training loss instead of the validation loss (post hoc, plan written before the runs; ten seeds per model and split, 100 runs). Verdict by the 95\% interval; Holm $p$ adjusted over the four contrasts of a split.}\label{s:trainsel}\\",
-         r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead"]
+    L = [r"\begin{longtable}{@{}llrcrll@{}}", r"\caption{Positive control with the weights, the learning-rate halving and the early stopping driven by the training loss instead of the validation loss (post hoc, plan written before the runs; ten seeds per model and split, 100 runs). Holm $p$ adjusted over the four contrasts of a split. Every run reached the cap of 5,000 epochs with its training loss still falling.}\label{s:trainsel}\\",
+         r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Interval verdict & Holm verdict\\\midrule\endhead"]
     for _, r in TS.iterrows():
-        L.append(f"{r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {V6[r.interval_verdict]}\\\\")
+        L.append(f"{r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {V6[r.interval_verdict]} & {V6[r.holm_verdict]}\\\\")
     L.append(r"\midrule\multicolumn{6}{@{}l}{Mean test NRMSE (mean training $R^2$; median best epoch)}\\")
     for _, r in TL.iterrows():
         L.append(f"{r.kind} & {r.model} & {f3(r.test)} & \\multicolumn{{3}}{{l}}{{({r.train_r2:.3f}; {int(r.best_epoch)})}}\\\\")

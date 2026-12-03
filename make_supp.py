@@ -8,26 +8,31 @@ def vv(r):
     v = r['verdict']
     if v == 'difference':
         v = 'Higher error' if r['diff'] > 0 else 'Lower error'
-        if 'ci90_lo' in r and pd.notna(r.get('ci90_lo')) and r['ci90_lo'] > -0.01 and r['ci90_hi'] < 0.01: v += ', within the margin'
+        if 'ci90_lo' in r and pd.notna(r.get('ci90_lo')) and r['ci90_lo'] > -0.01 and r['ci90_hi'] < 0.01: v += ', in margin'
     return v[0].upper() + v[1:]
+def iv(r):
+    v = 'Higher error' if r['ci_lo'] > 0 else 'Lower error' if r['ci_hi'] < 0 else 'Inconclusive'
+    if v == 'Inconclusive' and 'ci90_lo' in r and pd.notna(r.get('ci90_lo')) and r['ci90_lo'] > -0.01 and r['ci90_hi'] < 0.01: v = 'Equivalent'
+    elif v != 'Inconclusive' and 'ci90_lo' in r and pd.notna(r.get('ci90_lo')) and r['ci90_lo'] > -0.01 and r['ci90_hi'] < 0.01: v += ', in margin'
+    return v
 def ctab(D, cap, label, extra=None):
-    L = [r"\begin{longtable}{@{}lllrcrl@{}}", f"\\caption{{{cap}}}\\label{{{label}}}\\\\", r"\toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead"]
+    L = [r"\begingroup\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}lllrcrll@{}}", f"\\caption{{{cap}}}\\label{{{label}}}\\\\", r"\toprule Setting & Split & Contrast & Difference & 95\% interval & Holm $p$ & Interval verdict & Holm verdict\\\midrule\endhead"]
     for _, r in D.iterrows():
-        L.append(f"{SC[r.scenario]} & {r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {vv(r)}\\\\")
-    L.append(r"\bottomrule\end{longtable}")
+        L.append(f"{SC[r.scenario]} & {r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {iv(r)} & {vv(r)}\\\\")
+    L.append(r"\bottomrule\end{longtable}\endgroup")
     return '\n'.join(L)
 df = pd.concat([A.load('runs'), A.load('runs_extra')], ignore_index=True)
 df = df[df.dataset.isin(['det', 's0.1', 's0.3'])].drop_duplicates(subset=['dataset', 'path', 'kind', 'model', 'seed'])
 out = [r"\documentclass[10pt,a4paper]{article}", r"\usepackage[margin=2cm]{geometry}", r"\usepackage{booktabs,longtable,amsmath,graphicx}",
        r"\renewcommand{\thetable}{S\arabic{table}}", r"\pdfinfo{/Title (Supplementary file 1) /Author (Sabeen Parii)}", r"\begin{document}",
        r"\noindent{\large\bfseries Supplementary file 1}\\[4pt]\textbf{Does the quantum feature map help? Parameter-matched classical controls for a time-only hybrid quantum surrogate of a cardiotoxicity model}\\[6pt]",
-       r"All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). The verdict column gives the Holm-adjusted test: a difference needs this $p$-value below 0.05, which implies that the 95\% interval excludes zero. The per-contrast rule of the protocol, a 95\% interval that excludes zero, can be read from the interval column or from the column headed Interval alone; the benefit criterion of the protocol uses the Holm-adjusted test (Section 4.4 of the main text). Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S29 are post hoc.\par\medskip\footnotesize"]
+       r"All errors are macro test NRMSE in original units unless stated. Holm $p$ is the $p$-value obtained by inverting the percentile interval, Holm-adjusted within each family (Section 4.4 of the main text). Every contrast table gives two verdicts. The interval verdict is the per-contrast rule of the protocol, a difference when the 95\% interval excludes zero. The Holm verdict is the Holm-adjusted test that the benefit criterion of the protocol uses, a difference when the Holm-adjusted $p$-value is below 0.05 (Section 4.4 of the main text). Equivalence needs a 90\% interval within $\pm0.01$. Tables S4 to S33 are post hoc.\par\medskip\footnotesize"]
 out.append(r"\section*{S1. Tables}")
 # S1 R2
 g = df.groupby(['dataset', 'kind', 'model']).agg(train=('train_macro_r2', 'mean'), test=('test_macro_r2', 'mean'), test_med=('test_macro_r2', 'median'),
     nr=('test_macro_nrmse', 'mean'), nr_sd=('test_macro_nrmse', 'std'), n=('test_macro_nrmse', 'size'), sec=('seconds', 'mean')).reset_index()
 fr = lambda x: f"{x:.2f}".replace('-', '$-$') if abs(x) < 1000 else f"{x:.2e}".replace('-', '$-$')
-L = [r"\begin{longtable}{@{}lllrrrrr@{}}", r"\caption{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 5 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$ & Test $R^2$ & Median test $R^2$ & MC SE & Seconds\\\midrule\endhead"]
+L = [r"\begin{longtable}{@{}lllrrrrr@{}}", r"\caption{Secondary outcomes of the protocol and run cost, mean over runs. Test $R^2$ (mean and median) is reported as fixed in the protocol, but the test windows lie on plateaus of most compartments, so its denominators are tiny and its values are dominated by them; the test error is given as NRMSE in Table 4 of the main text. MC SE: Monte Carlo standard error of the mean test NRMSE, the standard deviation over runs divided by the square root of their number. Seconds: mean training time per run on one core.}\label{s:r2}\\", r"\toprule Setting & Split & Model & Training $R^2$ & Test $R^2$ & Median test $R^2$ & MC SE & Seconds\\\midrule\endhead"]
 for _, r in g.iterrows():
     L.append(f"{SC[r.dataset]} & {r.kind} & {r.model} & {f3(r.train)} & {fr(r.test)} & {fr(r.test_med)} & {r.nr_sd / r.n ** 0.5:.3f} & {r.sec:.1f}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
@@ -48,7 +53,7 @@ for m in ['Q', 'Q0', 'TR', 'D']:
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 # S4 statistics
 S = pd.read_csv('results_review4_stats.csv')
-L = [r"\begin{longtable}{@{}lllrrccc@{}}", r"\caption{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Table 6 of the main text (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}\label{s:stats}\\", r"\toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead"]
+L = [r"\begin{longtable}{@{}lllrrccc@{}}", r"\caption{Sensitivity of the prespecified and amendment contrasts (post hoc). All quantities come from the same 10,000 bootstrap replicates as Table 5 of the main text (generator seeds 2026 for the protocol, 20261201 for the amendment and 2028 for the descriptive contrasts), so the Holm-adjusted values of the main text follow from the unadjusted values here. Monte Carlo standard error of a bootstrap $p$-value: at most 0.005. Unadjusted bootstrap $p$-value; simultaneous Bonferroni percentile interval at level $1-0.05/3$; random-effects 95\% interval with a $t$ quantile on $\min(P,S)-1$ degrees of freedom and its Holm-adjusted $p$-value. Q0$-$D, QF0$-$D and QF$-$Q are descriptive.}\label{s:stats}\\", r"\toprule Setting & Split & Contrast & Difference & Unadj.\ $p$ & Simultaneous interval & Random-effects interval & RE Holm $p$\\\midrule\endhead"]
 for _, r in S.iterrows():
     L.append(f"{SC[r.scenario]} & {r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {pp(r.p_unadj)} & {f3(r.sim_lo)} to {f3(r.sim_hi)} & {f3(r.re_lo)} to {f3(r.re_hi)} & {pp(r.get('re_p_holm', np.nan))}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
@@ -85,18 +90,18 @@ for _, r in FT.iterrows():
     L.append(f"{r.basis} & {r.n_features} & {f3(r.train)} & {f3(r.extrap)} & {f3(r.extrap_E)}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 P20 = pd.read_csv('results_paths20_contrasts.csv')
-L = [r"\begingroup\setlength{\tabcolsep}{3.5pt}\begin{longtable}{@{}llllrcccl@{}}", r"\caption{Noisy data with 20 sample paths per noise level (post hoc; posthoc\_paths20\_plan.txt, written before its runs): the five prespecified paths and 15 new paths, five model seeds each. Crossed bootstrap over paths and seeds; Holm correction within each family of three contrasts and setting. Detectable: difference detectable with 80\% power, 2.8 bootstrap standard errors.}\label{s:paths20}\\", r"\toprule Setting & Split & Family & Contrast & Difference & 95\% interval & Holm $p$ & Detectable & Verdict\\\midrule\endhead"]
+L = [r"\begingroup\setlength{\tabcolsep}{3.5pt}\begin{longtable}{@{}llllrcccll@{}}", r"\caption{Noisy data with 20 sample paths per noise level (post hoc; posthoc\_paths20\_plan.txt, written before its runs): the five prespecified paths and 15 new paths, five model seeds each. Crossed bootstrap over paths and seeds; Holm correction within each family of three contrasts and setting. Detectable: difference detectable with 80\% power, 2.8 bootstrap standard errors.}\label{s:paths20}\\", r"\toprule Setting & Split & Family & Contrast & Difference & 95\% interval & Holm $p$ & Detectable & Interval & Holm\\\midrule\endhead"]
 for _, r in P20.iterrows():
     fam = 'Protocol' if r.family == 'main' else 'Amendment'
-    L.append(f"{SC[r.scenario]} & {r.split} & {fam} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {f3(r.detectable_80)} & {vv(r)}\\\\")
+    L.append(f"{SC[r.scenario]} & {r.split} & {fam} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {f3(r.detectable_80)} & {iv(r)} & {vv(r)}\\\\")
 L.append(r"\bottomrule\end{longtable}\endgroup"); out.append('\n'.join(L))
 NE = pd.read_csv('results_review5_noE.csv')
-L = [r"\begingroup\setlength{\tabcolsep}{3.5pt}\begin{longtable}{@{}lllllrccl@{}}", r"\caption{Noisy data with 20 paths per noise level, scored without $E$ (mean NRMSE of $X$, $B$, $C$ and $R$) and on $E$ alone (post hoc). Crossed bootstrap over paths and seeds, Holm correction within each family of three contrasts, setting and target.}\label{s:noE}\\", r"\toprule Target & Setting & Split & Family & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead"]
+L = [r"\begingroup\setlength{\tabcolsep}{3.5pt}\begin{longtable}{@{}lllllrccll@{}}", r"\caption{Noisy data with 20 paths per noise level, scored without $E$ (mean NRMSE of $X$, $B$, $C$ and $R$) and on $E$ alone (post hoc). Crossed bootstrap over paths and seeds, Holm correction within each family of three contrasts, setting and target.}\label{s:noE}\\", r"\toprule Target & Setting & Split & Family & Contrast & Difference & 95\% interval & Holm $p$ & Interval & Holm\\\midrule\endhead"]
 for _, r in NE.iterrows():
     fam = 'Protocol' if r.family == 'main' else 'Amendment'
     tg = 'Without $E$' if r.target == 'noE' else '$E$ alone'
     v = {'higher': 'Higher error', 'lower': 'Lower error', 'inconclusive': 'Inconclusive'}[r.article_rule]
-    L.append(f"{tg} & {SC[r.scenario]} & {r.split} & {fam} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {v}\\\\")
+    L.append(f"{tg} & {SC[r.scenario]} & {r.split} & {fam} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {iv(r)} & {v}\\\\")
 L.append(r"\bottomrule\end{longtable}\endgroup"); out.append('\n'.join(L))
 import os
 if os.path.exists('results_scaling_contrasts.csv'):
@@ -123,8 +128,9 @@ for fn, lab, cap in (
     L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 exec(open('supp_r7_block.py').read())
 exec(open('supp_r9_block.py').read())
+exec(open('supp_r10_block.py').read())
 _m = open('supp_r9_methods.tex').read()
-for a, b in ((r"Table~\ref{tab:checks}", "Table 4 of the main text"), (r"Proposition~\ref{prop:spectrum}", "Proposition 3.1 of the main text"),
+for a, b in ((r"Table~\ref{tab:checks}", "Table 6 of the main text"), (r"Proposition~\ref{prop:spectrum}", "Proposition 3.1 of the main text"),
              (r"Corollary~\ref{cor:degree}", "Corollary 3.2 of the main text"), (r"Proposition~\ref{prop:pauli}", "Proposition 3.3 of the main text")):
     _m = _m.replace(a, b)
 assert '\\ref' not in _m
@@ -133,6 +139,7 @@ _h = r"\section*{S2. Details of the post hoc checks}"
 assert _s2.startswith(_h)
 out.append(_h + "\n\\paragraph{Models and settings}" + _m + _s2[len(_h):])
 if os.path.exists('supp_r9_text.tex'): out.append(open('supp_r9_text.tex').read())
+if os.path.exists('supp_r10_text.tex'): out.append(open('supp_r10_text.tex').read())
 import re
 def cont(t):
     m = re.search(r"(\\caption\{.*?\}\\label\{[^}]*\}\\\\)\n(\\toprule .*?\\\\)\\midrule\\endhead", t, re.S)

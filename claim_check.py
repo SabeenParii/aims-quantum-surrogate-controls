@@ -277,4 +277,36 @@ add('results', 'training-loss selection: training R2 >= 0.998; EXT means TRW 0.2
     TSL.train_r2.min() >= .998 and round(TSL.loc[('EXT','TRW'),'test'], 2) == .24 and round(TSL.loc[('EXT','Q'),'test'], 2) == .39
     and round(TSL.loc[[('EXT','Q0'),('EXT','TR'),('EXT','D')],'test'].min(), 2) == .63 and round(TSL.loc[[('EXT','Q0'),('EXT','TR'),('EXT','D')],'test'].max(), 2) == .65)
 
+# ---- r10 checks (posthoc_r10_plan.txt)
+DS = pd.read_csv('results_r10_detsel.csv'); DL = pd.read_csv('results_r10_detsel_levels.csv').set_index(['kind', 'model'])
+d = lambda sp, c: DS[(DS.split == sp) & (DS.contrast == c)].iloc[0]
+add('results, conclusions', 'det training-loss selection: Q-D EXT 0.365 (0.269, 0.457); Q-Q0 EXT 0.202 (0.037, 0.352) both Holm; means Q 0.402, D 0.036; INT Q-D 0.008, Q-Q0 0.007 higher; all at cap; train R2 >= 0.9997',
+    f"{d('EXT','Q - D')['diff']:.4f} {d('EXT','Q - Q0')['diff']:.4f} {DL.train_r2.min():.5f}", 'round',
+    (round(d('EXT','Q - D')['diff'], 3), round(d('EXT','Q - D').ci_lo, 3), round(d('EXT','Q - D').ci_hi, 3)) == (.365, .269, .457)
+    and (round(d('EXT','Q - Q0')['diff'], 3), round(d('EXT','Q - Q0').ci_lo, 3), round(d('EXT','Q - Q0').ci_hi, 3)) == (.202, .037, .352)
+    and d('EXT','Q - D').holm_verdict == d('EXT','Q - Q0').holm_verdict == 'higher' and round(DL.loc[('EXT','Q'),'test'], 3) == .402 and round(DL.loc[('EXT','D'),'test'], 3) == .036
+    and round(d('INT','Q - D')['diff'], 3) == .008 and round(d('INT','Q - Q0')['diff'], 3) == .007 and d('INT','Q - D').interval_verdict == d('INT','Q - Q0').interval_verdict == 'higher'
+    and (DL.at_cap == 10).all() and DL.train_r2.min() >= .9997)
+RG = pd.read_csv('results_r10_readout_gcv.csv')
+g = lambda f, m, sp, c: RG[(RG.features.str.startswith(f)) & (RG.model == m) & (RG.split == sp) & (RG.criterion == c)].iloc[0].test
+add('discussion', 'GCV readouts EXT: random Q 3.9, TR 1.2, Q0 0.45, tanh 0.079; trained Q 2.1, D 0.055', f"{g('random','Q','EXT','GCV'):.3f} {g('random','TR','EXT','GCV'):.3f} {g('random','Q0','EXT','GCV'):.3f} {g('random','D','EXT','GCV'):.4f} {g('trained','Q','EXT','GCV'):.3f} {g('trained','D','EXT','GCV'):.4f}", 'round',
+    round(g('random','Q','EXT','GCV'), 1) == 3.9 and round(g('random','TR','EXT','GCV'), 1) == 1.2 and round(g('random','Q0','EXT','GCV'), 2) == .45 and round(g('random','D','EXT','GCV'), 3) == .079
+    and round(g('trained','Q','EXT','GCV'), 1) == 2.1 and round(g('trained','D','EXT','GCV'), 3) == .055)
+FG = pd.read_csv('results_r10_fit_gcv.csv'); fg = lambda b: FG[(FG.basis.str.startswith(b)) & (FG.criterion == 'GCV')].iloc[0].extrap
+add('table ridge', 'GCV fixed-basis extrapolation: 0.438, 0.449, 4.906, 9.604, 1.568, 0.383, 0.074', ' '.join(f'{fg(b):.3f}' for b in ('trigonometric, degree 1', 'trigonometric, degree 3', 'trigonometric, degree 5', 'trigonometric, degree 10', 'trigonometric, degree 15', 'linear', '15 tanh')), 'round',
+    [round(fg(b), 3) for b in ('trigonometric, degree 1', 'trigonometric, degree 3', 'trigonometric, degree 5', 'trigonometric, degree 10', 'trigonometric, degree 15', 'linear', '15 tanh')] == [.438, .449, 4.906, 9.604, 1.568, .383, .074])
+SH = pd.read_csv('results_r10_sharp.csv')
+add('section 3.4', 'LP equals T_2d(rho(1)) to six significant digits for d = 1, 2, 3, 5', str(SH.ratio.round(7).tolist()), 'relative difference < 5e-6', bool((abs(SH.ratio - 1) < 5e-6).all()))
+import re as _re
+_lv = pd.concat([pd.read_csv('results/levels.csv'), pd.read_csv('results_amend1/levels.csv')])
+_s = open('manuscript/main.tex').read(); _i = _s.index(r'\label{tab:levels}'); _blk = _s[_i:_s.index(r'\end{tabular}', _i)]
+_ok = True; _ds = None
+for _l in [l for l in _blk.split('\n') if '&' in l and 'Setting' not in l]:
+    _c = [x.strip() for x in _l.replace('\\\\', '').split('&')]
+    if _c[0]: _ds = {'Deterministic': 'det', '$\\sigma=0.1$': 's0.1', '$\\sigma=0.3$': 's0.3'}[_c[0]]
+    for _m, _cell in zip(['Q', 'Q0', 'TR', 'D', 'QF', 'QF0'], _c[2:]):
+        _mu, _sd = _re.findall(r'[\d.]+', _cell); _r = _lv[(_lv.dataset == _ds) & (_lv.kind == _c[1]) & (_lv.model == _m)].iloc[0]
+        _ok &= f"{_r.test_nrmse:.3f}" == _mu and f"{_r.test_nrmse_sd:.3f}" == _sd
+add('table levels', 'every mean and standard deviation of the levels table', '36 cells', 'round', bool(_ok))
+
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

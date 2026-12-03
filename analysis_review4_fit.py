@@ -33,17 +33,18 @@ def fit(Phi):
     return e(W, tr), e(W, te)
 
 
-rows = []
-for d in (1, 3, 5, 10, 15):
-    a, b = fit(trig(s, d)); rows.append(dict(basis=f'trigonometric, degree {d}', n_features=2 * d + 1, train=a.mean(), extrap=b.mean(), extrap_E=b[4]))
-a, b = fit(np.column_stack([np.ones_like(s), s])); rows.append(dict(basis='linear in s', n_features=2, train=a.mean(), extrap=b.mean(), extrap_E=b[4]))
-rng = np.random.default_rng(7)
-A, Bv = [], []
-for _ in range(100):
-    p = hqnn.init_feature_params('D', rng)
-    w, bb = p[15:30], p[30:45]
-    Phi = np.column_stack([np.ones_like(s)] + [np.tanh(wi * s + bi) for wi, bi in zip(w, bb)])
-    a, b = fit(Phi); A.append(a); Bv.append(b)
-A, Bv = np.array(A), np.array(Bv)
-rows.append(dict(basis='15 tanh features (random, as initialized)', n_features=16, train=A.mean(), extrap=Bv.mean(), extrap_E=Bv[:, 4].mean()))
-T = pd.DataFrame(rows); T.to_csv('results_review4_fit.csv', index=False); print(T.round(4).to_string(index=False))
+if __name__ == '__main__':
+    rows = []
+    for d in (1, 3, 5, 10, 15):
+        a, b = fit(trig(s, d)); rows.append(dict(basis=f'trigonometric, degree {d}', n_features=2 * d + 1, train=a.mean(), extrap=b.mean(), extrap_E=b[4]))
+    a, b = fit(np.column_stack([np.ones_like(s), s])); rows.append(dict(basis='linear in s', n_features=2, train=a.mean(), extrap=b.mean(), extrap_E=b[4]))
+    rng = np.random.default_rng(7)
+    A, Bv = [], []
+    for _ in range(100):
+        p = hqnn.init_feature_params('D', rng)
+        w, bb = p[15:30], p[30:45]
+        Phi = np.column_stack([np.ones_like(s)] + [np.tanh(wi * s + bi) for wi, bi in zip(w, bb)])
+        a, b = fit(Phi); A.append(a); Bv.append(b)
+    A, Bv = np.array(A), np.array(Bv)
+    rows.append(dict(basis='15 tanh features (random, as initialized)', n_features=16, train=A.mean(), extrap=Bv.mean(), extrap_E=Bv[:, 4].mean()))
+    T = pd.DataFrame(rows); T.to_csv('results_review4_fit.csv', index=False); print(T.round(4).to_string(index=False))
