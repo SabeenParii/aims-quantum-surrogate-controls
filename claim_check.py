@@ -309,4 +309,33 @@ for _l in [l for l in _blk.split('\n') if '&' in l and 'Setting' not in l]:
         _ok &= f"{_r.test_nrmse:.3f}" == _mu and f"{_r.test_nrmse_sd:.3f}" == _sd
 add('table levels', 'every mean and standard deviation of the levels table', '36 cells', 'round', bool(_ok))
 
+# ---- additions of 4 December 2026
+import json as _json
+_X = pd.read_csv('results_extra_contrasts.csv'); _P2 = pd.read_csv('results_review2_runs_contrasts.csv')
+r = _X[(_X.scenario == 'detalt') & (_X.split == 'EXT') & (_X.contrast == 'Q - D')].iloc[0]
+add('results 5.1', 'second initial state: Q-D det EXT 0.319 (0.231 to 0.410)', f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f})", 'difference, rounds as stated',
+    r.verdict == 'difference' and (round(r['diff'], 3), round(r.ci_lo, 3), round(r.ci_hi, 3)) == (.319, .231, .410))
+r = _P2[(_P2.family == 'LIN') & (_P2.split == 'EXT') & (_P2.contrast == 'Q - D')].iloc[0]
+add('results 5.1', 'linear output: Q-D det EXT 0.445 (0.338 to 0.549)', f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f})", 'rounds as stated',
+    (round(r['diff'], 3), round(r.ci_lo, 3), round(r.ci_hi, 3)) == (.445, .338, .549))
+_C = pd.read_csv('results/contrasts.csv'); _A = pd.read_csv('results_amend1/contrasts.csv')
+q = _C[(_C.scenario != 'det') & _C.contrast.isin(['Q - TR', 'Q - D'])].ci_lo.min(); qf = _A[(_A.scenario != 'det') & _A.contrast.isin(['QF - TR', 'QF - D'])].ci_lo.min()
+add('results 5.1', 'noisy data: intervals exclude a benefit of Q over TR or D larger than 0.067 and of QF larger than 0.044', f'{q:.4f}; {qf:.4f}', 'minimum lower bound rounds to -0.067 and -0.044',
+    round(q, 3) == -0.067 and round(qf, 3) == -0.044)
+import json as _j
+pat = {'val': {'Q': 'runs_osc/osc_0_EXT_Q_{}.json', 'Q0': 'runs_osc/osc_0_EXT_Q0_{}.json', 'D': 'runs_osc/osc_0_EXT_D_{}.json', 'TRW': 'runs_trw/osc_0_EXT_TRW_{}.json'},
+       'ts': {m: f'runs_trainsel/osc_0_EXT_{m}_' + '{}.json' for m in ('Q', 'Q0', 'D', 'TRW')}}
+ranks = []
+for lab, pp in pat.items():
+    for m, f in pp.items():
+        v = np.array([_j.load(open(f.format(k)))['test_macro_nrmse'] for k in range(10)]); ranks.append(int((v < v[0]).sum()) + 1)
+add('figure 3 caption', 'seed 0 ranks between the second and the eighth of ten seeds for every model and selection rule', str(ranks), 'min 2, max 8', min(ranks) == 2 and max(ranks) == 8)
+add('conclusions', 'at the strictest tolerance (1e-12) the constant of trained D (1.2e5) exceeded that of trained Q (3.9e4)', f"D {a('trained','D','A1_median_1e-12'):.3g}; Q {a('trained','Q','A1_median_1e-12'):.3g}",
+    'D > Q, rounds as stated', a('trained','D','A1_median_1e-12') > a('trained','Q','A1_median_1e-12') and f"{a('trained','D','A1_median_1e-12'):.1e}" == '1.2e+05' and f"{a('trained','Q','A1_median_1e-12'):.1e}" == '3.9e+04')
+_L = pd.read_csv('results/contrasts.csv'); _A2 = pd.read_csv('results_amend1/contrasts.csv')
+_dd = list(_L[(_L.scenario == 'det') & (_L.contrast == 'Q - D')]['diff']) + list(_A2[(_A2.scenario == 'det') & (_A2.contrast == 'QF - D')]['diff'])
+add('conclusions', 'D lower deterministic error than both circuits in both splits, by 0.035 to 0.540', str([round(x, 4) for x in _dd]), 'all positive differences, min rounds to 0.035, max 0.540',
+    min(_dd) > 0 and round(min(_dd), 3) == .035 and round(max(_dd), 3) == .540)
+r = _A2[(_A2.scenario == 'det') & (_A2.split == 'EXT') & (_A2.contrast == 'QF - D')].iloc[0]
+add('abstract', 'QF-D det EXT 0.540 (0.428 to 0.668)', f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f})", 'rounds as stated', (round(r['diff'], 3), round(r.ci_lo, 3), round(r.ci_hi, 3)) == (.540, .428, .668))
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

@@ -19,7 +19,7 @@ The commit history shows when each part was fixed. Commit times are set by the c
 | bdb9e21 | 3 Dec 2026, 02:47 | Plan: amplification of feature spans, readouts and selection by training loss in the positive control, training-fit statistics, before these analyses and runs |
 | 9903d43 | 3 Dec 2026, 15:05 | Plan: selection by training loss on the deterministic data, readouts without the validation window, sharpness of the amplification bound, before these analyses and runs |
 
-The full development history, including these commits, is an ancestor of the current `main`. Version 1.0.0 on Zenodo holds the state of 2 December 2026, 02:15, version 1.1.0 the state of commit 440fdba version 1.2.0 that of commit 69e8add, version 1.3.0 that of commit ad91ee1, and version 1.4.0 adds the exact certificate for Corollary 2.2 (`certificate_cor22.py`, `results_r11_certificate.txt`) and the final supplementary files.
+The full development history, including these commits, is an ancestor of the current `main`. Version 1.0.0 on Zenodo holds the state of 2 December 2026, 02:15, version 1.1.0 the state of commit 440fdba version 1.2.0 that of commit 69e8add, version 1.3.0 that of commit ad91ee1, version 1.4.0 adds the exact certificate for Corollary 2.2 (`certificate_cor22.py`, `results_r11_certificate.txt`), and version 1.5.0 adds the claims of the final article to `claim_check.py`, Figure 2 without the margin band in panel (b) and the final supplementary files.
 
 ## Protocol documents
 

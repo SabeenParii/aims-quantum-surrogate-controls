@@ -75,7 +75,8 @@ for a, kind in zip(axs, ('INT', 'EXT')):
             y -= 1
         y -= 0.8
     a.axvline(0, color='k', lw=0.7)
-    a.axvspan(-0.01, 0.01, color='#dddddd', lw=0)
+    if kind == 'INT':
+        a.axvspan(-0.01, 0.01, color='#dddddd', lw=0)
     a.set_title('(a) interpolation (INT)' if kind == 'INT' else '(b) extrapolation (EXT)')
     a.set_xlabel('difference in macro test NRMSE\n(positive: circuit has higher error)', fontsize=8.5)
     a.set_yticks(ticks)
