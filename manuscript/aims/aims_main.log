@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  3 DEC 2026 15:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.3)  3 DEC 2026 15:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -683,7 +683,7 @@ File: ts1txr.fd 2000/12/15 v3.1
 
 pdfTeX warning: pdflatex (file ./logo.pdf): PDF inclusion: found PDF version <1
 .6>, but at most version <1.5> allowed
-<logo.pdf, id=128, 227.62039pt x 75.95377pt>
+<logo.pdf, id=132, 227.62039pt x 75.95377pt>
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
 Package pdftex.def Info: logo.pdf  used on input line 51.
@@ -711,11 +711,11 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 Overfull \vbox (4.825pt too high) has occurred while \output is active []
 
  [5]
-<../../figures/fig1_data_splits.pdf, id=253, 867.24pt x 375.804pt>
+<../../figures/fig1_data_splits.pdf, id=255, 867.24pt x 375.804pt>
 File: ../../figures/fig1_data_splits.pdf Graphic file (type pdf)
 <use ../../figures/fig1_data_splits.pdf>
 Package pdftex.def Info: ../../figures/fig1_data_splits.pdf  used on input line
- 157.
+ 161.
 (pdftex.def)             Requested size: 489.38776pt x 212.07161pt.
 
 Overfull \vbox (4.825pt too high) has occurred while \output is active []
@@ -737,21 +737,15 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [10]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [11]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [12]
-Underfull \hbox (badness 10000) in paragraph at lines 299--299
+Underfull \hbox (badness 10000) in paragraph at lines 303--303
 []|\OT1/txr/m/n/10 Data-generating
  []
 
@@ -760,6 +754,9 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [13]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
@@ -767,50 +764,53 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 Overfull \vbox (4.825pt too high) has occurred while \output is active []
 
  [15]
-Overfull \vbox (4.825pt too high) has occurred while \output is active []
-
- [16]
-<../../figures/fig2_contrasts.pdf, id=426, 464.32367pt x 448.5056pt>
+<../../figures/fig2_contrasts.pdf, id=430, 464.32367pt x 448.5056pt>
 File: ../../figures/fig2_contrasts.pdf Graphic file (type pdf)
 <use ../../figures/fig2_contrasts.pdf>
 Package pdftex.def Info: ../../figures/fig2_contrasts.pdf  used on input line 3
-82.
+61.
 (pdftex.def)             Requested size: 489.38776pt x 472.72412pt.
 
 (../tab_contrasts.tex)
+Overfull \vbox (4.825pt too high) has occurred while \output is active []
+
+ [16]
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
-[17
-
-]
+[17 <../../figures/fig2_contrasts.pdf>]
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
-[18 <../../figures/fig2_contrasts.pdf>] (../tab_robust.tex)
+[18] (../tab_robust.tex
+Overfull \hbox (3.54483pt too wide) in paragraph at lines 6--6
+[]|\OT1/txr/m/n/7.53 Amendment, 
+ []
+
+)
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [19]
+<../../figures/fig3_posctrl.pdf, id=529, 457.42769pt x 355.07657pt>
+File: ../../figures/fig3_posctrl.pdf Graphic file (type pdf)
+<use ../../figures/fig3_posctrl.pdf>
+Package pdftex.def Info: ../../figures/fig3_posctrl.pdf  used on input line 398
+.
+(pdftex.def)             Requested size: 489.38776pt x 379.90108pt.
+
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
 [20]
-<../../figures/fig3_posctrl.pdf, id=524, 457.42769pt x 188.33362pt>
-File: ../../figures/fig3_posctrl.pdf Graphic file (type pdf)
-<use ../../figures/fig3_posctrl.pdf>
-Package pdftex.def Info: ../../figures/fig3_posctrl.pdf  used on input line 415
-.
-(pdftex.def)             Requested size: 489.38776pt x 201.5006pt.
-
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
-[21 <../../figures/fig3_posctrl.pdf>]
+[21]
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
-[22] (../tab_ridge.tex)
+[22 <../../figures/fig3_posctrl.pdf>] (../tab_ridge.tex)
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
@@ -827,35 +827,34 @@ Overfull \vbox (4.825pt too high) has occurred while \output is active []
 Overfull \vbox (4.825pt too high) has occurred while \output is active []
 
  [26]
-LaTeX Font Info:    Trying to load font information for OT1+txtt on input line 
-491.
+Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
-(/usr/share/texlive/texmf-dist/tex/latex/txfonts/ot1txtt.fd
+
+[27]
+LaTeX Font Info:    Trying to load font information for OT1+txtt on input line 
+478.
+ (/usr/share/texlive/texmf-dist/tex/latex/txfonts/ot1txtt.fd
 File: ot1txtt.fd 2000/12/15 v3.1
 )
-Underfull \hbox (badness 1072) in paragraph at lines 491--492
+Underfull \hbox (badness 1072) in paragraph at lines 478--479
 \OT1/txr/m/n/12 and archived on Zen-odo (all ver-sions: [][]$\OT1/txtt/m/n/12 h
 ttps : / / doi . org / 10 . 5281 / zenodo . 24728092$[][]\OT1/txr/m/n/12 ; ver-
 
  []
 
 
-Underfull \hbox (badness 1014) in paragraph at lines 491--492
+Underfull \hbox (badness 1014) in paragraph at lines 478--479
 \OT1/txr/m/n/12 the script of the ear-lier de-ci-sion rule are also pro-vided a
 s Sup-ple-men-tary file 2. The pro-
  []
 
 
-Underfull \hbox (badness 1127) in paragraph at lines 491--492
+Underfull \hbox (badness 1127) in paragraph at lines 478--479
 \OT1/txr/m/n/12 to-col file was com-mit-ted in com-mit 1524752 and the amend-me
 nt in com-mit fe82975; their
  []
 
 
-Overfull \vbox (4.68999pt too high) has occurred while \output is active []
-
-
-[27]
 Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 
@@ -867,24 +866,24 @@ Overfull \vbox (4.68999pt too high) has occurred while \output is active []
 
 pdfTeX warning: pdflatex (file ./logobottom.pdf): PDF inclusion: found PDF vers
 ion <1.6>, but at most version <1.5> allowed
-<logobottom.pdf, id=696, 266.20453pt x 76.19467pt>
+<logobottom.pdf, id=717, 266.20453pt x 76.19467pt>
 File: logobottom.pdf Graphic file (type pdf)
 <use logobottom.pdf>
-Package pdftex.def Info: logobottom.pdf  used on input line 587.
+Package pdftex.def Info: logobottom.pdf  used on input line 577.
 (pdftex.def)             Requested size: 132.13513pt x 37.82053pt.
 
-Underfull \hbox (badness 4779) in paragraph at lines 587--587
+Underfull \hbox (badness 4779) in paragraph at lines 577--577
 []\TS1/txr/m/n/12 ©\OT1/txr/m/n/12 2026 the Au-thor(s), li-censee AIMS Press. T
 his
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 587--587
+Underfull \hbox (badness 10000) in paragraph at lines 577--577
 \OT1/txr/m/n/12 is an open ac-cess ar-ti-cle dis-tributed un-der the
  []
 
 
-Underfull \hbox (badness 6927) in paragraph at lines 587--587
+Underfull \hbox (badness 6927) in paragraph at lines 577--577
 \OT1/txr/m/n/12 terms of the Cre-ative Com-mons At-tri-bu-tion Li-cense
  []
 
@@ -898,16 +897,16 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `aims_main.out' has not changed.
-(rerunfilecheck)             Checksum: A1FE5229D85A0EB525037A61BF0297E8;5870.
+(rerunfilecheck)             Checksum: 1BF8058E66E7B2D03345C054DCCB1C18;6011.
  ) 
 Here is how much of TeX's memory you used:
- 13917 strings out of 476106
- 214410 string characters out of 5793933
- 1965975 words of memory out of 5000000
- 35548 multiletter control sequences out of 15000+600000
- 609065 words of font info for 153 fonts, out of 8000000 for 9000
+ 13939 strings out of 476106
+ 214681 string characters out of 5793933
+ 1960975 words of memory out of 5000000
+ 35560 multiletter control sequences out of 15000+600000
+ 617758 words of font info for 171 fonts, out of 8000000 for 9000
  60 hyphenation exceptions out of 8191
- 90i,17n,93p,2438b,675s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,17n,93p,2389b,702s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/sha
 re/texlive/texmf-dist/fonts/type1/public/txfonts/rtxi.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/txfonts/rtxmi.pfb></usr/share/texlive/texmf-dist/f
@@ -920,10 +919,10 @@ mf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/font
 s/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/tim
 es/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on aims_main.pdf (30 pages, 989077 bytes).
+Output written on aims_main.pdf (30 pages, 1009957 bytes).
 PDF statistics:
- 797 PDF objects out of 1000 (max. 8388607)
- 577 compressed objects within 6 object streams
- 140 named destinations out of 1000 (max. 500000)
- 274 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 818 PDF objects out of 1000 (max. 8388607)
+ 586 compressed objects within 6 object streams
+ 142 named destinations out of 1000 (max. 500000)
+ 282 words of extra memory for PDF output out of 10000 (max. 10000000)
 

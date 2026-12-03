@@ -37,6 +37,7 @@ REF = {
  'mao2007': r"X. Mao, {\it Stochastic Differential Equations and Applications}, 2nd ed., Chichester: Horwood, 2007.", 'mao2007doi': '10.1533/9780857099402',
  'shin2023': r"S. Shin, Y. S. Teo, H. Jeong, Exponential data encoding for quantum supervised learning, {\it Phys. Rev. A}, \textbf{107} (2023), 012422.", 'shin2023doi': '10.1103/PhysRevA.107.012422',
  'morris2019': r"T. P. Morris, I. R. White, M. J. Crowther, Using simulation studies to evaluate statistical methods, {\it Stat. Med.}, \textbf{38} (2019), 2074--2102.", 'morris2019doi': '10.1002/sim.8086',
+ 'erdelyi1992': r"T. Erd\'elyi, Remez-type inequalities on the size of generalized polynomials, {\it J. Lond. Math. Soc.}, \textbf{45} (1992), 255--264.", 'erdelyi1992doi': '10.1112/jlms/s2-45.2.255',
  'holm1979': r"S. Holm, A simple sequentially rejective multiple test procedure, {\it Scand. J. Stat.}, \textbf{6} (1979), 65--70. Available from: \url{https://www.jstor.org/stable/4615733}.", 'holm1979doi': None,
  'jerbi2021': r"S. Jerbi, C. Gyurik, S. Marshall, H. Briegel, V. Dunjko, Parametrized quantum policies for reinforcement learning, in {\it Advances in Neural Information Processing Systems 34 (NeurIPS 2021)}, 2021. Available from: \url{https://arxiv.org/abs/2103.05577}.", 'jerbi2021doi': None,
  'lakens2017': r"D. Lakens, Equivalence tests: a practical primer for $t$ tests, correlations, and meta-analyses, {\it Soc. Psychol. Pers. Sci.}, \textbf{8} (2017), 355--362.", 'lakens2017doi': '10.1177/1948550617697177',
@@ -101,7 +102,7 @@ tex = r"""\documentclass{aims}
 \end{abstract}
 
 \keywords{
-hybrid quantum neural network; variational quantum circuit; Fourier spectrum; light cone; stochastic differential equation; surrogate model; cardiotoxicity
+hybrid quantum neural network; Fourier spectrum; light cone; surrogate model; cardiotoxicity
 \newline
 \textbf{Mathematics Subject Classification:} 68T07, 81P68, 92C50, 60H10, 62F40}
 

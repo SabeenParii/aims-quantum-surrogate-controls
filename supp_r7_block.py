@@ -23,12 +23,12 @@ TW = pd.read_csv('results_r7_trw.csv')
 _O = pd.concat([A.load('runs_osc'), A.load('runs_trw')]); _m = _O.groupby(['model', 'kind']).test_macro_nrmse.mean()
 _TL = '; '.join(f"{m} {_m[(m, 'INT')]:.3f} and {_m[(m, 'EXT')]:.3f}" for m in ('Q', 'TR', 'TRW', 'D'))
 _TL = _TL[2:]
-L = [r"\begin{longtable}{@{}llrcrl@{}}", r"\caption{Positive control with TR initialized on frequencies in $[0,6\pi)$ (TRW; post hoc, plan written before the runs; ten seeds). Q$-$TRW: Holm correction over the two splits. TRW$-$TR is descriptive. Mean test NRMSE on INT and EXT: Q " + _TL + r".}\label{s:trw}\\",
-     r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule\endhead"]
+L = [r"\begin{longtable}{@{}llrcrll@{}}", r"\caption{Positive control with TR initialized on frequencies in $[0,6\pi)$ (TRW; post hoc, plan written before the runs; ten seeds). Q$-$TRW: Holm correction over the two splits. TRW$-$TR is descriptive. Mean test NRMSE on INT and EXT: Q " + _TL + r".}\label{s:trw}\\",
+     r"\toprule Split & Contrast & Difference & 95\% interval & Holm $p$ & Interval verdict & Holm verdict\\\midrule\endhead"]
 for _, r in TW.iterrows():
     v = {'higher': 'Higher error', 'lower': 'Lower error', 'inconclusive': 'Inconclusive', '': 'Descriptive'}
     hv = r.holm_verdict if isinstance(r.holm_verdict, str) else ''
-    L.append(f"{r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {v[hv] if hv else 'Descriptive, ' + v[r.interval_alone].lower()}\\\\")
+    L.append(f"{r.split} & {r.contrast.replace(' - ', '$-$')} & {f3(r['diff'])} & {f3(r.ci_lo)} to {f3(r.ci_hi)} & {pp(r.p_holm)} & {v[r.interval_alone]} & {v[hv] if hv else 'Descriptive'}\\\\")
 L.append(r"\bottomrule\end{longtable}"); out.append('\n'.join(L))
 if os.path.exists('results_r7_curves.csv'):
     CU = pd.read_csv('results_r7_curves.csv')

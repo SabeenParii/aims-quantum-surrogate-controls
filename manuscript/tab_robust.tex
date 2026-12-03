@@ -1,27 +1,31 @@
-\begin{table}[t]\centering\footnotesize
-\caption{Post hoc checks, each with its question, its key result and its effect on the main result. Differences in macro test NRMSE with 95\% intervals; a positive difference means that the first model had the larger error. Supplementary file 1 gives every contrast.}\label{tab:robust}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.3cm}}\toprule
-Check & Question & Key result & Main result\\\midrule
-Linear layer L & Is a nonlinear feature layer needed? & L$-$D, det.\ EXT: $-0.002$ ($-0.004$, $-0.001$) & Unchanged\\
-Second initial state & Does the result depend on the initial state? & Q$-$D, det.\ EXT: 0.319 (0.231, 0.410) & Unchanged\\
-Learning rate per model & Was the shared rate unfair to the circuit? & Q$-$D, det.\ EXT: 0.341 (0.223, 0.461) & Unchanged\\
-Linear output head & Does the sigmoid ceiling cause the gap? & Q$-$D, det.\ EXT: 0.445 (0.338, 0.549) & Unchanged\\
-Fixed frequencies TRF & Do fixed input frequencies cause the gap? & Q$-$TRF, det.\ EXT: 0.230 (0.130, 0.324) & Unchanged\\
-Deterministic target & Does the circuit remove noise better? & Q$-$D, $\sigma=0.1$ EXT: 0.184 (0.075, 0.286) & Unchanged\\
-Without $E$, $E$ alone & Does $E$ drive the noisy results? & All 24 contrasts at $\sigma=0.3$ inconclusive & Unchanged\\
-Trainable scaling QS & Does a trainable encoding help? & QS$-$D, det.\ EXT: 0.375 (0.265, 0.479) & Unchanged\\
-Longer training & Is the gap a matter of training time? & Q$-$D, det.\ EXT, 20,000 epochs: 0.315 (0.236, 0.396) & Unchanged\\
-Training-fit statistics & Did Q fit its training points as well as D? & Median training $R^2$, det.\ EXT: Q 0.9997, D 0.9998; one of ten Q runs lower & Unchanged\\
-Training curves & Did the circuits train? & Final training loss, det.\ EXT: Q $1.8\times10^{-5}$, D $1.5\times10^{-5}$ & Unchanged\\
-Readouts of fixed features & Function class or training? & Ridge readout, det.\ EXT: random Q features 0.50, random tanh features 0.007 & Function class\\
-20 paths per noise level & Do five paths hide an effect? & Q$-$D, $\sigma=0.1$ EXT: 0.157 (0.089, 0.240) & Unchanged\\
-Statistical methods & Do the verdicts depend on the method? & Benefit criterion met under none of six methods & Unchanged\\
-Positive control & Does the spectral check predict success? & Q$-$Q0, forced EXT: $-0.215$ ($-0.272$, $-0.158$); Q$-$D, forced EXT: $-0.060$ ($-0.124$, $0.005$) & Partly confirmed\\
-Wider initialization of TR & Was TR handicapped in the positive control? & Q$-$TRW, forced EXT: 0.127 (0.067, 0.183) & Spectrum, not circuit\\
-Readouts, forced model & Can fixed features continue the forcing? & Ridge readout, forced EXT: oracle 0, random TRW 0.061, random Q 0.37, random D 1.62 & Spectrum limits\\
-Selection by training loss & Did validation selection handicap D? & Q$-$D, forced EXT: $-0.263$ ($-0.339$, $-0.187$); Q$-$TRW: 0.149 (0.077, 0.215) & Q better than D, TRW best\\
-Amplification of spans & Is amplification specific to the circuit? & $A(1)$, trained features: Q $3.9\times10^4$, D $6.6\times10^2$ to $1.2\times10^5$ & Not specific\\
-Exact attainment & Are the degree bounds attained? & All 30 leading coefficients of Q and Q0 nonzero & Bounds sharp\\\bottomrule
+\begin{table}[t]\centering\scriptsize
+\caption{Analyses outside the protocol, each with when it was planned, its question, its key result and its effect on the main result. Differences in macro test NRMSE with 95\% intervals; a positive difference means that the first model had the larger error. Planned: before the runs or the analysis, by a plan in Supplementary file 2, or after the runs without a plan. All plans were written after the main results were known. Supplementary file 1 gives every contrast.}\label{tab:robust}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.0cm}}\toprule
+Analysis & Planned & Question & Key result & Main result\\\midrule
+Exact circuit QF, QF0 & Amendment, before runs & Does the published circuit behave differently? & Benefit criterion met in none of six settings; QF$-$D, det.\ EXT: 0.540 & Unchanged\\
+Linear layer L & After & Is a nonlinear feature layer needed? & L$-$D, det.\ EXT: $-0.002$ ($-0.004$, $-0.001$), within the margin & Unchanged\\
+Second initial state & After & Does the result depend on the initial state? & Q$-$D, det.\ EXT: 0.319 (0.231, 0.410) & Unchanged\\
+Learning rate per model & After & Was the shared rate unfair to the circuit? & Q$-$D, det.\ EXT: 0.341 (0.223, 0.461) & Unchanged\\
+Linear output head & After & Does the sigmoid ceiling cause the gap? & Q$-$D, det.\ EXT: 0.445 (0.338, 0.549) & Unchanged\\
+Fixed frequencies TRF & After & Do fixed input frequencies cause the gap? & Q$-$TRF, det.\ EXT: 0.230 (0.130, 0.324) & Unchanged\\
+Deterministic target & After & Does the circuit remove noise better? & Q$-$D, $\sigma=0.1$ EXT: 0.184 (0.075, 0.286) & Unchanged\\
+Without $E$, $E$ alone & After & Does $E$ drive the noisy results? & All 24 contrasts at $\sigma=0.3$ inconclusive & Unchanged\\
+Statistical methods & After & Do the verdicts depend on the method? & Benefit criterion met under none of six methods & Unchanged\\
+20 paths per noise level & Before runs & Do five paths hide an effect? & Q$-$D, $\sigma=0.1$ EXT: 0.157 (0.089, 0.240); no interval below zero & Unchanged\\
+Trainable scaling QS & Before runs & Does a trainable encoding help? & QS$-$D, det.\ EXT: 0.375 (0.265, 0.479) & Unchanged\\
+Longer training & Before runs & Is the gap a matter of training time? & Q$-$D, det.\ EXT, 20,000 epochs: 0.315 (0.236, 0.396) & Unchanged\\
+Training curves & Before runs & Did the circuits train? & Final training loss, det.\ EXT: Q $1.8\times10^{-5}$, D $1.5\times10^{-5}$ & Unchanged\\
+Training-fit statistics & Before analysis & Did Q fit its training points as well as D? & Median training $R^2$, det.\ EXT: Q 0.9997, D 0.9998; one of ten Q runs lower & Unchanged\\
+Selection by training loss, deterministic & Before runs & Does validation selection favor D? & Q$-$D, det.\ EXT: 0.365 (0.269, 0.457); every run at the cap & Unchanged\\
+Readouts of fixed features & Before analysis & Function class or training? & Ridge readout, det.\ EXT: random Q 0.50 (median 0.33), random tanh 0.007; threshold 0.3 of the plan met by the mean, narrowly by the median & Function class\\
+Readouts without validation window & Before analysis & Does the penalty choice favor D? & GCV readout, det.\ EXT: random Q 3.9, random tanh 0.079; trained Q 2.1, trained D 0.055 & Function class\\
+Positive control & Before runs & Does the spectral check predict success? & Q$-$Q0, forced EXT: $-0.215$ ($-0.272$, $-0.158$); Q$-$D: $-0.060$ ($-0.124$, $0.005$) & Primary prediction failed\\
+Wider initialization of TR & Before runs & Was TR handicapped in the positive control? & Q$-$TRW, forced EXT: 0.127 (0.067, 0.183) & Spectrum, not circuit\\
+Readouts, oracle, forced model & Before analysis & Can fixed features continue the forcing? & Ridge readout, forced EXT: oracle 0, random TRW 0.061, random Q 0.37, random D 1.62 & Spectrum limits\\
+Selection by training loss, forced model & Before runs & Did validation selection handicap D? & Q$-$D, forced EXT: $-0.263$ ($-0.339$, $-0.187$); Q$-$TRW: 0.149 (0.077, 0.215); every run at the cap & Q better than D, TRW best\\
+Amplification of spans & Before analysis & Is amplification specific to the circuit? & $\mathcal{A}(1)$, trained features: Q $3.9\times10^4$, D $6.6\times10^2$ to $1.2\times10^5$ & Not specific\\
+Exact attainment & Before computation & Are the degree bounds attained? & All 30 leading coefficients of Q and Q0 nonzero & Bounds sharp\\
+Sharpness of Prop.~\ref{prop:amplify}(ii) & Before computation & Is the lower bound attained? & Linear program equals $T_{2d}(\rho(1))$ to six digits, $d=1,2,3,5$ & Bound appears sharp\\\bottomrule
 \end{tabular}
 \end{table}

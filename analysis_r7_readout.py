@@ -33,23 +33,24 @@ def readout(Phi, kind):
     return e(W, tr).mean(), e(W, te).mean()
 
 
-rows = []
-gens = dict(zip(('Q', 'Q0', 'TR', 'D'), [np.random.default_rng(g) for g in np.random.SeedSequence(20261207).spawn(4)]))
-for model, rng in gens.items():
-    draws = [hqnn.init_feature_params(model, rng) for _ in range(100)]
-    for kind in ('INT', 'EXT'):
-        R = np.array([readout(featmat(model, p), kind) for p in draws])
-        rows.append(dict(features='random, as initialized', model=model, split=kind, n=len(R), train=R[:, 0].mean(), test=R[:, 1].mean(),
-                         test_median=np.median(R[:, 1]), test_q10=np.quantile(R[:, 1], .1), test_q90=np.quantile(R[:, 1], .9)))
-for model in ('Q', 'Q0', 'TR', 'D'):
-    for kind in ('INT', 'EXT'):
-        R = []
-        for seed in range(10):
-            r = json.load(open(f'runs/det_0_{kind}_{model}_{seed}.json'))
-            R.append(readout(featmat(model, np.array(r['feature_params'])), kind) + (r['test_macro_nrmse'],))
-        R = np.array(R)
-        rows.append(dict(features='trained (main runs)', model=model, split=kind, n=len(R), train=R[:, 0].mean(), test=R[:, 1].mean(),
-                         test_median=np.median(R[:, 1]), test_q10=np.quantile(R[:, 1], .1), test_q90=np.quantile(R[:, 1], .9),
-                         network_test=R[:, 2].mean()))
-T = pd.DataFrame(rows); T.to_csv('results_r7_readout.csv', index=False)
-pd.set_option('display.width', 200); print(T.round(4).to_string(index=False))
+if __name__ == '__main__':
+    rows = []
+    gens = dict(zip(('Q', 'Q0', 'TR', 'D'), [np.random.default_rng(g) for g in np.random.SeedSequence(20261207).spawn(4)]))
+    for model, rng in gens.items():
+        draws = [hqnn.init_feature_params(model, rng) for _ in range(100)]
+        for kind in ('INT', 'EXT'):
+            R = np.array([readout(featmat(model, p), kind) for p in draws])
+            rows.append(dict(features='random, as initialized', model=model, split=kind, n=len(R), train=R[:, 0].mean(), test=R[:, 1].mean(),
+                             test_median=np.median(R[:, 1]), test_q10=np.quantile(R[:, 1], .1), test_q90=np.quantile(R[:, 1], .9)))
+    for model in ('Q', 'Q0', 'TR', 'D'):
+        for kind in ('INT', 'EXT'):
+            R = []
+            for seed in range(10):
+                r = json.load(open(f'runs/det_0_{kind}_{model}_{seed}.json'))
+                R.append(readout(featmat(model, np.array(r['feature_params'])), kind) + (r['test_macro_nrmse'],))
+            R = np.array(R)
+            rows.append(dict(features='trained (main runs)', model=model, split=kind, n=len(R), train=R[:, 0].mean(), test=R[:, 1].mean(),
+                             test_median=np.median(R[:, 1]), test_q10=np.quantile(R[:, 1], .1), test_q90=np.quantile(R[:, 1], .9),
+                             network_test=R[:, 2].mean()))
+    T = pd.DataFrame(rows); T.to_csv('results_r7_readout.csv', index=False)
+    pd.set_option('display.width', 200); print(T.round(4).to_string(index=False))
