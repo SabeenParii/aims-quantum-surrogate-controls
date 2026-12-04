@@ -24,8 +24,8 @@ for row, (kind, spans) in enumerate((('INT', [((0.40, 0.60), 'test'), ((0.20, 0.
         for (lo, hi), lab in spans:
             a.axvspan(lo * 100, hi * 100, color='#cfcfcf' if lab == 'test' else '#ececec', lw=0)
         for k in range(5):
-            a.plot(t, D[f's0.3_{2000 + k}'][:, j], color='#c2512f', lw=0.8, ls=(0, (4, 2)), alpha=0.85)
-            a.plot(t, D[f's0.1_{1000 + k}'][:, j], color='#2b5fa8', lw=0.8, alpha=0.85)
+            a.plot(t, D[f's0.3_{2000 + k}'][:, j], color='#E69F00', lw=0.8, ls=(0, (4, 2)), alpha=0.6, zorder=1)
+            a.plot(t, D[f's0.1_{1000 + k}'][:, j], color='#0072B2', lw=0.9, alpha=0.9, zorder=2)
         a.plot(t, D['det_0'][:, j], color='k', lw=1.4)
         a.tick_params(labelsize=9, pad=1.5)
         if row == 0:
@@ -37,8 +37,8 @@ for row, (kind, spans) in enumerate((('INT', [((0.40, 0.60), 'test'), ((0.20, 0.
             a.set_ylabel(f'{kind} split', fontsize=10, rotation=270, labelpad=14)
         a.set_yscale('log')
 h = [Line2D([], [], color='k', lw=1.6, label='deterministic'),
-     Line2D([], [], color='#2b5fa8', lw=1.6, label='$\\sigma$ = 0.1 (5 paths), solid'),
-     Line2D([], [], color='#c2512f', lw=1.6, ls=(0, (4, 2)), label='$\\sigma$ = 0.3 (5 paths), dashed'),
+     Line2D([], [], color='#0072B2', lw=1.6, label='$\\sigma$ = 0.1 (5 paths), solid'),
+     Line2D([], [], color='#E69F00', lw=1.6, ls=(0, (4, 2)), label='$\\sigma$ = 0.3 (5 paths), dashed'),
      Patch(color='#cfcfcf', label='test window'), Patch(color='#ececec', label='validation window'), Patch(facecolor='white', edgecolor='#999999', label='training region')]
 fig.supylabel('individuals, model units (log scale)', fontsize=10)
 fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, fontsize=9)
@@ -69,7 +69,7 @@ for a, kind in zip(axs, ('INT', 'EXT')):
             a.plot([r.ci_lo, r.ci_hi], [y, y], color=c, lw=1.4)
             a.plot(r['diff'], y, mk[m], ms=5, mec=c, mew=1.2, mfc=c if prot else 'white')
             if prot and not adj:
-                a.plot(r['diff'], y, mk[m], ms=10, mec='k', mew=0.9, mfc='none')
+                a.plot(r['diff'], y, mk[m], ms=13, mec='k', mew=1.3, mfc='none')
             ticks.append(y)
             tl.append(f'{lab[scen]}: {m} \u2212 {ref}' + (' (amend.)' if m == 'QF' else ''))
             y -= 1
@@ -85,7 +85,7 @@ h = [Line2D([], [], marker='o', ls='', color='k', mfc='k', label='Q, difference 
      Line2D([], [], marker='o', ls='', color='k', mfc='white', label='Q, inconclusive'),
      Line2D([], [], marker='s', ls='', color='k', mfc='k', label='QF, difference (interval)'),
      Line2D([], [], marker='s', ls='', color='k', mfc='white', label='QF, inconclusive')]
-h.append(Line2D([], [], marker='o', ls='', color='k', mfc='none', ms=10, label='inconclusive after Holm'))
+h.append(Line2D([], [], marker='o', ls='', color='k', mfc='none', ms=13, mew=1.3, label='ring: difference by interval, inconclusive after Holm'))
 fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, fontsize=8.5)
 fig.tight_layout(rect=(0, 0.09, 1, 1))
 fig.savefig('figures/fig2_contrasts.pdf', bbox_inches='tight')

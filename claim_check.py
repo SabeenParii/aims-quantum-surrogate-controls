@@ -299,15 +299,19 @@ SH = pd.read_csv('results_r10_sharp.csv')
 add('section 3.4', 'LP equals T_2d(rho(1)) to six significant digits for d = 1, 2, 3, 5', str(SH.ratio.round(7).tolist()), 'relative difference < 5e-6', bool((abs(SH.ratio - 1) < 5e-6).all()))
 import re as _re
 _lv = pd.concat([pd.read_csv('results/levels.csv'), pd.read_csv('results_amend1/levels.csv')])
-_s = open('manuscript/main.tex').read(); _i = _s.index(r'\label{tab:levels}'); _blk = _s[_i:_s.index(r'\end{tabular}', _i)]
-_ok = True; _ds = None
-for _l in [l for l in _blk.split('\n') if '&' in l and 'Setting' not in l]:
-    _c = [x.strip() for x in _l.replace('\\\\', '').split('&')]
-    if _c[0]: _ds = {'Deterministic': 'det', '$\\sigma=0.1$': 's0.1', '$\\sigma=0.3$': 's0.3'}[_c[0]]
-    for _m, _cell in zip(['Q', 'Q0', 'TR', 'D', 'QF', 'QF0'], _c[2:]):
-        _mu, _sd = _re.findall(r'[\d.]+', _cell); _r = _lv[(_lv.dataset == _ds) & (_lv.kind == _c[1]) & (_lv.model == _m)].iloc[0]
-        _ok &= f"{_r.test_nrmse:.3f}" == _mu and f"{_r.test_nrmse_sd:.3f}" == _sd
-add('table levels', 'every mean and standard deviation of the levels table', '36 cells', 'round', bool(_ok))
+import os as _os
+_HAVE_MS = _os.path.exists('manuscript/aims/aims_main.tex')
+if not _HAVE_MS: print('Manuscript source not found: the checks that read its tables are skipped.')
+if _HAVE_MS:
+    _s = open('manuscript/aims/aims_main.tex').read(); _i = _s.index(r'\label{tab:levels}'); _blk = _s[_i:_s.index(r'\end{tabular}', _i)]
+    _ok = True; _ds = None
+    for _l in [l for l in _blk.split('\n') if '&' in l and 'Setting' not in l and 'without' not in l]:
+        _c = [x.strip() for x in _l.replace('\\\\', '').split('&')]
+        if _c[0]: _ds = {'Deterministic': 'det', '$\\sigma=0.1$': 's0.1', '$\\sigma=0.3$': 's0.3'}[_c[0]]
+        for _m, _cell in zip(['Q', 'Q0', 'TR', 'D', 'QF', 'QF0'], _c[2:]):
+            _mu, _sd = _re.findall(r'[\d.]+', _cell); _r = _lv[(_lv.dataset == _ds) & (_lv.kind == _c[1]) & (_lv.model == _m)].iloc[0]
+            _ok &= f"{_r.test_nrmse:.3f}" == _mu and f"{_r.test_nrmse_sd:.3f}" == _sd
+    add('table levels', 'every mean and standard deviation of the levels table', '36 cells', 'round', bool(_ok))
 
 # ---- additions of 4 December 2026
 import json as _json
@@ -338,4 +342,32 @@ add('conclusions', 'D lower deterministic error than both circuits in both split
     min(_dd) > 0 and round(min(_dd), 3) == .035 and round(max(_dd), 3) == .540)
 r = _A2[(_A2.scenario == 'det') & (_A2.split == 'EXT') & (_A2.contrast == 'QF - D')].iloc[0]
 add('abstract', 'QF-D det EXT 0.540 (0.428 to 0.668)', f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f})", 'rounds as stated', (round(r['diff'], 3), round(r.ci_lo, 3), round(r.ci_hi, 3)) == (.540, .428, .668))
+
+# ---- additions of the r13 edit (4 December 2026)
+_P20 = pd.read_csv('results_paths20_contrasts.csv')
+q20 = _P20[_P20.contrast.isin(['Q - TR', 'Q - D'])].ci_lo.min(); qf20 = _P20[_P20.contrast.isin(['QF - TR', 'QF - D'])].ci_lo.min()
+add('results 5.1', 'with 20 paths the excluded benefits fell to 0.038 (Q) and 0.025 (QF)', f'{q20:.4f}; {qf20:.4f}', 'minimum lower bound rounds to -0.038 and -0.025',
+    round(q20, 3) == -0.038 and round(qf20, 3) == -0.025)
+if _HAVE_MS:
+    _M4 = pd.read_csv('results_review4_macro4.csv').set_index(['dataset', 'kind']).loc[('det', 'EXT')]
+    _row = [l for l in _blk.split('\n') if 'without' in l][0]
+    _vals = [x.strip().rstrip('\\') for x in _row.split('&')[2:]]
+    add('table levels', 'EXT without E row: 0.334, 0.192, 0.294, 0.009, 0.511, 0.325', ', '.join(_vals), 'round',
+        _vals == [f'{_M4[m]:.3f}' for m in ['Q', 'Q0', 'TR', 'D', 'QF', 'QF0']])
+    _tc = open('manuscript/tab_contrasts.tex').read(); _SF = pd.read_csv('results_review3_signflip.csv'); _okp = True; _n = 0
+    _spl = None; _cmap = {'TR': 'TR', 'D': 'D', 'no CNOT': 'Q0'}
+    for _l in _tc.split('\n'):
+        if _l.startswith('$\\sigma'): break
+        if not _l.startswith(('Deterministic', ' &')) or '&' not in _l or 'multicolumn' in _l: continue
+        _c = [x.strip().rstrip('\\') for x in _l.split('&')]
+        if _c[0] and _c[0] != 'Deterministic': break
+        if _c[1]: _spl = _c[1]
+        for _fam, _pre, _p in (('main', 'Q', _c[6]), ('amend', 'QF', _c[10])):
+            _ref = f'{_pre} - ' + (_pre + '0' if _cmap[_c[2]] == 'Q0' else _cmap[_c[2]])
+            _r = _SF[(_SF.split == _spl) & (_SF.family == _fam) & (_SF.contrast == _ref)].iloc[0]; _n += 1
+            _okp &= f'{_r.p_signflip_holm:.3f}' == _p
+    add('table contrasts', 'exact sign-flip Holm p for every deterministic contrast', f'{_n} cells', 'round', _okp and _n == 12)
+_lin = _P2[(_P2.family == 'LIN') & (_P2.split == 'EXT') & (_P2.contrast == 'Q - D')].iloc[0]['diff']
+_tsl = pd.read_csv('results_r10_detsel.csv'); _tsl = _tsl[(_tsl.split == 'EXT') & (_tsl.contrast == 'Q - D')].iloc[0]['diff']
+add('abstract', 'gap stayed above 0.3 with a linear output and with selection by the training loss', f'{_lin:.3f}; {_tsl:.3f}', 'both > 0.3', _lin > 0.3 and _tsl > 0.3)
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')
