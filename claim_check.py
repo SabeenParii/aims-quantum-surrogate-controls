@@ -370,4 +370,9 @@ if _HAVE_MS:
 _lin = _P2[(_P2.family == 'LIN') & (_P2.split == 'EXT') & (_P2.contrast == 'Q - D')].iloc[0]['diff']
 _tsl = pd.read_csv('results_r10_detsel.csv'); _tsl = _tsl[(_tsl.split == 'EXT') & (_tsl.contrast == 'Q - D')].iloc[0]['diff']
 add('abstract', 'gap stayed above 0.3 with a linear output and with selection by the training loss', f'{_lin:.3f}; {_tsl:.3f}', 'both > 0.3', _lin > 0.3 and _tsl > 0.3)
+_alt = _X[(_X.scenario == 'detalt') & (_X.split == 'EXT') & (_X.contrast == 'Q - D')].iloc[0]
+_three = [_lin, _alt['diff'], _tsl]
+_r3 = [_P2[(_P2.family == 'LIN') & (_P2.split == 'EXT') & (_P2.contrast == 'Q - D')].iloc[0], _alt, pd.read_csv('results_r10_detsel.csv').query("split == 'EXT' and contrast == 'Q - D'").iloc[0]]
+add('abstract, conclusions', 'post hoc: Q higher error than D with linear output 0.445, second state 0.319, training-loss selection 0.365; every interval above zero', ', '.join(f'{x:.4f}' for x in _three),
+    'rounds as stated; all lower bounds > 0', [round(x, 3) for x in _three] == [.445, .319, .365] and all(r.ci_lo > 0 for r in _r3))
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

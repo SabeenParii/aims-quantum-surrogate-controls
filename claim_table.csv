@@ -90,3 +90,4 @@ conclusions,"D lower deterministic error than both circuits in both splits, by 0
 abstract,QF-D det EXT 0.540 (0.428 to 0.668),"0.5401 (0.4278, 0.6683)",rounds as stated,True
 results 5.1,with 20 paths the excluded benefits fell to 0.038 (Q) and 0.025 (QF),-0.0381; -0.0251,minimum lower bound rounds to -0.038 and -0.025,True
 abstract,gap stayed above 0.3 with a linear output and with selection by the training loss,0.445; 0.365,both > 0.3,True
+"abstract, conclusions","post hoc: Q higher error than D with linear output 0.445, second state 0.319, training-loss selection 0.365; every interval above zero","0.4448, 0.3191, 0.3655",rounds as stated; all lower bounds > 0,True
