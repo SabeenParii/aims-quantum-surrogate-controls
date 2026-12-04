@@ -351,7 +351,7 @@ add('results 5.1', 'with 20 paths the excluded benefits fell to 0.038 (Q) and 0.
 if _HAVE_MS:
     _M4 = pd.read_csv('results_review4_macro4.csv').set_index(['dataset', 'kind']).loc[('det', 'EXT')]
     _row = [l for l in _blk.split('\n') if 'without' in l][0]
-    _vals = [x.strip().rstrip('\\') for x in _row.split('&')[2:]]
+    _vals = [x.strip().rstrip('\\').split(' ')[0] for x in _row.split('&')[2:]]
     add('table levels', 'EXT without E row: 0.334, 0.192, 0.294, 0.009, 0.511, 0.325', ', '.join(_vals), 'round',
         _vals == [f'{_M4[m]:.3f}' for m in ['Q', 'Q0', 'TR', 'D', 'QF', 'QF0']])
     _tc = open('manuscript/tab_contrasts.tex').read(); _SF = pd.read_csv('results_review3_signflip.csv'); _okp = True; _n = 0
@@ -375,4 +375,22 @@ _three = [_lin, _alt['diff'], _tsl]
 _r3 = [_P2[(_P2.family == 'LIN') & (_P2.split == 'EXT') & (_P2.contrast == 'Q - D')].iloc[0], _alt, pd.read_csv('results_r10_detsel.csv').query("split == 'EXT' and contrast == 'Q - D'").iloc[0]]
 add('abstract, conclusions', 'post hoc: Q higher error than D with linear output 0.445, second state 0.319, training-loss selection 0.365; every interval above zero', ', '.join(f'{x:.4f}' for x in _three),
     'rounds as stated; all lower bounds > 0', [round(x, 3) for x in _three] == [.445, .319, .365] and all(r.ci_lo > 0 for r in _r3))
+
+# ---- additions of r17 (5 December 2026)
+_PT = pd.read_csv('results_r17_pat75.csv'); r = _PT[(_PT.split == 'EXT') & (_PT.contrast == 'Q - D')].iloc[0]
+add('table decisive', 'published patience 75: Q-D det EXT 0.339 (0.228 to 0.458)', f"{r['diff']:.4f} ({r.ci_lo:.4f}, {r.ci_hi:.4f})", 'rounds as stated, difference',
+    (round(r['diff'], 3), round(r.ci_lo, 3), round(r.ci_hi, 3)) == (.339, .228, .458) and r.ci_lo > 0)
+_CN = pd.read_csv('results_r17_cond.csv').set_index(['split', 'model'])
+add('discussion 6.1', 'median condition number det EXT: Q 9.8e5, D 1.9e13', f"Q {_CN.loc[('EXT','Q'),'median_cond']:.2g}; D {_CN.loc[('EXT','D'),'median_cond']:.2g}", 'rounds as stated',
+    f"{_CN.loc[('EXT','Q'),'median_cond']:.1e}" == '9.8e+05' and f"{_CN.loc[('EXT','D'),'median_cond']:.1e}" == '1.9e+13')
+_TR2 = pd.read_csv('results_r17_trainr2.csv')
+add('results 5.2', 'deterministic median training R2 at least 0.995 for every model', f"min {_TR2[_TR2.dataset=='det']['median'].min():.4f}", '>= 0.995', _TR2[_TR2.dataset=='det']['median'].min() >= 0.995)
+import glob as _g
+_neg = {}
+for _f in _g.glob('runs/s*.json'):
+    _d = _json.load(open(_f)); _neg.setdefault(_d['model'], []).append(_d['train_macro_r2'] < 0)
+_cnt = sorted(sum(v) for v in _neg.values())
+add('results 5.2', 'noisy data: 17 to 25 of 100 runs per model with negative macro training R2', str(_cnt), 'min 17, max 25, 100 runs each', _cnt[0] == 17 and _cnt[-1] == 25 and all(len(v) == 100 for v in _neg.values()))
+_ok = all(abs(_j.load(open(f))['rerun'] - _j.load(open(f))['stored']) < 1e-12 for f in _g.glob('runs_curves/r17_*.json')) and len(_g.glob('runs_curves/r17_*.json')) == 40
+add('figure curves', 'the 40 re-runs reproduced every stored test error', '40 files', 'difference < 1e-12', _ok)
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

@@ -1,0 +1,11 @@
+Post hoc plan r17, written 5 December 2026, after all main and earlier post hoc results were known.
+1. Patience of the learning-rate halving. Repeat the deterministic EXT and INT runs of Q, Q0, TR and D (seeds 0-9)
+   with the published patience of 75 evaluations instead of 250; everything else unchanged. Report Q-D, Q-TR and
+   Q-Q0 with the crossed bootstrap as in the protocol (B = 10,000). Interpretation: if Q-D on EXT stays above zero,
+   the change of patience does not explain the main result.
+2. Extrapolation curves. Re-run the ten deterministic EXT runs of Q, QF, TR and D with the stored code, check that
+   the test NRMSE equals the stored value, and plot the predictions on the full grid. Descriptive only.
+3. Conditioning. Condition number of the matrix [1, f(s_n)] on the training points for the stored feature
+   parameters of every deterministic main run. Descriptive; tests the hypothesis that the circuit features are
+   harder for the head to use.
+4. Training R^2 of every model in every setting from the stored runs. Descriptive.

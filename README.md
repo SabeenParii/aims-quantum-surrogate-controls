@@ -19,7 +19,7 @@ The commit history shows when each part was fixed. Commit times are set by the c
 | bdb9e21 | 3 Dec 2026, 02:47 | Plan: amplification of feature spans, readouts and selection by training loss in the positive control, training-fit statistics, before these analyses and runs |
 | 9903d43 | 3 Dec 2026, 15:05 | Plan: selection by training loss on the deterministic data, readouts without the validation window, sharpness of the amplification bound, before these analyses and runs |
 
-The full development history, including these commits, is an ancestor of the current `main`. Version 1.0.0 on Zenodo holds the state of 2 December 2026, 02:15, version 1.1.0 the state of commit 440fdba version 1.2.0 that of commit 69e8add, version 1.3.0 that of commit ad91ee1, version 1.4.0 adds the exact certificate for Corollary 2.2 (`certificate_cor22.py`, `results_r11_certificate.txt`), version 1.5.0 adds the claims of the final article to `claim_check.py`, Figure 2 without the margin band in panel (b) and the final supplementary files, and version 1.6.0 adds further claims to `claim_check.py`, colours of Figure 1 that colour-blind readers can tell apart, larger rings in Figure 2 and the final Supplementary file 1. Version 1.7.0 adds the final Supplementary file 1, which now also holds the proofs, six tables, two figures and longer passages moved from the main text to keep the article to 18 pages. Version 1.7.0 matches the submitted article.
+The full development history, including these commits, is an ancestor of the current `main`. Version 1.0.0 on Zenodo holds the state of 2 December 2026, 02:15, version 1.1.0 the state of commit 440fdba version 1.2.0 that of commit 69e8add, version 1.3.0 that of commit ad91ee1, version 1.4.0 adds the exact certificate for Corollary 2.2 (`certificate_cor22.py`, `results_r11_certificate.txt`), version 1.5.0 adds the claims of the final article to `claim_check.py`, Figure 2 without the margin band in panel (b) and the final supplementary files, and version 1.6.0 adds further claims to `claim_check.py`, colours of Figure 1 that colour-blind readers can tell apart, larger rings in Figure 2 and the final Supplementary file 1. Version 1.7.0 adds the final Supplementary file 1, which now also holds the proofs, six tables, two figures and longer passages moved from the main text to keep the article to 18 pages. Version 1.8.0 adds the checks of `posthoc_r17_plan.txt` (published learning-rate patience, extrapolation curves, conditioning of the features and training fit of every model), the proof of the sharp extrapolation bound now given in the article, and the final supplementary files. Version 1.8.0 matches the submitted article.
 
 ## Protocol documents
 
@@ -34,6 +34,7 @@ The full development history, including these commits, is an ancestor of the cur
 | `posthoc_r7_plan.txt` | Feature readouts, training curves, TRW, exact attainment | before these analyses and runs |
 | `posthoc_r9_plan.txt` | Amplification of feature spans, readouts and selection by training loss in the positive control, training-fit statistics | before these analyses and runs (commit bdb9e21) |
 | `posthoc_r10_plan.txt` | Selection by training loss on the deterministic data, readouts without the validation window, sharpness of the amplification bound | before these analyses and runs (commit 9903d43) |
+| `posthoc_r17_plan.txt` | Published learning-rate patience of 75, extrapolation curves, conditioning of the features, training fit of every model | before the patience runs, after the curve re-runs had started; committed with its results |
 | `verdict_holm.py` | Earlier conjunctive decision rule, now a sensitivity analysis | after the main results (commit 8d4cc23) |
 
 The post hoc plans call the conjunctive rule "the rule of the article". The decision rules of the article are those of the protocol (Section 4.4 of the article).
@@ -71,6 +72,9 @@ Script names with "review" and a number refer to rounds of internal checks made 
 | `exp_r10_detsel.py`, `analysis_r10_detsel.py` | Deterministic data with selection by training loss | Section 5.3, Table S31 |
 | `analysis_r10_readout_gcv.py` | Readouts and fixed-basis fits with GCV and LOO penalties | Section 6.1, Tables S32 and S33 |
 | `analysis_r10_sharp.py` | Sharpness of Proposition 3.4(ii) by linear programming | Section 3.4, Table S30 |
+| `exp_r17_pat75.py`, `analysis_r17_pat75.py` | Deterministic runs with the published patience of 75 | Table 5, Table S36 |
+| `exp_r17_curves.py`, `fig_r17_curves.py` | Re-runs that record the predictions; extrapolation curves | Figure 3 |
+| `analysis_r17.py`, `make_supp_r17.py` | Training $R^2$ of every model, conditioning of the features; supplementary tables | Tables S34 to S36 |
 | `fig_r8_posctrl.py`, `figures.py` | Figures | Figures 1 to 3 |
 | `make_tab_r8.py`, `make_tab_posthoc.py`, `make_supp.py`, `supp_r7_block.py`, `supp_r9_block.py`, `supp_r10_block.py` | Tables of the article and of Supplementary file 1 | Table 5, Supplementary file 1 |
 | `claim_check.py` | Recomputes every number of the abstract, the results and the conclusions | `claim_table.csv` |
