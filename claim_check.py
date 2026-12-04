@@ -391,6 +391,19 @@ for _f in _g.glob('runs/s*.json'):
     _d = _json.load(open(_f)); _neg.setdefault(_d['model'], []).append(_d['train_macro_r2'] < 0)
 _cnt = sorted(sum(v) for v in _neg.values())
 add('results 5.2', 'noisy data: 17 to 25 of 100 runs per model with negative macro training R2', str(_cnt), 'min 17, max 25, 100 runs each', _cnt[0] == 17 and _cnt[-1] == 25 and all(len(v) == 100 for v in _neg.values()))
-_ok = all(abs(_j.load(open(f))['rerun'] - _j.load(open(f))['stored']) < 1e-12 for f in _g.glob('runs_curves/r17_*.json')) and len(_g.glob('runs_curves/r17_*.json')) == 40
-add('figure curves', 'the 40 re-runs reproduced every stored test error', '40 files', 'difference < 1e-12', _ok)
+# ---- additions of r18 (5 December 2026)
+_SP = pd.read_csv('results_r18_spectrum.csv'); _q = _SP[_SP.model == 'Q']; _qf = _SP[_SP.model == 'QF']
+add('section 3, discussion 6.1', 'trained Q: above 5pi 6% of feature variance (0.2% to 37%), above 3pi 25%; QF above 5pi 43%; Q0 none',
+    f"{_q.share_above_5pi.mean():.4f} ({_q.share_above_5pi.min():.4f}-{_q.share_above_5pi.max():.4f}); {_q.share_above_3pi.mean():.4f}; QF {_qf.share_above_5pi.mean():.4f}",
+    'rounds as stated',
+    (round(100 * _q.share_above_5pi.mean()), round(100 * _q.share_above_5pi.min(), 1), round(100 * _q.share_above_5pi.max()), round(100 * _q.share_above_3pi.mean()), round(100 * _qf.share_above_5pi.mean()))
+    == (6, 0.2, 37, 25, 43) and _SP[_SP.model == 'Q0'].share_above_3pi.max() < 1e-20)
+_NC = pd.read_csv('results_r18_noconst.csv'); _qd = _NC[(_NC.split == 'EXT') & (_NC.contrast == 'Q - D')].set_index('scenario')
+add('discussion 6.2', 'without runs of negative training R2: Q-D EXT 0.168 (s0.1) and 0.062 (s0.3), both higher; no circuit significantly lower than a classical layer',
+    f"{_qd.loc['s0.1','diff']:.4f} {_qd.loc['s0.1','holm_verdict']}; {_qd.loc['s0.3','diff']:.4f} {_qd.loc['s0.3','holm_verdict']}; verdicts {sorted(set(_NC.holm_verdict))}",
+    'rounds as stated; no lower verdict',
+    round(_qd.loc['s0.1','diff'], 3) == .168 and round(_qd.loc['s0.3','diff'], 3) == .062 and set(_qd.holm_verdict) == {'higher'}
+    and 'lower' not in set(_NC.holm_verdict) and 'lower' not in set(_NC.interval_verdict))
+_ok60 = all(abs(_j.load(open(f))['rerun'] - _j.load(open(f))['stored']) < 1e-12 for f in _g.glob('runs_curves/r17_*.json')) and len(_g.glob('runs_curves/r17_*.json')) == 60
+add('figure curves', 'the 60 re-runs (Q, Q0, QF, QF0, TR, D) reproduced every stored test error', f"{len(_g.glob('runs_curves/r17_*.json'))} files", 'difference < 1e-12', _ok60)
 T = pd.DataFrame(rows); T.to_csv('claim_table.csv', index=False); print(T.to_string(index=False)); print('ALL HOLD' if T.holds.all() else 'FAILURES')

@@ -1,0 +1,34 @@
+POST HOC CHECKS OF 5 DECEMBER 2026 (second plan of the day): NOISY DATA WITH MODEL SELECTION BY THE TRAINING LOSS, NOISY
+CONTRASTS WITHOUT NEARLY CONSTANT FITS, EFFECTIVE SPECTRUM OF THE TRAINED FEATURES
+(written before these analyses and runs)
+
+These checks are post hoc. They do not replace the prespecified analysis or the amendment.
+
+1. Noisy data with model selection by the training loss. Q, Q0, TR, D, QF and QF0 are trained on the noisy data of the
+   main study (sigma = 0.1 and 0.3, the five paths of each, splits INT and EXT, seeds 0-4; 600 runs) with
+   exp_r9_trainsel.train_ts (stored weights, learning-rate halving and early stopping driven by the training loss).
+   Contrasts: Q-TR, Q-D, Q-Q0 (Holm over the three) and QF-TR, QF-D, QF-QF0 (Holm over the three) per noise level and
+   split, with analysis.contrast (bootstrap over paths and seeds, 10,000 replicates, SeedSequence(20261218)); verdict by
+   the 95% interval and the Holm-adjusted p value. Also reported: mean test NRMSE, mean training R^2 and the number of runs
+   with a negative training R^2 per model. No direction is predicted.
+   Scripts: exp_r18_noisysel.py, analysis_r18.py. Output: runs_noisysel/, results_r18_noisysel.csv,
+   results_r18_noisysel_levels.csv.
+
+2. Noisy contrasts without nearly constant fits (no new runs). The noisy main-study contrasts are recomputed after removing
+   every run with a negative training macro R^2; a contrast uses the (path, seed) cells in which both models remain.
+   Same bootstrap and Holm families as item 1. Output: results_r18_noconst.csv.
+
+3. Effective spectrum of the trained features (no new runs). For the ten deterministic runs of Q, Q0, QF and QF0 on each
+   split, each of the 15 trained features is evaluated on 4,096 equally spaced points of one period of its frequency
+   lattice in s and expanded in a Fourier series. Reported: the share of the variance (energy without the constant term)
+   at frequencies above 3 and above 5 times the base frequency, mean and range over features and runs, and the largest
+   and smallest magnitude of the coefficient at the top frequency. Output: results_r18_spectrum.csv.
+
+Clarification of item 3 (added at 06:38, before item 3 was computed): "base frequency" means pi, the angular frequency
+in s of one encoding gate of Q (period 2). The thresholds are therefore the angular frequencies 3*pi and 5*pi for every
+model, including QF and QF0, whose frequencies are multiples of pi/40 and which are expanded over their period of 80.
+
+Amendment of 06:57, 5 December 2026, before any result of item 1 was analysed: item 1 is withdrawn. Its 600 runs need
+about eight hours of CPU time, because selection by the training loss rarely stops early, and item 2 already shows the
+noisy contrasts without nearly constant fits. The runs completed before the withdrawal are kept in runs_noisysel/ but
+are not analysed or reported.

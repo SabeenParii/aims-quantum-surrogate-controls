@@ -95,4 +95,6 @@ table decisive,published patience 75: Q-D det EXT 0.339 (0.228 to 0.458),"0.3387
 discussion 6.1,"median condition number det EXT: Q 9.8e5, D 1.9e13",Q 9.8e+05; D 1.9e+13,rounds as stated,True
 results 5.2,deterministic median training R2 at least 0.995 for every model,min 0.9953,>= 0.995,True
 results 5.2,noisy data: 17 to 25 of 100 runs per model with negative macro training R2,"[17, 19, 20, 21, 24, 25]","min 17, max 25, 100 runs each",True
-figure curves,the 40 re-runs reproduced every stored test error,40 files,difference < 1e-12,True
+"section 3, discussion 6.1","trained Q: above 5pi 6% of feature variance (0.2% to 37%), above 3pi 25%; QF above 5pi 43%; Q0 none",0.0635 (0.0020-0.3702); 0.2475; QF 0.4289,rounds as stated,True
+discussion 6.2,"without runs of negative training R2: Q-D EXT 0.168 (s0.1) and 0.062 (s0.3), both higher; no circuit significantly lower than a classical layer","0.1684 higher; 0.0618 higher; verdicts ['higher', 'inconclusive']",rounds as stated; no lower verdict,True
+figure curves,"the 60 re-runs (Q, Q0, QF, QF0, TR, D) reproduced every stored test error",60 files,difference < 1e-12,True

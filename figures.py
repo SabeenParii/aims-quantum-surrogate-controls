@@ -69,7 +69,7 @@ for a, kind in zip(axs, ('INT', 'EXT')):
             a.plot([r.ci_lo, r.ci_hi], [y, y], color=c, lw=1.4)
             a.plot(r['diff'], y, mk[m], ms=5, mec=c, mew=1.2, mfc=c if prot else 'white')
             if prot and not adj:
-                a.plot(r['diff'], y, mk[m], ms=13, mec='k', mew=1.3, mfc='none')
+                a.plot(r['diff'], y, mk[m], ms=15, mec='k', mew=2.4, mfc='none')
             ticks.append(y)
             tl.append(f'{lab[scen]}: {m} \u2212 {ref}' + (' (amend.)' if m == 'QF' else ''))
             y -= 1
@@ -85,7 +85,7 @@ h = [Line2D([], [], marker='o', ls='', color='k', mfc='k', label='Q, difference 
      Line2D([], [], marker='o', ls='', color='k', mfc='white', label='Q, inconclusive'),
      Line2D([], [], marker='s', ls='', color='k', mfc='k', label='QF, difference (interval)'),
      Line2D([], [], marker='s', ls='', color='k', mfc='white', label='QF, inconclusive')]
-h.append(Line2D([], [], marker='o', ls='', color='k', mfc='none', ms=13, mew=1.3, label='ring: difference by interval, inconclusive after Holm'))
+h.append(Line2D([], [], marker='o', ls='', color='k', mfc='none', ms=15, mew=2.4, label='thick ring: difference by interval, inconclusive after Holm'))
 fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, fontsize=8.5)
 fig.tight_layout(rect=(0, 0.09, 1, 1))
 fig.savefig('figures/fig2_contrasts.pdf', bbox_inches='tight')
